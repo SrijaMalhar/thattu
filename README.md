@@ -130,3 +130,91 @@ docs/   live demo · data-collection protocol · finale plan · assets
 
 ---
 
+## 6. The instruments
+
+| Phone part | Becomes | Status |
+|---|---|---|
+| Microphone | Tap-test instrument | **Implemented** (app + core) |
+| Gravity sensor (accelerometer + gyroscope fusion) | Digital level and drain checker | **Implemented** (app + core) |
+| Hardware key store | Evidence signer | **Implemented** (app + core) |
+| Camera + ARCore | Floor-anchored heat-map, ponding test | Planned: finale |
+| Camera + vision model on the NPU | Crack width and damp detection | Planned: finale |
+| Mic, speaker + local LLM on the NPU | Voice-guided inspector in Kannada, Hindi, English | Planned: finale |
+
+### 6.1 Tap test: hearing a void under a tile
+
+**Physics.** A tile bonded to its bed gives a short, bright click. A tile over a void rings lower and longer,
+like a small drum.
+
+```mermaid
+flowchart LR
+    A["Mic, 48 kHz mono<br/>UNPROCESSED source"] --> B["Onset detector<br/>2 ms hops · +18 dB over noise<br/>150 ms refractory"]
+    B --> C["Tap window<br/>10 ms before · 80 ms after"]
+    C --> D["Features<br/>50 ms FFT, 100 Hz–8 kHz"]
+    D --> E["z-scores against<br/>≥ 3 solid reference taps"]
+    E --> F{"SOLID · UNCERTAIN<br/>HOLLOW · RETAKE"}
+```
+
+| Feature | Definition | Hollow tile |
+|---|---|---|
+| Spectral centroid | Power-weighted mean frequency, 100 Hz–8 kHz | Lower |
+| Low-band ratio | Share of power below 1 kHz | Higher |
+| Decay | Time for the envelope to fall 20 dB | Longer |
+| SNR, clipping | Tap level over the background; any full-scale sample | Gate the reading, not the verdict |
+
+**Calibration first.** Every floor rings differently, so each test starts with at least three taps on a tile the
+user knows is solid. The scorer measures how far a new tap drifts from that reference:
+
+$$
+p_{\text{hollow}} = \sigma\big(0.8\,(0.9\,z_{\text{decay}} + 0.7\,z_{\text{low}} - 0.6\,z_{\text{centroid}} - 3)\big)
+$$
+
+`HOLLOW` at $p \ge 0.7$, `SOLID` at $p \le 0.3$, `UNCERTAIN` in between, and `RETAKE` whenever the capture
+itself is poor (low SNR, too quiet or clipped). Noise never turns into a verdict.
+
+**Learned model.** `ml/` trains a standardised logistic regression with **grouped** cross-validation (taps from one
+recording never sit in both train and test) and exports it as plain JSON, so the app can evaluate it with the same
+arithmetic and no ML runtime; loading it in the app is part of the prototype round. The explainable scorer above is
+the fallback and the baseline it must beat.
+
+### 6.2 Floor slope and drain fall
+
+The phone lies flat; the gravity vector $g = (g_x, g_y, g_z)$ gives the tilt, the fall and the direction water runs:
+
+$$
+\theta = \operatorname{atan2}\!\left(\sqrt{g_x^2+g_y^2},\ g_z\right), \qquad
+\text{fall} = 1000\cdot\frac{\sqrt{g_x^2+g_y^2}}{g_z}\ \text{mm/m}
+$$
+
+**Reversal cancels sensor error.** Every phone's sensor has a small offset. Thattu takes a second reading at the same
+spot with the phone turned 180°. Turning flips the true tilt but not the offset, so the difference cancels it:
+
+$$
+g_{\text{corrected}} = \left(\tfrac{a_x-b_x}{2},\ \tfrac{a_y-b_y}{2},\ \tfrac{a_z+b_z}{2}\right)
+$$
+
+A stability score drops when the phone wobbles or moves, and the drain check returns `DRAINS`, `TOO_FLAT`
+(below 10 mm/m by default, configurable to local guidance) or `FALLS_AWAY`.
+
+### 6.3 The RERA clock
+
+The legal process is a state machine, not a reminder:
+
+```mermaid
+stateDiagram-v2
+    [*] --> AWAITING_REPAIR: notice served within 5 years of possession
+    [*] --> OUTSIDE_LIABILITY: reported after 5 years (still documented)
+    AWAITING_REPAIR --> FIXED: re-scan is clean
+    AWAITING_REPAIR --> RESCAN_DUE: day 30 passes
+    RESCAN_DUE --> FIXED: re-scan is clean
+    RESCAN_DUE --> ESCALATE: re-scan still finds the defect
+    ESCALATE --> [*]: K-RERA complaint drafted
+    FIXED --> [*]
+```
+
+The notice lists only findings above threshold (hollow probability ≥ 0.7, or a floor that falls away from or is too
+flat for its drain) and cites the evidence head hash. A WorkManager job, the only background work in the app,
+reminds the user on day 30. Letters are **drafts**: the user reviews them before sending.
+
+---
+
