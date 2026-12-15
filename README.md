@@ -276,3 +276,23 @@ flowchart LR
 
 ---
 
+## 9. Verification
+
+| Module | What is tested | Tests |
+|---|---|---|
+| `core/acoustic` | FFT, spectrum, onset detection, streaming windows at any chunk size, features, scorer | 22 |
+| `core/evidence` | Canonical JSON, chain breaks on edit, delete and reorder, seal and QR round trip | 15 |
+| `core/slope` | Tilt, 180° reversal, drain verdicts | 10 |
+| `core/rera` | Liability window, 30-day clock, stages, letters list only real defects | 10 |
+| `app` | Evidence rows round-trip through Room without changing the hash | 2 |
+| `ml` | Feature physics, onsets, dataset loader, training pipeline | 13 |
+| `docs/demo` | **Parity with Kotlin:** identical tap features, byte-identical canonical JSON, same RERA deadlines; slope; tamper detection | 14 |
+| | | **86** |
+
+**What the numbers do not show yet.** The training pipeline reaches 99.8% grouped-CV accuracy on **synthetic** taps,
+which only proves the pipeline works. Real accuracy will be reported on recordings collected by the
+[data-collection protocol](docs/data-collection.md): at least 20 recordings per label across 3+ floor types, plus a
+held-out building.
+
+---
+
