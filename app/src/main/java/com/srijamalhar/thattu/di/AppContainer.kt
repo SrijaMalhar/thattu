@@ -1,6 +1,27 @@
 package com.srijamalhar.thattu.di
 
 import android.content.Context
+import android.os.Build
+import com.srijamalhar.thattu.data.db.ThattuDatabase
+import com.srijamalhar.thattu.data.repository.EvidenceRepository
+import com.srijamalhar.thattu.platform.audio.MicSource
+import com.srijamalhar.thattu.platform.security.KeystoreSigner
 
-/** Creates long-lived objects once and hands them to view models. Filled in as features land. */
-class AppContainer(val context: Context)
+/** Creates long-lived objects once and hands them to view models. */
+class AppContainer(val context: Context) {
+
+    val database: ThattuDatabase by lazy { ThattuDatabase.create(context) }
+
+    val mic: MicSource by lazy { MicSource(context) }
+
+    val signer: KeystoreSigner by lazy { KeystoreSigner() }
+
+    val device: String = "${Build.MANUFACTURER} ${Build.MODEL}"
+
+    val appVersion: String =
+        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "dev"
+
+    val evidence: EvidenceRepository by lazy {
+        EvidenceRepository(database.evidence(), signer, device, appVersion)
+    }
+}
