@@ -265,3 +265,57 @@ export function assessTap(ref, tap, { hollowAbove = 0.7, solidBelow = 0.3, minMe
   else if (hollowProbability <= solidBelow) verdict = "SOLID";
   return { verdict, hollowProbability, measurementConfidence: measurement };
 }
+
+/** Small seeded PRNG so a demo board can be replayed. */
+export function rng(seed = 1) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function ring(amp, lengthMs, modes, tauMs, rate = SAMPLE_RATE) {
+  const n = Math.floor((rate * lengthMs) / 1000);
+  const out = new Float32Array(n);
+  const weight = modes.reduce((a, [, w]) => a + w, 0);
+  for (let i = 0; i < n; i++) {
+    const t = i / rate;
+    let v = 0;
+    for (const [hz, w] of modes) v += w * Math.sin(2 * Math.PI * hz * t);
+    out[i] = (amp * v) / weight * Math.exp(-t / (tauMs / 1000));
+  }
+  return out;
+}
+
+/** Fixed reference taps, identical to the Kotlin and Python test generators. */
+export const synth = {
+  solid: (amp = 0.5, lengthMs = 80) => ring(amp, lengthMs, [[2800, 1], [4600, 0.6]], 2.5),
+  hollow: (amp = 0.5, lengthMs = 80) => ring(amp, lengthMs, [[650, 1], [1300, 0.5], [3000, 0.15]], 16),
+
+  /** A randomised tap, so every press on the demo board sounds a little different. */
+  varied(kind, rand, lengthMs = 120) {
+    const u = (a, b) => a + (b - a) * rand();
+    const amp = u(0.25, 0.6);
+    if (kind === "solid") return ring(amp, lengthMs, [[u(2200, 3600), 1], [u(3800, 5600), u(0.3, 0.8)]], u(1.5, 4));
+    return ring(amp, lengthMs, [[u(450, 900), 1], [u(1000, 1800), u(0.3, 0.7)], [u(2500, 3500), u(0.05, 0.3)]], u(9, 28));
+  },
+
+  /** Background noise, then the tap: returns the window and the tap's onset index. */
+  withNoise(tap, rand, level = 0.002, preMs = 10, rate = SAMPLE_RATE) {
+    const pre = Math.floor((rate * preMs) / 1000);
+    const out = new Float32Array(pre + tap.length);
+    for (let i = 0; i < out.length; i += 2) {
+      const u1 = Math.max(rand(), 1e-12);
+      const u2 = rand();
+      const r = Math.sqrt(-2 * Math.log(u1));
+      out[i] = level * r * Math.cos(2 * Math.PI * u2);
+      if (i + 1 < out.length) out[i + 1] = level * r * Math.sin(2 * Math.PI * u2);
+    }
+    for (let i = 0; i < tap.length; i++) out[pre + i] += tap[i];
+    return { window: out, onset: pre };
+  },
+};
