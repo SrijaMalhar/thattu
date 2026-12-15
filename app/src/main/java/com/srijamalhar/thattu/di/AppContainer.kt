@@ -2,6 +2,7 @@ package com.srijamalhar.thattu.di
 
 import android.content.Context
 import android.os.Build
+import com.srijamalhar.thattu.core.model.LinearTapModel
 import com.srijamalhar.thattu.data.db.ThattuDatabase
 import com.srijamalhar.thattu.data.prefs.ProfileStore
 import com.srijamalhar.thattu.data.repository.ClaimRepository
@@ -20,6 +21,13 @@ class AppContainer(val context: Context) {
     val gravity: GravitySensor by lazy { GravitySensor(context) }
 
     val signer: KeystoreSigner by lazy { KeystoreSigner() }
+
+    /** Trained tap model from ml/, if one has been bundled as assets/tap_model.json; otherwise the calibrated baseline is used. */
+    val tapModel: LinearTapModel? by lazy {
+        runCatching {
+            context.assets.open("tap_model.json").bufferedReader().use { LinearTapModel.fromJson(it.readText()) }
+        }.getOrNull()
+    }
 
     val device: String = "${Build.MANUFACTURER} ${Build.MODEL}"
 
