@@ -9,11 +9,12 @@
 [![Evidence](https://img.shields.io/badge/evidence-SHA--256%20%2B%20ECDSA-F5B700)](#signed-evidence)
 [![Track](https://img.shields.io/badge/iQOO%20Builders%20Cup-Smart%20Living-0F2C35)](#why-thattu)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![Live demo](https://img.shields.io/badge/live%20demo-open%20on%20your%20phone-F97316)](https://srijamalhar.github.io/thattu/)
 
 **Thattu** (ತಟ್ಟು, "tap" in Kannada) turns an ordinary Android phone into an offline home inspector.<br/>
 It finds defects in a flat, records signed proof, and pushes the builder to fix them.
 
-[Why](#why-thattu) · [How it works](#how-it-works) · [Demo](#finale-demo) · [Architecture](#architecture) · [Status](#status) · [Run it](#getting-started)
+**[Try the live demo](https://srijamalhar.github.io/thattu/)** · [Why](#why-thattu) · [How it works](#how-it-works) · [Demo](#finale-demo) · [Architecture](#architecture) · [Status](#status) · [Run it](#getting-started)
 
 </div>
 
