@@ -38,3 +38,50 @@ Don't take this README's word for anything. Three checks; the first two need onl
 
 ---
 
+## 1. The problem: the law is on the buyer's side, the evidence isn't
+
+New flats in India are often handed over with **hollow tiles, floors that slope the wrong way, cracks and seepage**.
+
+| What RERA Section 14(3) gives the buyer | What the buyer has on handover day |
+|---|---|
+| Builder must fix structural and workmanship defects | Their eyes and a coin to tap the floor |
+| Free of charge, within 30 days | No measurement, no record |
+| For defects reported within 5 years of possession | Nothing the builder can't dispute later |
+
+A right is only as strong as the proof behind it. Thattu supplies the proof, and then uses it.
+
+## 2. Who it's for
+
+| User | Moment | What Thattu gives them |
+|---|---|---|
+| Homebuyer | Handover day | A snag list with measurements, before signing anything |
+| Owner | Anytime in the 5-year window | A signed defect notice and a running 30-day clock |
+| Tenant | Move-in and move-out | Signed proof of the flat's condition to protect the deposit |
+| Housing society | Common areas, many flats | One evidence format across the whole building |
+| Builder's QA team | Before handover | Catch defects before buyers do |
+
+**Who pays:** a per-flat inspection for buyers and tenants, and a licence for builders' QA teams and housing societies, who inspect hundreds of units.
+
+## 3. What already exists, and what is new
+
+| Today | Limitation |
+|---|---|
+| Tapping with a coin by ear | Subjective, leaves no record |
+| Professional snagging (thermal camera, moisture meter) | Costly, booked once, report can be disputed |
+| Acoustic tap-testing in research | Lab equipment, not in a buyer's hands |
+| **Thattu** | **The phone measures, the record is tamper-evident, and the legal follow-up is built in** |
+
+No single piece is unprecedented. The loop is new: **measurement → signed evidence → statutory deadline → re-scan → escalation**, offline, on one phone.
+
+## 4. Meet Tikki
+
+<img align="right" src="docs/assets/tikki.svg" width="150" alt="Tikki the gecko in a hard hat, listening to a floor tile with a stethoscope">
+
+House geckos live on nearly every wall in India and announce themselves with a *tik-tik-tik*.
+**Tikki** is Thattu's guide. She taps, she listens, and she walks you through the flat one room at a time,
+in the language you speak at home. When the builder's 30 days run out, she has the complaint ready.
+
+<br clear="right"/>
+
+---
+
