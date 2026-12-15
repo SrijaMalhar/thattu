@@ -3,6 +3,7 @@ package com.srijamalhar.thattu.core.rera
 import com.srijamalhar.thattu.core.evidence.EvidenceRecord
 import com.srijamalhar.thattu.core.evidence.TestKind
 import com.srijamalhar.thattu.core.slope.DrainFall
+import com.srijamalhar.thattu.core.vision.CrackCategory
 import java.util.Locale
 import kotlin.math.abs
 
@@ -33,6 +34,10 @@ object ReraLetters {
                 "Floor falls away from the drain: ${r.location}, ${r.room} (${mm(abs(m.value))} mm per metre the wrong way)."
             r.kind == TestKind.DRAIN && m.value < DrainFall.DEFAULT_MINIMUM_MM_PER_M ->
                 "Floor too flat to drain: ${r.location}, ${r.room} (${mm(m.value)} mm per metre toward the drain)."
+            r.kind == TestKind.CRACK && m.value >= 0.1 ->
+                "Crack: ${r.location}, ${r.room} (${mm(m.value)} mm at its widest, ${CrackCategory.of(m.value).label.lowercase()})."
+            r.kind == TestKind.PONDING && m.value >= 1.0 ->
+                "Water pools instead of reaching the drain: ${r.location}, ${r.room}."
             else -> null
         }
     }
