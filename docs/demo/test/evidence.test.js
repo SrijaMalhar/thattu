@@ -36,3 +36,18 @@ test("editing a record breaks the next link", async () => {
   chain.records[1] = { ...chain.records[1], defectConfidence: 0.1 };
   assert.equal(await chain.firstBrokenLink(), 2);
 });
+
+import { fromQrPayload, isValid, newSigningKey, seal, sealMatches, toQrPayload } from "../evidence.js";
+
+test("seal survives the qr round trip and catches tampering", async () => {
+  const chain = new EvidenceChain();
+  for (let i = 0; i < 3; i++) await chain.append({ ...base, id: `s${i}` });
+  const s = await seal(chain, await newSigningKey());
+  const back = fromQrPayload(toQrPayload(s));
+  assert.ok(await sealMatches(back, chain));
+  assert.ok(toQrPayload(s).length < 400);
+  chain.records[2] = { ...chain.records[2], room: "Kitchen" };
+  assert.equal(await sealMatches(back, chain), false);
+  assert.equal(await isValid({ ...back, head: "f".repeat(64) }), false);
+  assert.equal(fromQrPayload("hello"), null);
+});
