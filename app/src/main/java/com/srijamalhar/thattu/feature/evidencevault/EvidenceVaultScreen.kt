@@ -1,0 +1,84 @@
+package com.srijamalhar.thattu.feature.evidencevault
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.srijamalhar.thattu.ui.appContainer
+import com.srijamalhar.thattu.ui.components.MutedText
+import com.srijamalhar.thattu.ui.components.QrCode
+import com.srijamalhar.thattu.ui.components.ScreenFrame
+import com.srijamalhar.thattu.ui.components.SectionCard
+import com.srijamalhar.thattu.ui.components.VerdictChip
+import com.srijamalhar.thattu.ui.theme.Brand
+import com.srijamalhar.thattu.ui.theme.Verdict
+import java.util.Locale
+
+@Composable
+fun EvidenceVaultScreen(onBack: () -> Unit) {
+    val vm: EvidenceVaultViewModel = viewModel(factory = EvidenceVaultViewModel.factory(appContainer()))
+    val state by vm.state.collectAsStateWithLifecycle()
+
+    ScreenFrame("Evidence vault", onBack) {
+        MutedText("Each finding carries the SHA-256 hash of the one before it. Sealing signs the last hash with a key locked in this phone's secure hardware.")
+
+        SectionCard {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = vm::seal, enabled = state.rows.isNotEmpty()) { Text("Seal report") }
+                OutlinedButton(onClick = vm::clear) { Text("Clear") }
+            }
+            if (state.chainIntact) {
+                VerdictChip("Chain intact · ${state.rows.size} records", Verdict.Good)
+            } else {
+                VerdictChip("Chain broken", Verdict.Bad, onColor = Brand.Ink)
+            }
+            state.sealPayload?.let { payload ->
+                QrCode(payload)
+                Text(payload, fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = Brand.Muted)
+                when (state.sealValid) {
+                    true -> VerdictChip("Signature verified · key in ${state.keyLevel}", Verdict.Good)
+                    false -> VerdictChip("Signature does not match", Verdict.Bad, onColor = Brand.Ink)
+                    null -> Unit
+                }
+            }
+        }
+
+        if (state.rows.isEmpty()) MutedText("No findings yet. Run a tap test or a slope check.")
+        for (row in state.rows) {
+            val r = row.record
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(if (row.linkHolds) Brand.SurfaceHigh else Verdict.Bad.copy(alpha = 0.25f))
+                    .padding(12.dp),
+            ) {
+                val value = r.measurement?.let { "%.2f %s".format(Locale.ROOT, it.value, it.unit) } ?: ""
+                Text("${r.kind.name} · ${r.room} · ${r.location} · $value", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    "prev ${r.previousHash.take(12)}… → ${row.hash.take(12)}…",
+                    fontFamily = FontFamily.Monospace,
+                    fontSize = 11.sp,
+                    color = Brand.Muted,
+                )
+            }
+        }
+    }
+}
