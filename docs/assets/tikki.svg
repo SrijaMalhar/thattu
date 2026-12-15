@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Tikki, the Thattu gecko, listening to a floor tile">
+  <title>Tikki, the Thattu gecko</title>
+  <!-- floor tiles -->
+  <g stroke="#D4C09C" stroke-width="3">
+    <rect x="36" y="318" width="160" height="62" rx="10" fill="#F6ECD9"/>
+    <rect x="204" y="318" width="160" height="62" rx="10" fill="#F6ECD9"/>
+  </g>
+  <!-- tail -->
+  <path d="M245 300 C 330 310 360 250 322 214 C 300 194 274 214 292 232" fill="none" stroke="#0F4C4A" stroke-width="28" stroke-linecap="round"/>
+  <path d="M245 300 C 330 310 360 250 322 214 C 300 194 274 214 292 232" fill="none" stroke="#2BB5A3" stroke-width="20" stroke-linecap="round"/>
+  <!-- back feet -->
+  <g fill="#2BB5A3" stroke="#0F4C4A" stroke-width="4">
+    <ellipse cx="150" cy="318" rx="26" ry="13"/>
+    <ellipse cx="250" cy="318" rx="26" ry="13"/>
+  </g>
+  <g fill="#2BB5A3" stroke="#0F4C4A" stroke-width="3">
+    <circle cx="126" cy="324" r="7"/><circle cx="140" cy="330" r="7"/><circle cx="156" cy="331" r="7"/>
+    <circle cx="244" cy="331" r="7"/><circle cx="260" cy="330" r="7"/><circle cx="274" cy="324" r="7"/>
+  </g>
+  <!-- body -->
+  <ellipse cx="200" cy="262" rx="72" ry="60" fill="#2BB5A3" stroke="#0F4C4A" stroke-width="4"/>
+  <ellipse cx="200" cy="274" rx="44" ry="40" fill="#CFF5EC"/>
+  <g fill="#1E9C8C"><circle cx="146" cy="252" r="6"/><circle cx="256" cy="244" r="5"/><circle cx="160" cy="292" r="4"/></g>
+  <!-- waving arm -->
+  <path d="M156 258 Q 118 248 110 214" fill="none" stroke="#0F4C4A" stroke-width="24" stroke-linecap="round"/>
+  <path d="M156 258 Q 118 248 110 214" fill="none" stroke="#2BB5A3" stroke-width="16" stroke-linecap="round"/>
+  <g fill="#2BB5A3" stroke="#0F4C4A" stroke-width="3"><circle cx="98" cy="204" r="7"/><circle cx="110" cy="196" r="7"/><circle cx="123" cy="202" r="7"/></g>
+  <!-- stethoscope around the neck, down to the tile -->
+  <path d="M150 222 Q 200 266 250 222" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+  <path d="M250 222 C 290 244 298 286 270 308" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+  <!-- listening arm -->
+  <path d="M242 266 Q 276 282 268 308" fill="none" stroke="#0F4C4A" stroke-width="24" stroke-linecap="round"/>
+  <path d="M242 266 Q 276 282 268 308" fill="none" stroke="#2BB5A3" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="270" cy="318" r="13" fill="#CBD5E1" stroke="#334155" stroke-width="4"/>
+  <circle cx="270" cy="318" r="5" fill="#334155"/>
+  <!-- sound arcs from the tile -->
+  <g fill="none" stroke="#F97316" stroke-width="5" stroke-linecap="round">
+    <path d="M296 298 A 34 34 0 0 1 296 340"/>
+    <path d="M310 286 A 52 52 0 0 1 310 352"/>
+    <path d="M324 274 A 70 70 0 0 1 324 364"/>
+  </g>
+  <!-- head -->
+  <ellipse cx="200" cy="160" rx="96" ry="72" fill="#2BB5A3" stroke="#0F4C4A" stroke-width="4"/>
+  <ellipse cx="132" cy="186" rx="14" ry="8" fill="#FF6F91" opacity="0.75"/>
+  <ellipse cx="268" cy="186" rx="14" ry="8" fill="#FF6F91" opacity="0.75"/>
+  <!-- eyes -->
+  <g stroke="#0F4C4A" stroke-width="4">
+    <circle cx="162" cy="156" r="29" fill="#FFFFFF"/>
+    <circle cx="238" cy="156" r="29" fill="#FFFFFF"/>
+  </g>
+  <circle cx="168" cy="162" r="14" fill="#1B2B34"/>
+  <circle cx="232" cy="162" r="14" fill="#1B2B34"/>
+  <circle cx="173" cy="156" r="5" fill="#FFFFFF"/>
+  <circle cx="237" cy="156" r="5" fill="#FFFFFF"/>
+  <!-- smile -->
+  <path d="M176 196 Q 200 216 224 196" fill="none" stroke="#0F4C4A" stroke-width="5" stroke-linecap="round"/>
+  <!-- hard hat -->
+  <path d="M116 120 Q 118 52 200 50 Q 282 52 284 120 Z" fill="#F5B700" stroke="#0F4C4A" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="190" y="52" width="20" height="66" rx="7" fill="#FFD34D"/>
+  <rect x="100" y="112" width="200" height="18" rx="9" fill="#E0A200" stroke="#0F4C4A" stroke-width="4"/>
+</svg>
