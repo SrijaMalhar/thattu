@@ -15,7 +15,7 @@ class LettersTest {
 
     private fun rec(kind: TestKind, value: Double, location: String) = EvidenceRecord(
         "id-$location", Instant.parse("2026-12-20T10:00:00Z"), "Bathroom", location, kind,
-        Measurement(value, if (kind == TestKind.TAP) "p_hollow" else "mm/m"), "test", null, 0.9, 0.5,
+        Measurement(value, when (kind) { TestKind.TAP -> "p_hollow"; TestKind.CRACK -> "mm"; TestKind.PONDING -> "ponds"; else -> "mm/m" }), "test", null, 0.9, 0.5,
         emptyList(), "test", "0.1.0", EvidenceHash.GENESIS,
     )
 
@@ -35,6 +35,16 @@ class LettersTest {
         assertTrue(d[0].contains("Tile B3") && d[0].contains("95%"))
         assertTrue(d[1].contains("too flat") && d[1].contains("4.2"))
         assertTrue(d[2].contains("wrong way") && d[2].contains("3.0"))
+    }
+
+    @Test
+    fun cracksAndPondingAreListed() {
+        val d = ReraLetters.defects(
+            listOf(rec(TestKind.CRACK, 1.4, "Wall by window"), rec(TestKind.CRACK, 0.05, "Hairline"), rec(TestKind.PONDING, 1.0, "Balcony floor"), rec(TestKind.PONDING, 0.0, "Bath floor")),
+        )
+        assertEquals(2, d.size)
+        assertTrue(d[0].contains("1.4 mm") && d[0].contains("slight"))
+        assertTrue(d[1].startsWith("Water pools"))
     }
 
     @Test
