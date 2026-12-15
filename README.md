@@ -88,6 +88,16 @@ method and calibration, plus two confidences kept apart on purpose.
 The seal proves the records are intact and where they came from. It does not prove a defect is real; the
 confidence scores carry that.
 
+## Finale demo
+
+The jury runs every test, so nothing on stage is pre-recorded.
+
+1. **Blind tile board.** A 3×3 board where two tiles sit over hidden voids. A juror taps anywhere, Thattu paints the map, and we lift the two tiles to show the voids.
+2. **Ponding tray.** A tiled tray with a slight dip. Thattu measures the slope, then maps where poured water pools.
+3. **Crack card.** A cracked sample with a printed marker, measured and compared with an earlier signed scan.
+4. **Signed report.** The snag list and a RERA 14(3) notice in Kannada, with a QR seal a juror can verify.
+5. **Venue floor.** A live tap test on the venue's own floor.
+
 ## Repository layout
 
 ```
