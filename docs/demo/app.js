@@ -197,3 +197,110 @@ $("calibrate").addEventListener("click", () => (mode === "sim" ? calibrateSim() 
 $("reveal").addEventListener("click", () => renderBoard(true));
 $("new-board").addEventListener("click", newBoard);
 newBoard();
+
+// ---------- Tap test: real microphone ----------
+
+let mic = null;
+let micCalibrating = 0;
+const PRE_MS = 10;
+const POST_MS = 80;
+
+async function enableMic() {
+  const stream = await navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false },
+  });
+  let ctx;
+  try { ctx = new AudioContext({ sampleRate: SAMPLE_RATE }); } catch { ctx = new AudioContext(); }
+  const rate = ctx.sampleRate;
+  const source = ctx.createMediaStreamSource(stream);
+  const node = ctx.createScriptProcessor(2048, 1, 1);
+  const detector = new TapDetector(rate);
+  const history = new Float32Array(rate);
+  const pre = Math.floor((rate * PRE_MS) / 1000);
+  const post = Math.floor((rate * POST_MS) / 1000);
+  const pending = [];
+  let total = 0;
+
+  const read = (from, to) => {
+    const out = new Float32Array(to - from);
+    for (let i = from; i < to; i++) out[i - from] = history[i % history.length];
+    return out;
+  };
+
+  node.onaudioprocess = (e) => {
+    const chunk = new Float32Array(e.inputBuffer.getChannelData(0));
+    for (let i = 0; i < chunk.length; i++) history[(total + i) % history.length] = chunk[i];
+    total += chunk.length;
+    pending.push(...detector.process(chunk));
+    while (pending.length && total >= pending[0] + post) {
+      const onset = pending.shift();
+      const from = Math.max(onset - pre, total - history.length);
+      onMicTap(read(from, onset + post), onset - from, rate);
+    }
+  };
+  source.connect(node);
+  node.connect(ctx.destination);
+  mic = { ctx, stream, node, rate };
+}
+
+function stopMic() {
+  if (!mic) return;
+  mic.node.disconnect();
+  mic.stream.getTracks().forEach((t) => t.stop());
+  mic.ctx.close();
+  mic = null;
+}
+
+function startMicCalibration() {
+  refTaps = [];
+  reference = null;
+  micCalibrating = 3;
+  $("calib-status").textContent = "tap a spot you know is solid, 3 times";
+  $("calib-status").className = "muted";
+}
+
+function onMicTap(window, onset, rate) {
+  if (micCalibrating > 0) {
+    refTaps.push(extractFeatures(window, rate, onset));
+    micCalibrating--;
+    if (micCalibrating === 0) setCalibrated();
+    else $("calib-status").textContent = `reference tap ${refTaps.length} of 3 heard`;
+    return;
+  }
+  const label = selected;
+  analyse(window, onset, rate, label, "microphone tap");
+  const next = TILES.find((t) => !results[t] && t !== label);
+  if (next) selected = next;
+}
+
+async function setMode(next) {
+  if (next === mode) return;
+  $("mode-sim").classList.toggle("on", next === "sim");
+  $("mode-mic").classList.toggle("on", next === "mic");
+  reference = null;
+  refTaps = [];
+  results = {};
+  $("calib-status").textContent = "not calibrated";
+  $("calib-status").className = "muted";
+  if (next === "mic") {
+    try {
+      await enableMic();
+      mode = "mic";
+      $("mode-note").textContent =
+        "Listening. Calibrate on a spot you know is solid, then select a tile and tap the real floor with a coin. The heat-map fills in as you go.";
+    } catch {
+      $("mode-sim").classList.add("on");
+      $("mode-mic").classList.remove("on");
+      $("mode-note").textContent = "The microphone isn't available here (permission or browser). The simulated board still runs the same analysis.";
+      return;
+    }
+  } else {
+    stopMic();
+    mode = "sim";
+    $("mode-note").textContent = "Simulated taps use synthetic tile sounds, analysed exactly as the app analyses a real tap.";
+  }
+  newBoard();
+}
+
+$("mode-sim").addEventListener("click", () => setMode("sim"));
+$("mode-mic").addEventListener("click", () => setMode("mic"));
