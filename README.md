@@ -296,3 +296,22 @@ held-out building.
 
 ---
 
+## 10. Roadmap
+
+| Phase | Scope | Status |
+|---|---|---|
+| **Idea round** (Dec 15) | Core algorithms, Android app (tap, slope, vault, RERA), live web demo, 86 tests | Done |
+| **Prototype round** (Dec 16–20) | Real tap dataset and retrained model, Python–Kotlin parity test, release APK, demo video on a real phone | In progress |
+| **Finale** (30 h on the iQOO 16) | Model on the NPU via LiteRT, ARCore heat-map, on-device LLM agent with voice in 3 languages, crack and damp vision, ponding test, C2PA, notice in Kannada | Planned: [finale plan](docs/finale-plan.md) |
+| **After** | Health timeline, move-in vs move-out, society dashboard, key attestation | Planned |
+
+### Finale demo: the jury runs every test
+
+1. **Blind tile board.** Two of nine tiles sit over hidden voids. A juror taps; Thattu maps; we lift the tiles.
+2. **Ponding tray.** A tiled tray with a slight dip: slope measured, then poured water tracked to where it pools.
+3. **Crack card.** A cracked sample with a printed marker, compared against an earlier signed scan.
+4. **Tamper test.** A juror edits a sealed record and scans the QR.
+5. **Venue floor.** A live tap test on the floor we're standing on.
+
+---
+
