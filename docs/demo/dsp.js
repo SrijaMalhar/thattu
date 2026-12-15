@@ -226,3 +226,42 @@ export function extractFeatures(window, rate, onset = 0) {
     clipped,
   };
 }
+
+function stat(xs, minStd) {
+  const mean = xs.reduce((a, b) => a + b, 0) / xs.length;
+  const variance = xs.reduce((a, x) => a + (x - mean) * (x - mean), 0) / xs.length;
+  return { mean, std: Math.max(Math.sqrt(variance), minStd) };
+}
+
+/** Calibration from taps on a tile known to be solid, matching SolidReference in HollowScorer.kt. */
+export function solidReference(taps) {
+  if (taps.length < 3) throw new Error("need at least 3 reference taps");
+  return {
+    logDecay: stat(taps.map((t) => Math.log(Math.max(t.decayMs, 0.5))), 0.15),
+    lowRatio: stat(taps.map((t) => t.lowBandRatio), 0.05),
+    logCentroid: stat(taps.map((t) => Math.log(Math.max(t.centroidHz, 50))), 0.08),
+  };
+}
+
+export function measurementConfidence(tap) {
+  const snr = Math.min(Math.max((tap.snrDb - 10) / 20, 0), 1);
+  const level = tap.peak < 0.02 ? 0.5 : 1;
+  const clip = tap.clipped ? 0.6 : 1;
+  return (0.2 + 0.8 * snr) * level * clip;
+}
+
+/** Hollow probability, measurement confidence and verdict for one tap. */
+export function assessTap(ref, tap, { hollowAbove = 0.7, solidBelow = 0.3, minMeasurement = 0.4 } = {}) {
+  const z = (s, x) => (x - s.mean) / s.std;
+  const zDecay = z(ref.logDecay, Math.log(Math.max(tap.decayMs, 0.5)));
+  const zLow = z(ref.lowRatio, tap.lowBandRatio);
+  const zCentroid = z(ref.logCentroid, Math.log(Math.max(tap.centroidHz, 50)));
+  const evidence = 0.9 * zDecay + 0.7 * zLow - 0.6 * zCentroid;
+  const hollowProbability = 1 / (1 + Math.exp(-0.8 * (evidence - 3)));
+  const measurement = measurementConfidence(tap);
+  let verdict = "UNCERTAIN";
+  if (measurement < minMeasurement) verdict = "RETAKE";
+  else if (hollowProbability >= hollowAbove) verdict = "HOLLOW";
+  else if (hollowProbability <= solidBelow) verdict = "SOLID";
+  return { verdict, hollowProbability, measurementConfidence: measurement };
+}
