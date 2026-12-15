@@ -1,12 +1,21 @@
-# Thattu
+<div align="center">
 
-**Your phone becomes a home inspector that hears what's behind your walls.**
+<img src="docs/assets/banner.svg" alt="Thattu: Tap. Prove. Fix. Your phone becomes a home inspector that hears what's behind your walls." width="100%">
 
-*Thattu* means "tap" in Kannada. Thattu turns an ordinary Android phone into an offline home
-inspector: it finds defects in a flat, records signed proof, and pushes the builder to fix them
-under RERA Section 14(3).
+<br/>
 
-Built for the iQOO Builders Cup: India Edition (Smart Living track).
+[![Android](https://img.shields.io/badge/Android-Kotlin%20%2B%20Compose-3DDC84?logo=android&logoColor=white)](#tech-stack)
+[![On-device AI](https://img.shields.io/badge/AI-on--device%20%C2%B7%20offline-2BB5A3)](#how-it-works)
+[![Evidence](https://img.shields.io/badge/evidence-SHA--256%20%2B%20ECDSA-F5B700)](#signed-evidence)
+[![Track](https://img.shields.io/badge/iQOO%20Builders%20Cup-Smart%20Living-0F2C35)](#why-thattu)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+**Thattu** (ತಟ್ಟು, "tap" in Kannada) turns an ordinary Android phone into an offline home inspector.<br/>
+It finds defects in a flat, records signed proof, and pushes the builder to fix them.
+
+[Why](#why-thattu) · [How it works](#how-it-works) · [Demo](#finale-demo) · [Architecture](#architecture) · [Status](#status) · [Run it](#getting-started)
+
+</div>
 
 ## The loop: Detect → Prove → Enforce
 
