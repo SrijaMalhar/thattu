@@ -3,6 +3,8 @@ package com.srijamalhar.thattu.di
 import android.content.Context
 import android.os.Build
 import com.srijamalhar.thattu.data.db.ThattuDatabase
+import com.srijamalhar.thattu.data.prefs.ProfileStore
+import com.srijamalhar.thattu.data.repository.ClaimRepository
 import com.srijamalhar.thattu.data.repository.EvidenceRepository
 import com.srijamalhar.thattu.platform.audio.MicSource
 import com.srijamalhar.thattu.platform.security.KeystoreSigner
@@ -23,6 +25,10 @@ class AppContainer(val context: Context) {
 
     val appVersion: String =
         runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "dev"
+
+    val claims: ClaimRepository by lazy { ClaimRepository(database.claims()) }
+
+    val profile: ProfileStore by lazy { ProfileStore(context) }
 
     val evidence: EvidenceRepository by lazy {
         EvidenceRepository(database.evidence(), signer, device, appVersion)
