@@ -179,3 +179,10 @@ python -m thattu_ml.train --synthetic 400 --out runs/tap_model.json   # pipeline
 
 To train on real taps, record them as described in [docs/data-collection.md](docs/data-collection.md)
 and run `python -m thattu_ml.train --data data/raw`.
+
+## Privacy and limits
+
+- **On the phone.** Audio, photos and readings are analysed on the device. Nothing leaves it unless you share a report.
+- **A screening tool.** Thattu finds likely defects and documents them. Serious findings should be checked by a qualified engineer.
+- **What the camera can't see.** Hidden moisture behind a dry surface still needs a moisture meter.
+- **Every floor is different.** Each new floor type starts with a few calibration taps on a tile known to be solid.
