@@ -9,12 +9,11 @@
 [![Evidence](https://img.shields.io/badge/evidence-SHA--256%20%2B%20ECDSA-F5B700)](#signed-evidence)
 [![Track](https://img.shields.io/badge/iQOO%20Builders%20Cup-Smart%20Living-0F2C35)](#why-thattu)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Live demo](https://img.shields.io/badge/live%20demo-open%20on%20your%20phone-F97316)](https://srijamalhar.github.io/thattu/)
 
 **Thattu** (ತಟ್ಟು, "tap" in Kannada) turns an ordinary Android phone into an offline home inspector.<br/>
 It finds defects in a flat, records signed proof, and pushes the builder to fix them.
 
-**[Try the live demo](https://srijamalhar.github.io/thattu/)** · [Why](#why-thattu) · [How it works](#how-it-works) · [Demo](#finale-demo) · [Architecture](#architecture) · [Status](#status) · [Run it](#getting-started)
+**[See the demo](#live-demo)** · [Why](#why-thattu) · [How it works](#how-it-works) · [Demo](#finale-demo) · [Architecture](#architecture) · [Status](#status) · [Run it](#getting-started)
 
 </div>
 
@@ -48,7 +47,7 @@ and scores every finding for severity and confidence.
 
 ## Live demo
 
-**[srijamalhar.github.io/thattu](https://srijamalhar.github.io/thattu/)**: open it on a phone, nothing to install.
+The demo runs in any browser straight from the `docs/` folder: `python -m http.server --directory docs 8000`, then open `http://localhost:8000` on a laptop or phone.
 
 <img src="docs/assets/demo-preview.png" alt="Thattu live demo: blind tile board, floor slope and signed evidence vault" width="100%">
 
