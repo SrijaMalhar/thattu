@@ -30,7 +30,7 @@ Don't take this README's word for anything. Three checks; the first two need onl
 
 | # | Check | Where | What you should see |
 |---|---|---|---|
-| 1 | Find the two hollow tiles on a blind 3×3 board | [Live demo](#12-run-it) → **Tap test** | The heat-map marks the two tiles over voids |
+| 1 | Find the two hollow tiles on a blind 3×3 board | [Live demo](https://srijamalhar.github.io/thattu/) → **Tap test** | The heat-map marks the two tiles over voids |
 | 2 | Edit one evidence record after it has been sealed | Live demo → **Evidence** | The QR seal stops verifying, and the broken link is named |
 | 3 | Run every rule that makes a decision | `./gradlew :core:test` · `pytest` · `node --test` | 86 tests across Kotlin, Python and JavaScript |
 
