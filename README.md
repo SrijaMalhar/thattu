@@ -186,3 +186,10 @@ and run `python -m thattu_ml.train --data data/raw`.
 - **A screening tool.** Thattu finds likely defects and documents them. Serious findings should be checked by a qualified engineer.
 - **What the camera can't see.** Hidden moisture behind a dry surface still needs a moisture meter.
 - **Every floor is different.** Each new floor type starts with a few calibration taps on a tile known to be solid.
+
+---
+
+<div align="center">
+<img src="docs/assets/tikki.svg" width="64" alt="Tikki"><br/>
+<sub>Built by <a href="https://github.com/SrijaMalhar">Srija Malhar</a> for the iQOO Builders Cup: India Edition · <a href="LICENSE">MIT License</a></sub>
+</div>
