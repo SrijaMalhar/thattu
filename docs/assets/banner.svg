@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" width="1280" height="420" role="img" aria-label="Thattu: Tap. Prove. Fix. Your phone becomes a home inspector that hears what's behind your walls.">
+  <title>Thattu banner</title>
+  <defs><clipPath id="card"><rect width="1280" height="420" rx="28"/></clipPath></defs>
+  <g clip-path="url(#card)">
+    <rect width="1280" height="420" fill="#0F2C35"/>
+    <g stroke="#163C47" stroke-width="2"><path d="M0 0V420" /><path d="M80 0V420" /><path d="M160 0V420" /><path d="M240 0V420" /><path d="M320 0V420" /><path d="M400 0V420" /><path d="M480 0V420" /><path d="M560 0V420" /><path d="M640 0V420" /><path d="M720 0V420" /><path d="M800 0V420" /><path d="M880 0V420" /><path d="M960 0V420" /><path d="M1040 0V420" /><path d="M1120 0V420" /><path d="M1200 0V420" /><path d="M1280 0V420" /><path d="M0 0H1280" /><path d="M0 80H1280" /><path d="M0 160H1280" /><path d="M0 240H1280" /><path d="M0 320H1280" /><path d="M0 400H1280" /></g>
+    <circle cx="225" cy="215" r="170" fill="#13404B"/>
+  </g>
+  <g transform="translate(30 10) scale(0.98)">
+    <g stroke="#D4C09C" stroke-width="3">
+    <rect x="36" y="318" width="160" height="62" rx="10" fill="#F6ECD9"/>
+    <rect x="204" y="318" width="160" height="62" rx="10" fill="#F6ECD9"/>
+  </g>
+  <path d="M245 300 C 330 310 360 250 322 214 C 300 194 274 214 292 232" fill="none" stroke="#0F4C4A" stroke-width="28" stroke-linecap="round"/>
+  <path d="M245 300 C 330 310 360 250 322 214 C 300 194 274 214 292 232" fill="none" stroke="#2BB5A3" stroke-width="20" stroke-linecap="round"/>
+  <g fill="#2BB5A3" stroke="#0F4C4A" stroke-width="4">
+    <ellipse cx="150" cy="318" rx="26" ry="13"/>
+    <ellipse cx="250" cy="318" rx="26" ry="13"/>
+  </g>
+  <g fill="#2BB5A3" stroke="#0F4C4A" stroke-width="3">
+    <circle cx="126" cy="324" r="7"/><circle cx="140" cy="330" r="7"/><circle cx="156" cy="331" r="7"/>
+    <circle cx="244" cy="331" r="7"/><circle cx="260" cy="330" r="7"/><circle cx="274" cy="324" r="7"/>
+  </g>
+  <ellipse cx="200" cy="262" rx="72" ry="60" fill="#2BB5A3" stroke="#0F4C4A" stroke-width="4"/>
+  <ellipse cx="200" cy="274" rx="44" ry="40" fill="#CFF5EC"/>
+  <g fill="#1E9C8C"><circle cx="146" cy="252" r="6"/><circle cx="256" cy="244" r="5"/><circle cx="160" cy="292" r="4"/></g>
+  <path d="M156 258 Q 118 248 110 214" fill="none" stroke="#0F4C4A" stroke-width="24" stroke-linecap="round"/>
+  <path d="M156 258 Q 118 248 110 214" fill="none" stroke="#2BB5A3" stroke-width="16" stroke-linecap="round"/>
+  <g fill="#2BB5A3" stroke="#0F4C4A" stroke-width="3"><circle cx="98" cy="204" r="7"/><circle cx="110" cy="196" r="7"/><circle cx="123" cy="202" r="7"/></g>
+  <path d="M150 222 Q 200 266 250 222" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+  <path d="M250 222 C 290 244 298 286 270 308" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round"/>
+  <path d="M242 266 Q 276 282 268 308" fill="none" stroke="#0F4C4A" stroke-width="24" stroke-linecap="round"/>
+  <path d="M242 266 Q 276 282 268 308" fill="none" stroke="#2BB5A3" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="270" cy="318" r="13" fill="#CBD5E1" stroke="#334155" stroke-width="4"/>
+  <circle cx="270" cy="318" r="5" fill="#334155"/>
+  <g fill="none" stroke="#F97316" stroke-width="5" stroke-linecap="round">
+    <path d="M296 298 A 34 34 0 0 1 296 340"/>
+    <path d="M310 286 A 52 52 0 0 1 310 352"/>
+    <path d="M324 274 A 70 70 0 0 1 324 364"/>
+  </g>
+  <ellipse cx="200" cy="160" rx="96" ry="72" fill="#2BB5A3" stroke="#0F4C4A" stroke-width="4"/>
+  <ellipse cx="132" cy="186" rx="14" ry="8" fill="#FF6F91" opacity="0.75"/>
+  <ellipse cx="268" cy="186" rx="14" ry="8" fill="#FF6F91" opacity="0.75"/>
+  <g stroke="#0F4C4A" stroke-width="4">
+    <circle cx="162" cy="156" r="29" fill="#FFFFFF"/>
+    <circle cx="238" cy="156" r="29" fill="#FFFFFF"/>
+  </g>
+  <circle cx="168" cy="162" r="14" fill="#1B2B34"/>
+  <circle cx="232" cy="162" r="14" fill="#1B2B34"/>
+  <circle cx="173" cy="156" r="5" fill="#FFFFFF"/>
+  <circle cx="237" cy="156" r="5" fill="#FFFFFF"/>
+  <path d="M176 196 Q 200 216 224 196" fill="none" stroke="#0F4C4A" stroke-width="5" stroke-linecap="round"/>
+  <path d="M116 120 Q 118 52 200 50 Q 282 52 284 120 Z" fill="#F5B700" stroke="#0F4C4A" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="190" y="52" width="20" height="66" rx="7" fill="#FFD34D"/>
+  <rect x="100" y="112" width="200" height="18" rx="9" fill="#E0A200" stroke="#0F4C4A" stroke-width="4"/>
+  </g>
+  <g font-family="Inter, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="466" y="150" font-size="104" font-weight="800" fill="#FFFFFF" letter-spacing="-2">Thattu</text>
+    <text x="470" y="206" font-size="44" font-weight="700" fill="#F5B700">Tap. Prove. Fix.</text>
+    <text x="470" y="252" font-size="26" fill="#CFE9E4">Your phone becomes a home inspector</text>
+    <text x="470" y="286" font-size="26" fill="#CFE9E4">that hears what&#8217;s behind your walls.</text>
+    <rect x="470" y="318" width="175" height="44" rx="22" fill="#15414C" stroke="#2BB5A3" stroke-width="2"/><text x="557.5" y="347" text-anchor="middle" font-size="20" font-weight="600" fill="#E6FFFA">On-device AI</text><rect x="661" y="318" width="187" height="44" rx="22" fill="#15414C" stroke="#2BB5A3" stroke-width="2"/><text x="754.5" y="347" text-anchor="middle" font-size="20" font-weight="600" fill="#E6FFFA">Works offline</text><rect x="864" y="318" width="210" height="44" rx="22" fill="#15414C" stroke="#2BB5A3" stroke-width="2"/><text x="969.0" y="347" text-anchor="middle" font-size="20" font-weight="600" fill="#E6FFFA">Signed evidence</text><rect x="1090" y="318" width="152" height="44" rx="22" fill="#15414C" stroke="#2BB5A3" stroke-width="2"/><text x="1166.0" y="347" text-anchor="middle" font-size="20" font-weight="600" fill="#E6FFFA">RERA 14(3)</text>
+  </g>
+</svg>
