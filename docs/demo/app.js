@@ -480,3 +480,126 @@ $("clear").addEventListener("click", () => {
   $("vault-count").textContent = "0";
   renderVault();
 });
+
+// ---------- RERA clock and drafted letters ----------
+
+const todayIso = () => {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+};
+const claim = { rescan: null, rescanOn: null };
+const STAGE_TEXT = {
+  OUTSIDE_LIABILITY: "Outside the 5-year window",
+  AWAITING_REPAIR: "Builder still has time",
+  RESCAN_DUE: "Re-scan due",
+  FIXED: "Repair verified",
+  ESCALATE: "Escalate to K-RERA",
+};
+
+function findings() {
+  const lines = [];
+  for (const r of chain.records) {
+    if (r.kind === "TAP" && r.measurement && r.measurement.value >= 0.7) {
+      lines.push(`Hollow-sounding tile: ${r.location}, ${r.room} (hollow probability ${Math.round(r.measurement.value * 100)}%).`);
+    }
+    if (r.kind === "DRAIN" && r.measurement && r.measurement.value < 10) {
+      const v = r.measurement.value;
+      lines.push(v < 0
+        ? `Floor falls away from the drain: ${r.location}, ${r.room} (${Math.abs(v).toFixed(1)} mm per metre the wrong way).`
+        : `Floor too flat to drain: ${r.location}, ${r.room} (${v.toFixed(1)} mm per metre toward the drain).`);
+    }
+  }
+  return lines.length ? lines : ["[No defects recorded yet. Run the tap test or slope check first.]"];
+}
+
+async function letter(st, possession, served, due) {
+  const list = findings().map((l, i) => `${i + 1}. ${l}`).join("\n");
+  const head = chain.records.length ? (await chain.head()).slice(0, 32) + "…" : "[not sealed yet]";
+  if (st === "ESCALATE") {
+    $("letter-title").textContent = "Draft complaint to K-RERA";
+    return `DRAFT COMPLAINT: Karnataka Real Estate Regulatory Authority
+
+Complainant: [Your name], allottee of [Flat no.], [Project name, RERA reg. no.]
+Respondent: [Promoter / builder name]
+
+1. I took possession of the flat on ${possession}.
+2. On ${served} I served a defect notice under Section 14(3) of the
+   Real Estate (Regulation and Development) Act, 2016.
+3. The 30-day period for rectification ended on ${due}. A re-scan on
+   ${claim.rescanOn} found the defects still present.
+
+Defects:
+${list}
+
+Evidence: signed inspection records from Thattu, evidence head ${head}.
+The sealed report and its QR code are attached.
+
+Relief sought: rectification of the defects, or compensation as
+provided under Section 14(3).
+
+[Your name] · [Phone] · [Email]
+
+This draft is generated to help you; review it before filing. It is not legal advice.`;
+  }
+  $("letter-title").textContent = "Defect notice";
+  return `To: [Promoter / builder name]
+Project: [Project name], RERA registration [number]
+Flat: [Flat no.]
+Date: ${served}
+
+Subject: Notice of defects under Section 14(3) of the Real Estate
+(Regulation and Development) Act, 2016
+
+I took possession of the above flat on ${possession}. An inspection
+recorded the following defects:
+
+${list}
+
+Each finding was recorded with its time, location, method and a
+SHA-256 hash, sealed under evidence head ${head}.
+
+Under Section 14(3), I request that these defects be rectified free
+of charge within 30 days, that is by ${due}.
+
+[Your name] · [Phone] · [Email]`;
+}
+
+async function renderClock() {
+  const possession = $("d-possession").value;
+  const served = $("d-served").value;
+  const today = $("d-today").value;
+  if (!possession || !served || !today) return;
+  const c = { possessionOn: possession, noticeServedOn: served, ...claim };
+  const st = stage(c, today);
+  const left = daysLeft(c, today);
+  const due = repairDueOn(served);
+  $("c-days").textContent = Math.abs(left);
+  $("c-days-label").textContent = left >= 0 ? "days left for the builder" : "days past the deadline";
+  $("c-due").textContent = due;
+  $("c-stage").textContent = STAGE_TEXT[st];
+  $("c-stage").className = `verdict ${st}`;
+  $("c-progress").style.width = `${Math.min(Math.max((30 - left) / 30, 0), 1) * 100}%`;
+  if (!isWithinLiability(possession, served)) {
+    $("c-stage").title = `Liability ended on ${liabilityEndsOn(possession)}`;
+  }
+  $("letter").value = await letter(st, possession, served, due);
+}
+
+const t = todayIso();
+$("d-today").value = t;
+$("d-served").value = t;
+$("d-possession").value = `${Number(t.slice(0, 4)) - 1}${t.slice(4)}`;
+for (const id of ["d-possession", "d-served", "d-today"]) $(id).addEventListener("change", renderClock);
+$("rescan-fixed").addEventListener("click", () => { claim.rescan = "FIXED"; claim.rescanOn = $("d-today").value; renderClock(); });
+$("rescan-not").addEventListener("click", () => { claim.rescan = "NOT_FIXED"; claim.rescanOn = $("d-today").value; renderClock(); });
+$("rescan-reset").addEventListener("click", () => { claim.rescan = null; claim.rescanOn = null; renderClock(); });
+$("copy-letter").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("letter").value);
+    $("copy-letter").textContent = "Copied";
+  } catch {
+    $("letter").select();
+  }
+  setTimeout(() => ($("copy-letter").textContent = "Copy text"), 1500);
+});
+renderClock();
