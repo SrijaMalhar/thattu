@@ -16,6 +16,8 @@ import com.srijamalhar.thattu.core.acoustic.TapWindower
 import com.srijamalhar.thattu.core.evidence.EvidenceHash
 import com.srijamalhar.thattu.core.evidence.Measurement
 import com.srijamalhar.thattu.core.evidence.TestKind
+import com.srijamalhar.thattu.core.model.LinearTapModel
+import com.srijamalhar.thattu.core.model.ModelScorer
 import com.srijamalhar.thattu.data.repository.EvidenceDraft
 import com.srijamalhar.thattu.data.repository.EvidenceRepository
 import com.srijamalhar.thattu.di.AppContainer
@@ -48,14 +50,18 @@ data class TileTestState(
     val lastWave: FloatArray? = null,
     val lastOnset: Int = 0,
     val message: String? = null,
+    /** True when a trained model scores the taps; false when the calibrated baseline does. */
+    val usingModel: Boolean = false,
 )
 
 class TileTestViewModel(
     private val mic: MicSource,
     private val evidence: EvidenceRepository,
+    model: LinearTapModel? = null,
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow(TileTestState())
+    private val modelScorer = model?.let { ModelScorer(it) }
+    private val _state = MutableStateFlow(TileTestState(usingModel = modelScorer != null))
     val state: StateFlow<TileTestState> = _state.asStateFlow()
 
     private var listenJob: Job? = null
@@ -115,11 +121,10 @@ class TileTestViewModel(
             return
         }
 
-        val scorer = scorer ?: run {
+        val assessment = scorer?.assess(features) ?: modelScorer?.assess(features) ?: run {
             _state.update { it.copy(message = "Calibrate first: tap a tile you know is solid three times.") }
             return
         }
-        val assessment = scorer.assess(features)
         val label = current.selected
         val results = current.results + (label to TileResult(assessment, features))
         val retake = assessment.verdict == TapVerdict.RETAKE
@@ -142,7 +147,7 @@ class TileTestViewModel(
                     kind = TestKind.TAP,
                     measurement = Measurement(assessment.hollowProbability, "p_hollow"),
                     method = "tap test, ${if (mic.usesUnprocessedSource) "unprocessed" else "voice"} microphone source",
-                    calibration = "${referenceTaps.size} taps on a solid reference tile",
+                    calibration = if (scorer != null) "${referenceTaps.size} taps on a solid reference tile" else "trained tap model",
                     measurementConfidence = assessment.measurementConfidence,
                     defectConfidence = assessment.hollowProbability,
                     mediaSha256 = listOf(sha256(window.samples)),
@@ -157,7 +162,7 @@ class TileTestViewModel(
 
     companion object {
         fun factory(container: AppContainer) = viewModelFactory {
-            initializer { TileTestViewModel(container.mic, container.evidence) }
+            initializer { TileTestViewModel(container.mic, container.evidence, container.tapModel) }
         }
 
         private fun sha256(samples: FloatArray): String {
