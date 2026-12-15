@@ -444,10 +444,13 @@ $("seal").addEventListener("click", async () => {
   $("qr").innerHTML = "";
   $("qr-text").textContent = payload;
   try {
-    // eslint-disable-next-line no-undef
-    new QRCode($("qr"), { text: payload, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.L });
+    // qrcode-generator is loaded as a classic script and exposes a global.
+    const qr = globalThis.qrcode(0, "L");
+    qr.addData(payload);
+    qr.make();
+    $("qr").innerHTML = qr.createSvgTag(3, 2);
   } catch {
-    $("qr").textContent = "QR library unavailable";
+    $("qr").textContent = "QR code could not be drawn; the payload is shown alongside.";
   }
   showStatus(true, `Sealed ${chain.records.length} records. Head ${sealed.head.slice(0, 16)}…`);
   renderVault();
