@@ -82,7 +82,11 @@ fun ReraScreen(onBack: () -> Unit) {
                 )
                 MutedText("Repair due ${claim.claim.repairDueOn}")
                 val (label, colour) = stageChip(stage)
-                VerdictChip(label, colour, onColor = if (colour == Verdict.Bad || colour == Verdict.Neutral) Brand.Ink else androidx.compose.ui.graphics.Color(0xFF06140C))
+                if (colour == Verdict.Bad || colour == Verdict.Neutral) {
+                    VerdictChip(label, colour, onColor = Brand.Ink)
+                } else {
+                    VerdictChip(label, colour)
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = { vm.rescan(fixed = true) }) { Text("Re-scan: fixed") }
                     OutlinedButton(onClick = { vm.rescan(fixed = false) }) { Text("Re-scan: still there") }
