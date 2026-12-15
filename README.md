@@ -135,11 +135,14 @@ docs/   data-collection protocol and assets
 
 ## Tech stack
 
-- Kotlin, Jetpack Compose, CameraX, ARCore
-- LiteRT on the NPU for the tap and crack models
-- MediaPipe LLM Inference for the on-device agent
-- Android Keystore and C2PA for signed evidence
-- Python, NumPy and scikit-learn for model training
+| Layer | Choice | Why |
+| --- | --- | --- |
+| App | Kotlin, Jetpack Compose, CameraX | Native sensor access and a fast camera pipeline |
+| Spatial | ARCore | Anchors each tap to the floor for the heat-map |
+| On-device models | LiteRT on the Snapdragon NPU | Fast, offline and light on battery |
+| Agent | MediaPipe LLM Inference, small quantised open model | Voice guidance that chooses the next test |
+| Evidence | SHA-256 hash chain, Android Keystore (EC P-256), C2PA | Tamper-evident and verifiable by anyone |
+| Training | Python, NumPy, scikit-learn | Features identical to the app's Kotlin |
 
 ## Build
 
