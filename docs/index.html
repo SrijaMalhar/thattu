@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thattu · Live demo</title>
+  <meta name="description" content="Thattu turns your phone into a home inspector that hears what's behind your walls. Live demo: tap test, floor slope, signed evidence and the RERA clock.">
+  <meta name="theme-color" content="#0F2C35">
+  <link rel="icon" href="assets/tikki.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo/style.css">
+</head>
+<body>
+  <header class="hero">
+    <img class="hero-mascot" src="assets/tikki.svg" alt="Tikki the gecko, Thattu's guide" width="96" height="96">
+    <div>
+      <h1>Thattu <span class="pill">Live demo</span></h1>
+      <p class="tagline">Tap. Prove. Fix.</p>
+      <p class="sub">Your phone becomes a home inspector that hears what's behind your walls. Everything below runs in your browser with the same maths as the Android app.</p>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Demo sections">
+    <button role="tab" aria-selected="true" data-tab="tap">Tap test</button>
+    <button role="tab" aria-selected="false" data-tab="slope">Floor slope</button>
+    <button role="tab" aria-selected="false" data-tab="vault">Evidence <span id="vault-count" class="count">0</span></button>
+    <button role="tab" aria-selected="false" data-tab="rera">RERA clock</button>
+  </nav>
+
+  <main>
+    <!-- Tap test -->
+    <section id="tab-tap" class="panel" role="tabpanel">
+      <div class="card">
+        <h2>Find the hollow tiles</h2>
+        <p class="muted">Two tiles on this board sit over hidden voids. Calibrate on a solid tile, then tap the board and watch the heat-map.</p>
+        <div class="seg" role="group" aria-label="Tap source">
+          <button id="mode-sim" class="on">Simulated board</button>
+          <button id="mode-mic">Real microphone</button>
+        </div>
+        <p id="mode-note" class="note">Simulated taps use synthetic tile sounds, analysed exactly as the app analyses a real tap.</p>
+        <ol class="steps">
+          <li><button id="calibrate" class="btn">1 · Calibrate on a solid tile</button> <span id="calib-status" class="muted">not calibrated</span></li>
+          <li><span>2 · Tap any tile on the board</span></li>
+        </ol>
+        <div id="board" class="board" aria-label="3 by 3 tile board"></div>
+        <div class="row">
+          <button id="reveal" class="btn ghost">Reveal hidden voids</button>
+          <button id="new-board" class="btn ghost">New board</button>
+        </div>
+        <p class="legend"><i class="sw solid"></i>Solid <i class="sw uncertain"></i>Uncertain <i class="sw hollow"></i>Hollow <i class="sw retake"></i>Retake</p>
+      </div>
+
+      <div class="card" id="tap-result" hidden>
+        <h3>Last tap · <span id="r-tile"></span></h3>
+        <p><span id="r-verdict" class="verdict"></span></p>
+        <div class="meter"><span>Hollow probability</span><div class="bar"><i id="r-p"></i></div><b id="r-p-v"></b></div>
+        <div class="meter"><span>Measurement confidence</span><div class="bar alt"><i id="r-m"></i></div><b id="r-m-v"></b></div>
+        <canvas id="wave" width="640" height="120" aria-label="Waveform of the last tap"></canvas>
+        <dl class="feats">
+          <div><dt>Centroid</dt><dd id="f-centroid"></dd></div>
+          <div><dt>Below 1 kHz</dt><dd id="f-low"></dd></div>
+          <div><dt>Ring time</dt><dd id="f-decay"></dd></div>
+          <div><dt>Loudness over room</dt><dd id="f-snr"></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Slope -->
+    <section id="tab-slope" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <h2>Does the floor drain?</h2>
+        <p class="muted">Lay the phone flat with its top edge pointing at the drain. Take a reading, turn the phone 180° on the same spot, and take another. The second reading cancels the sensor's own error.</p>
+        <p id="sensor-note" class="note"></p>
+        <div id="sim-controls" class="sim" hidden>
+          <label>Floor tilt <input id="sim-tilt" type="range" min="0" max="3" step="0.05" value="0.8"> <b id="sim-tilt-v">0.80°</b></label>
+          <label>Falls toward <input id="sim-dir" type="range" min="0" max="355" step="5" value="0"> <b id="sim-dir-v">0°</b></label>
+          <label class="check"><input id="sim-bias" type="checkbox" checked> Phone sensor has a small offset</label>
+        </div>
+        <div class="row">
+          <button id="read-1" class="btn">Reading 1</button>
+          <button id="read-2" class="btn" disabled>Reading 2 · turned 180°</button>
+        </div>
+        <div id="live-tilt" class="muted"></div>
+      </div>
+      <div class="card" id="slope-result" hidden>
+        <div class="slope-grid">
+          <svg id="arrow" viewBox="0 0 120 120" width="120" height="120" aria-label="Direction water runs">
+            <circle cx="60" cy="60" r="54" fill="none" stroke="currentColor" stroke-opacity=".25" stroke-width="2"/>
+            <text x="60" y="16" text-anchor="middle" font-size="11" fill="currentColor" opacity=".7">drain</text>
+            <g id="arrow-g"><path d="M60 92 L60 30 M60 26 L48 44 M60 26 L72 44" stroke="#F97316" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+          </svg>
+          <div>
+            <p class="big"><span id="s-fall"></span> <small>mm per metre</small></p>
+            <p class="muted">Tilt <b id="s-tilt"></b> · toward drain <b id="s-drain"></b></p>
+            <p><span id="s-verdict" class="verdict"></span></p>
+            <p class="muted" id="s-compare"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evidence vault -->
+    <section id="tab-vault" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <h2>Evidence vault</h2>
+        <p class="muted">Every finding is saved as a record that carries the SHA-256 hash of the one before it. Seal the report to sign the chain's last hash; the QR code lets anyone check it.</p>
+        <div class="row">
+          <button id="seal" class="btn">Seal report</button>
+          <button id="verify" class="btn ghost">Verify</button>
+          <button id="tamper" class="btn ghost danger">Tamper with a record</button>
+          <button id="clear" class="btn ghost">Clear</button>
+        </div>
+        <p id="verify-status" class="status" hidden></p>
+        <div id="qr-wrap" class="qr-wrap" hidden>
+          <div id="qr"></div>
+          <code id="qr-text"></code>
+        </div>
+        <ol id="records" class="records"></ol>
+        <p id="no-records" class="muted">No findings yet. Tap some tiles or take a slope reading.</p>
+      </div>
+    </section>
+
+    <!-- RERA clock -->
+    <section id="tab-rera" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <h2>RERA 14(3) clock</h2>
+        <p class="muted">Defects reported within five years of possession must be fixed by the builder free of charge within 30 days.</p>
+        <div class="form">
+          <label>Possession date <input id="d-possession" type="date"></label>
+          <label>Notice served <input id="d-served" type="date"></label>
+          <label>Today <input id="d-today" type="date"></label>
+        </div>
+        <div class="clock">
+          <p class="big"><span id="c-days"></span> <small id="c-days-label">days left</small></p>
+          <p>Repair due <b id="c-due"></b> · <span id="c-stage" class="verdict"></span></p>
+          <div class="track"><i id="c-progress"></i></div>
+        </div>
+        <div class="row">
+          <button id="rescan-fixed" class="btn ghost">Re-scan: fixed</button>
+          <button id="rescan-not" class="btn ghost danger">Re-scan: still there</button>
+          <button id="rescan-reset" class="btn ghost">Reset</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 id="letter-title">Defect notice</h3>
+        <textarea id="letter" rows="14" readonly></textarea>
+        <div class="row"><button id="copy-letter" class="btn">Copy text</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Thattu prototype for the iQOO Builders Cup: India Edition · <a href="https://github.com/SrijaMalhar/thattu">Source on GitHub</a></p>
+    <p class="muted">A screening tool: serious findings should be checked by a qualified engineer. Audio and readings never leave this page.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script type="module" src="demo/app.js"></script>
+</body>
+</html>
