@@ -218,3 +218,46 @@ reminds the user on day 30. Letters are **drafts**: the user reviews them before
 
 ---
 
+## 7. Evidence you can verify
+
+### Two confidences, kept apart on purpose
+
+| Confidence | Question | Comes from |
+|---|---|---|
+| Measurement | Did the phone capture a clean reading? | SNR, level and clipping; sensor stability |
+| Defect | How strongly does that reading point to a real defect? | Hollow probability; fall toward the drain |
+
+A loud, clean tap on a solid tile is high measurement, low defect. A faint tap on a hollow tile is low measurement:
+Thattu asks for a retake instead of guessing.
+
+### The chain
+
+```mermaid
+flowchart LR
+    G["genesis<br/>000…000"] --> R1["record 1<br/>prev = genesis"] --> R2["record 2<br/>prev = H(record 1)"] --> RN["record n<br/>prev = H(record n−1)"]
+    RN --> S["seal = ECDSA-P256(H(record n))<br/>key in StrongBox or TEE"]
+    S --> Q["QR: thattu1 · head · signature · public key"]
+```
+
+1. **Record.** Time, room, location, test kind, measurement, method, calibration, both confidences, SHA-256 of every
+   photo or audio file, device and app version.
+2. **Canonical JSON.** Sorted keys, no whitespace, six-decimal locale-free numbers, so the same record gives the same
+   bytes on every device and in every language.
+3. **Chain.** Each record carries the hash of the one before it. Records are never edited: a re-scan or repair check
+   appends a new record that points back.
+4. **Seal.** The chain head is signed with an EC P-256 key generated inside StrongBox (or the TEE where StrongBox is
+   absent). The private key never leaves secure hardware.
+5. **QR.** Anyone holding the report scans the QR, recomputes the head from the records and checks the signature.
+
+### Threat model
+
+| Attack | Caught? | How |
+|---|---|---|
+| Edit a measurement after sealing | Yes | Hash no longer matches; the first broken link is reported |
+| Delete or reorder records | Yes | The `previous_hash` links break |
+| Re-sign altered records with another key | Visible | The QR carries the public key; a different key is a different device |
+| Fake a defect (stage a hollow sound, tilt the phone) | No | A seal proves integrity, not truth. Confidences, re-scans and an engineer's review carry that |
+| Change the phone's clock | Not yet | Planned: device key attestation and a trusted time source |
+
+---
+
