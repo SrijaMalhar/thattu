@@ -1,7 +1,6 @@
 package com.srijamalhar.thattu.core.evidence
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.time.Instant
 
@@ -26,10 +25,12 @@ class CanonicalJsonTest {
 
     @Test
     fun keysAreSortedAndCompact() {
-        val json = CanonicalJson.encode(record)
-        assertTrue(json.startsWith("{\"app_version\":\"0.1.0\",\"calibration\":null,\"captured_at\":"))
-        assertTrue(json.contains("\"measurement\":{\"unit\":\"p_hollow\",\"value\":0.92}"))
-        assertTrue(!json.contains(" :") && !json.contains(", "))
+        val expected = "{\"app_version\":\"0.1.0\",\"calibration\":null,\"captured_at\":\"2026-12-16T10:15:30Z\"," +
+            "\"defect_confidence\":0.92,\"device\":\"iQOO 16\",\"id\":\"r1\",\"kind\":\"TAP\",\"location\":\"Tile C3\"," +
+            "\"measurement\":{\"unit\":\"p_hollow\",\"value\":0.92},\"measurement_confidence\":0.95," +
+            "\"media_sha256\":[\"ab\",\"cd\"],\"method\":\"tap test, 5 taps\",\"previous_hash\":\"${"0".repeat(64)}\"," +
+            "\"room\":\"Bathroom\"}"
+        assertEquals(expected, CanonicalJson.encode(record))
     }
 
     @Test
