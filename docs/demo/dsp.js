@@ -163,3 +163,66 @@ export class TapDetector {
     return null;
   }
 }
+
+const BAND_LO = 100;
+const BAND_SPLIT = 1000;
+const BAND_HI = 8000;
+const SPECTRUM_MS = 50;
+const ENVELOPE_HOP_MS = 1;
+const DECAY_RATIO = 0.1;
+
+function rms(x, from, to) {
+  if (to <= from) return 0;
+  let s = 0;
+  for (let i = from; i < to; i++) s += x[i] * x[i];
+  return Math.sqrt(s / (to - from));
+}
+
+/** Acoustic fingerprint of one tap, matching TapFeatures.kt. */
+export function extractFeatures(window, rate, onset = 0) {
+  if (onset < 0 || onset >= window.length) throw new Error("onset must fall inside the window");
+  const tap = window.subarray ? window.subarray(onset) : window.slice(onset);
+
+  let peak = 0;
+  let clipped = false;
+  for (let i = 0; i < tap.length; i++) {
+    const a = Math.abs(tap[i]);
+    if (a > peak) peak = a;
+    if (a >= 0.999) clipped = true;
+  }
+
+  const specLen = Math.min(tap.length, Math.floor((rate * SPECTRUM_MS) / 1000));
+  const spec = spectrum(tap.slice(0, specLen), rate);
+  const total = bandPower(spec, BAND_LO, BAND_HI);
+  const low = bandPower(spec, BAND_LO, BAND_SPLIT);
+
+  const hop = Math.max(Math.floor((rate * ENVELOPE_HOP_MS) / 1000), 1);
+  const frames = Math.floor(tap.length / hop);
+  const env = new Float64Array(frames);
+  for (let f = 0; f < frames; f++) env[f] = rms(tap, f * hop, f * hop + hop);
+
+  let decayMs = 0;
+  let level = 0;
+  if (frames > 0) {
+    let peakIdx = 0;
+    for (let i = 0; i < frames; i++) if (env[i] > env[peakIdx]) peakIdx = i;
+    level = env[peakIdx];
+    const floor = level * DECAY_RATIO;
+    decayMs = (frames - peakIdx) * ENVELOPE_HOP_MS;
+    for (let i = peakIdx + 1; i < frames; i++) {
+      if (env[i] < floor) { decayMs = (i - peakIdx) * ENVELOPE_HOP_MS; break; }
+    }
+  }
+  const background = onset > 0 ? rms(window, 0, onset) : 0;
+  const snrDb = background > 0 && level > 0 ? 20 * Math.log10(level / background) : 60;
+
+  return {
+    peak,
+    centroidHz: centroidHz(spec, BAND_LO, BAND_HI),
+    peakHz: peakHz(spec, BAND_LO, BAND_HI),
+    lowBandRatio: total > 0 ? low / total : 0,
+    decayMs,
+    snrDb,
+    clipped,
+  };
+}
