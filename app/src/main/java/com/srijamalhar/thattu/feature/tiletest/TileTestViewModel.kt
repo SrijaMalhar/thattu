@@ -1,0 +1,169 @@
+package com.srijamalhar.thattu.feature.tiletest
+
+import android.annotation.SuppressLint
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
+import com.srijamalhar.thattu.core.acoustic.HollowScorer
+import com.srijamalhar.thattu.core.acoustic.SolidReference
+import com.srijamalhar.thattu.core.acoustic.TapAssessment
+import com.srijamalhar.thattu.core.acoustic.TapFeatureExtractor
+import com.srijamalhar.thattu.core.acoustic.TapFeatures
+import com.srijamalhar.thattu.core.acoustic.TapVerdict
+import com.srijamalhar.thattu.core.acoustic.TapWindow
+import com.srijamalhar.thattu.core.acoustic.TapWindower
+import com.srijamalhar.thattu.core.evidence.EvidenceHash
+import com.srijamalhar.thattu.core.evidence.Measurement
+import com.srijamalhar.thattu.core.evidence.TestKind
+import com.srijamalhar.thattu.data.repository.EvidenceDraft
+import com.srijamalhar.thattu.data.repository.EvidenceRepository
+import com.srijamalhar.thattu.di.AppContainer
+import com.srijamalhar.thattu.platform.audio.MicSource
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+
+val TILE_LABELS = listOf("A", "B", "C").flatMap { row -> (1..3).map { "$row$it" } }
+
+data class TileResult(val assessment: TapAssessment, val features: TapFeatures)
+
+data class TileTestState(
+    val room: String = "Living room",
+    val listening: Boolean = false,
+    val calibrating: Boolean = false,
+    val referenceTaps: Int = 0,
+    val calibrated: Boolean = false,
+    val selected: String = TILE_LABELS.first(),
+    val results: Map<String, TileResult> = emptyMap(),
+    val lastLabel: String? = null,
+    val lastWave: FloatArray? = null,
+    val lastOnset: Int = 0,
+    val message: String? = null,
+)
+
+class TileTestViewModel(
+    private val mic: MicSource,
+    private val evidence: EvidenceRepository,
+) : ViewModel() {
+
+    private val _state = MutableStateFlow(TileTestState())
+    val state: StateFlow<TileTestState> = _state.asStateFlow()
+
+    private var listenJob: Job? = null
+    private val referenceTaps = mutableListOf<TapFeatures>()
+    private var scorer: HollowScorer? = null
+
+    /** The screen asks for RECORD_AUDIO before calling this. */
+    @SuppressLint("MissingPermission")
+    fun startListening() {
+        if (listenJob != null) return
+        val windower = TapWindower(mic.sampleRate)
+        listenJob = viewModelScope.launch {
+            _state.update { it.copy(listening = true, message = null) }
+            try {
+                mic.chunks().collect { chunk -> for (w in windower.process(chunk)) onTap(w) }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _state.update { it.copy(message = "Microphone unavailable: ${e.message}") }
+            } finally {
+                _state.update { it.copy(listening = false) }
+                listenJob = null
+            }
+        }
+    }
+
+    fun stopListening() {
+        listenJob?.cancel()
+    }
+
+    fun startCalibration() {
+        referenceTaps.clear()
+        scorer = null
+        _state.update { it.copy(calibrating = true, calibrated = false, referenceTaps = 0, message = null) }
+    }
+
+    fun select(label: String) = _state.update { it.copy(selected = label) }
+
+    fun setRoom(room: String) = _state.update { it.copy(room = room) }
+
+    fun clearBoard() = _state.update { it.copy(results = emptyMap(), selected = TILE_LABELS.first(), lastLabel = null) }
+
+    private suspend fun onTap(window: TapWindow) {
+        val features = withContext(Dispatchers.Default) {
+            TapFeatureExtractor.extract(window.samples, mic.sampleRate, window.onsetIndex)
+        }
+        val current = _state.value
+
+        if (current.calibrating) {
+            referenceTaps += features
+            if (referenceTaps.size >= SolidReference.MIN_TAPS) {
+                scorer = HollowScorer(SolidReference(referenceTaps.toList()))
+                _state.update { it.copy(calibrating = false, calibrated = true, referenceTaps = referenceTaps.size) }
+            } else {
+                _state.update { it.copy(referenceTaps = referenceTaps.size) }
+            }
+            return
+        }
+
+        val scorer = scorer ?: run {
+            _state.update { it.copy(message = "Calibrate first: tap a tile you know is solid three times.") }
+            return
+        }
+        val assessment = scorer.assess(features)
+        val label = current.selected
+        val results = current.results + (label to TileResult(assessment, features))
+        val retake = assessment.verdict == TapVerdict.RETAKE
+        val next = if (retake) label else TILE_LABELS.firstOrNull { it !in results } ?: label
+        _state.update {
+            it.copy(
+                results = results,
+                selected = next,
+                lastLabel = label,
+                lastWave = window.samples,
+                lastOnset = window.onsetIndex,
+                message = if (retake) "That tap was too quiet or clipped. Tap tile $label again." else null,
+            )
+        }
+        if (!retake) {
+            evidence.append(
+                EvidenceDraft(
+                    room = current.room,
+                    location = "Tile $label",
+                    kind = TestKind.TAP,
+                    measurement = Measurement(assessment.hollowProbability, "p_hollow"),
+                    method = "tap test, ${if (mic.usesUnprocessedSource) "unprocessed" else "voice"} microphone source",
+                    calibration = "${referenceTaps.size} taps on a solid reference tile",
+                    measurementConfidence = assessment.measurementConfidence,
+                    defectConfidence = assessment.hollowProbability,
+                    mediaSha256 = listOf(sha256(window.samples)),
+                ),
+            )
+        }
+    }
+
+    override fun onCleared() {
+        stopListening()
+    }
+
+    companion object {
+        fun factory(container: AppContainer) = viewModelFactory {
+            initializer { TileTestViewModel(container.mic, container.evidence) }
+        }
+
+        private fun sha256(samples: FloatArray): String {
+            val bytes = ByteBuffer.allocate(samples.size * 4).order(ByteOrder.LITTLE_ENDIAN)
+            samples.forEach { bytes.putFloat(it) }
+            return EvidenceHash.sha256Hex(bytes.array())
+        }
+    }
+}
