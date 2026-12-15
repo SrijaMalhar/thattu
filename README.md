@@ -161,14 +161,21 @@ Prototype in progress for the iQOO Builders Cup. Core logic is built and tested:
 - [ ] Crack and damp vision model
 - [ ] Snag list, RERA notice and K-RERA complaint generation
 
-## Build
+## Getting started
 
-Open the project in Android Studio and run the `app` configuration, or:
+```bash
+git clone https://github.com/SrijaMalhar/thattu
+cd thattu
 
+# Kotlin core: acoustics, slope, evidence, RERA clock
+./gradlew :core:test
+
+# Python: tap features and training
+cd ml
+pip install -r requirements.txt
+python -m pytest
+python -m thattu_ml.train --synthetic 400 --out runs/tap_model.json   # pipeline check
 ```
-./gradlew :core:test        # pure Kotlin unit tests
-./gradlew :app:assembleDebug
-```
 
-Python tooling lives in [`ml/`](ml/README.md).
-
+To train on real taps, record them as described in [docs/data-collection.md](docs/data-collection.md)
+and run `python -m thattu_ml.train --data data/raw`.
