@@ -15,6 +15,24 @@ class GrayImage(val width: Int, val height: Int, val pixels: ByteArray = ByteArr
 
     fun inside(x: Int, y: Int) = x in 0 until width && y in 0 until height
 
+    /** The image turned clockwise by 0, 90, 180 or 270 degrees, as camera frames report their rotation. */
+    fun rotated(degrees: Int): GrayImage {
+        val turns = ((degrees % 360) + 360) % 360 / 90
+        if (turns == 0) return GrayImage(width, height, pixels.copyOf())
+        val w = if (turns % 2 == 1) height else width
+        val h = if (turns % 2 == 1) width else height
+        val out = GrayImage(w, h)
+        for (y in 0 until height) for (x in 0 until width) {
+            val (nx, ny) = when (turns) {
+                1 -> height - 1 - y to x
+                2 -> width - 1 - x to height - 1 - y
+                else -> y to width - 1 - x
+            }
+            out.pixels[ny * w + nx] = pixels[y * width + x]
+        }
+        return out
+    }
+
     /** Mean of each pixel's (2r+1)² neighbourhood, from a summed-area table: O(1) per pixel. */
     fun boxMean(radius: Int): FloatArray {
         val w1 = width + 1
