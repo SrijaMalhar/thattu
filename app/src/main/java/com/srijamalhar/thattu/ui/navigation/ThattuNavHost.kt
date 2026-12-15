@@ -1,0 +1,23 @@
+package com.srijamalhar.thattu.ui.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.srijamalhar.thattu.feature.inspection.HomeScreen
+
+object Routes {
+    const val HOME = "home"
+    const val TILE = "tile"
+    const val SLOPE = "slope"
+    const val VAULT = "vault"
+    const val RERA = "rera"
+}
+
+@Composable
+fun ThattuNavHost(navController: NavHostController = rememberNavController()) {
+    NavHost(navController = navController, startDestination = Routes.HOME) {
+        composable(Routes.HOME) { HomeScreen(onOpen = { navController.navigate(it) }) }
+    }
+}
