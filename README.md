@@ -261,3 +261,18 @@ flowchart LR
 
 ---
 
+## 8. Engineering decisions
+
+| Decision | Why | Trade-off |
+|---|---|---|
+| Pure-Kotlin `core`, Android only for I/O | Every rule is unit-tested on the JVM in milliseconds | A thin adapter layer in `app` |
+| Explainable scorer before a learned model | Works on any floor after 3 calibration taps; the model must beat it to ship | Hand-set weights until real data arrives |
+| Logistic regression exported as JSON | Same arithmetic in Kotlin, Python and JS; no runtime on the phone | Less capacity than a neural network; enough for 4 features |
+| Grouped cross-validation | Taps from one recording never leak between train and test | Needs many recordings, not many taps |
+| `UNPROCESSED` audio source | Noise suppression eats the transients a tap test needs | Falls back to `VOICE_RECOGNITION` on phones without it |
+| One algorithm, three languages, parity tests | The demo, the trainer and the app can't silently disagree | Three implementations to keep in step |
+| Append-only evidence | History is the evidence; nothing is overwritten | Storage grows with every re-scan |
+| Sensors only while a test runs; one background job | Battery and heat stay low, which HackTracker measures | Each test re-opens its sensor |
+
+---
+
