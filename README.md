@@ -17,6 +17,18 @@ It finds defects in a flat, records signed proof, and pushes the builder to fix 
 
 </div>
 
+## Why Thattu
+
+New flats in India are often handed over with **hollow tiles, floors that slope the wrong way, cracks and seepage**.
+RERA Section 14(3) makes the builder fix such defects free of charge within 30 days, if they are reported
+within five years of possession.
+
+The law is on the buyer's side. The evidence usually isn't. On handover day most buyers have their eyes and a
+coin to tap the floor, no record of what they found, and nothing to show the builder later.
+
+Thattu closes that gap with the phone already in their pocket, for homebuyers at handover, owners inside the
+five-year window, tenants protecting their deposit, housing societies and builders' own quality teams.
+
 ## The loop: Detect → Prove → Enforce
 
 | Stage | What happens |
