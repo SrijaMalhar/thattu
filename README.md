@@ -98,13 +98,39 @@ The jury runs every test, so nothing on stage is pre-recorded.
 4. **Signed report.** The snag list and a RERA 14(3) notice in Kannada, with a QR seal a juror can verify.
 5. **Venue floor.** A live tap test on the venue's own floor.
 
-## Repository layout
+## Architecture
+
+```mermaid
+flowchart TB
+    subgraph app["app · Android (Kotlin, Compose)"]
+        UI["Inspection screens"] --> Agent["On-device agent<br/>MediaPipe LLM"]
+        UI --> Sensors["Microphone · Camera · Gravity"]
+        Agent --> Tools["Fixed toolset"]
+    end
+    subgraph core["core · pure Kotlin, unit-tested"]
+        Acoustic["acoustic<br/>FFT · onsets · features · scorer"]
+        Slope["slope<br/>tilt · reversal · drain fall"]
+        Evidence["evidence<br/>canonical JSON · hash chain · seal"]
+        Rera["rera<br/>14(3) window · 30-day clock"]
+    end
+    subgraph ml["ml · Python"]
+        Train["features · dataset · training"] --> Model["tap_model.json"]
+    end
+    Sensors --> Acoustic
+    Sensors --> Slope
+    Tools --> Acoustic & Slope & Evidence & Rera
+    Model -.-> Acoustic
+```
+
+All decision logic lives in `core`, a plain Kotlin module with no Android dependencies, so every rule is
+unit-tested on the JVM. The Python features in `ml` match the Kotlin ones number for number, so a model
+trained on a laptop behaves the same on the phone.
 
 ```
-app/    Android app (Kotlin, Jetpack Compose)
-core/   Pure Kotlin logic: acoustics, slope, evidence, RERA clock (JVM unit tests)
-ml/     Python: tap-sound features, data tools and model training
-docs/   Design notes and data-collection protocol
+app/    Android app (in progress)
+core/   acoustic · slope · evidence · rera, with JVM unit tests
+ml/     tap features, dataset tools and training (Python)
+docs/   data-collection protocol and assets
 ```
 
 ## Tech stack
