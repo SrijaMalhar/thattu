@@ -32,6 +32,9 @@ private data class Entry(val route: String, val title: String, val line: String)
 private val entries = listOf(
     Entry(Routes.TILE, "Tap test", "Find hollow tiles by sound and paint them on a map"),
     Entry(Routes.SLOPE, "Floor slope", "Check that bathroom and balcony floors fall to the drain"),
+    Entry(Routes.PONDING, "Ponding test", "Pour water and see whether it reaches the drain"),
+    Entry(Routes.CRACK, "Crack width", "Measure a crack in millimetres against a coin or ruler"),
+    Entry(Routes.TIMELINE, "Property health", "Re-scans over time: repairs, growing cracks, new defects"),
     Entry(Routes.VAULT, "Evidence vault", "Every finding, hash-chained and sealed with a QR code"),
     Entry(Routes.RERA, "RERA clock", "Track the builder's 30 days and draft the notice"),
 )
