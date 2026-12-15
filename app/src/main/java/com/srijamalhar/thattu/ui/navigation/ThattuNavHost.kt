@@ -7,6 +7,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.srijamalhar.thattu.feature.evidencevault.EvidenceVaultScreen
 import com.srijamalhar.thattu.feature.inspection.HomeScreen
+import com.srijamalhar.thattu.feature.rera.ReraScreen
 import com.srijamalhar.thattu.feature.slopetest.SlopeTestScreen
 import com.srijamalhar.thattu.feature.tiletest.TileTestScreen
 
@@ -25,5 +26,6 @@ fun ThattuNavHost(navController: NavHostController = rememberNavController()) {
         composable(Routes.TILE) { TileTestScreen(onBack = { navController.popBackStack() }) }
         composable(Routes.SLOPE) { SlopeTestScreen(onBack = { navController.popBackStack() }) }
         composable(Routes.VAULT) { EvidenceVaultScreen(onBack = { navController.popBackStack() }) }
+        composable(Routes.RERA) { ReraScreen(onBack = { navController.popBackStack() }) }
     }
 }
