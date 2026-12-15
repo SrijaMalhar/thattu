@@ -144,7 +144,7 @@ unit-tested on the JVM. The Python features in `ml` match the Kotlin ones number
 trained on a laptop behaves the same on the phone.
 
 ```
-app/    Android app (in progress)
+app/    Android app: feature/ screens, platform/ (mic, sensors, keystore), data/ (Room, DataStore), work/
 core/   acoustic · slope · evidence · rera, with JVM unit tests
 ml/     tap features, dataset tools and training (Python)
 docs/   live web demo (GitHub Pages), data-collection protocol and assets
@@ -173,8 +173,13 @@ Prototype in progress for the iQOO Builders Cup. Core logic is built and tested:
 - [x] RERA 14(3) liability window and 30-day repair clock
 - [x] Python feature mirror, dataset loader and grouped cross-validated training
 - [x] Live web demo: blind tap board, microphone taps, slope, evidence vault and RERA clock
-- [ ] Android screens: tap test with camera heat-map, slope and ponding tests
-- [ ] Keystore signer and C2PA manifests on captured media
+- [x] Android app shell: Compose, MVVM, Room, DataStore, WorkManager
+- [x] App tap test: unprocessed microphone, calibration, 3×3 heat-map, evidence per tap
+- [x] App slope test: gravity sensor, 180° reversal, drain verdict
+- [x] App evidence vault: Keystore (StrongBox or TEE) signed QR seal
+- [x] App RERA clock: notice, day-30 WorkManager reminder, K-RERA complaint draft, share
+- [ ] AR heat-map anchored to the floor, and ponding test with the camera
+- [ ] C2PA manifests on captured photos
 - [ ] On-device agent with voice guidance in Kannada, Hindi and English
 - [ ] Crack and damp vision model
 - [ ] Snag list, RERA notice and K-RERA complaint generation
