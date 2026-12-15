@@ -6,6 +6,7 @@ import com.srijamalhar.thattu.data.db.ThattuDatabase
 import com.srijamalhar.thattu.data.repository.EvidenceRepository
 import com.srijamalhar.thattu.platform.audio.MicSource
 import com.srijamalhar.thattu.platform.security.KeystoreSigner
+import com.srijamalhar.thattu.platform.sensors.GravitySensor
 
 /** Creates long-lived objects once and hands them to view models. */
 class AppContainer(val context: Context) {
@@ -13,6 +14,8 @@ class AppContainer(val context: Context) {
     val database: ThattuDatabase by lazy { ThattuDatabase.create(context) }
 
     val mic: MicSource by lazy { MicSource(context) }
+
+    val gravity: GravitySensor by lazy { GravitySensor(context) }
 
     val signer: KeystoreSigner by lazy { KeystoreSigner() }
 
