@@ -99,3 +99,67 @@ export function peakHz(spec, loHz, hiHz) {
   for (let b = lo; b <= hi; b++) if (best < 0 || spec.power[b] > spec.power[best]) best = b;
   return best < 0 ? 0 : best * spec.binHz;
 }
+
+/** Streaming tap-onset detector, matching TapDetector.kt. */
+export class TapDetector {
+  constructor(rate, { hopMs = 2, thresholdDb = 18, minRms = 0.005, refractoryMs = 150 } = {}) {
+    this.hop = Math.max(Math.floor((rate * hopMs) / 1000), 1);
+    this.refractory = Math.floor((rate * refractoryMs) / 1000);
+    this.ratio = Math.pow(10, thresholdDb / 20);
+    this.minRms = minRms;
+    this.frame = new Float32Array(this.hop);
+    this.reset();
+  }
+
+  reset() {
+    this.filled = 0;
+    this.frameStart = 0;
+    this.noise = -1;
+    this.lastOnset = -1e15;
+  }
+
+  /** Feeds a chunk; returns absolute sample indices where taps start. */
+  process(chunk) {
+    const onsets = [];
+    for (let i = 0; i < chunk.length; i++) {
+      this.frame[this.filled++] = chunk[i];
+      if (this.filled === this.hop) {
+        const onset = this.analyse();
+        if (onset !== null) onsets.push(onset);
+        this.frameStart += this.hop;
+        this.filled = 0;
+      }
+    }
+    return onsets;
+  }
+
+  detect(samples) {
+    this.reset();
+    return this.process(samples);
+  }
+
+  analyse() {
+    let sum = 0;
+    for (let i = 0; i < this.hop; i++) sum += this.frame[i] * this.frame[i];
+    const rms = Math.sqrt(sum / this.hop);
+    if (this.noise < 0) {
+      this.noise = Math.max(rms, 1e-6);
+      return null;
+    }
+    const threshold = Math.max(this.minRms, this.noise * this.ratio);
+    if (rms > threshold) {
+      if (this.frameStart - this.lastOnset < this.refractory) return null;
+      let first = 0;
+      for (let i = 0; i < this.hop; i++) {
+        if (Math.abs(this.frame[i]) >= threshold) { first = i; break; }
+      }
+      this.lastOnset = this.frameStart + first;
+      return this.lastOnset;
+    }
+    if (this.frameStart - this.lastOnset > this.refractory) {
+      this.noise = rms < this.noise ? 0.5 * this.noise + 0.5 * rms : 0.97 * this.noise + 0.03 * rms;
+      this.noise = Math.max(this.noise, 1e-6);
+    }
+    return null;
+  }
+}
