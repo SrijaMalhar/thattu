@@ -315,3 +315,34 @@ held-out building.
 
 ---
 
+## 11. Privacy and limits
+
+- **Nothing leaves the phone** unless the user shares a report.
+- **A screening tool.** Thattu finds likely defects and documents them; serious findings need a qualified engineer.
+- **The camera can't see inside walls.** Hidden moisture behind a dry surface still needs a moisture meter.
+- **Every floor is different.** Each new floor type starts with calibration taps on a tile known to be solid.
+
+## 12. Run it
+
+```bash
+git clone https://github.com/SrijaMalhar/thattu
+cd thattu
+
+./gradlew :core:test                                   # Kotlin core
+./gradlew :app:assembleDebug                           # Android app
+
+cd ml && pip install -r requirements.txt && python -m pytest
+python -m thattu_ml.train --synthetic 400 --out runs/tap_model.json   # pipeline check
+python -m thattu_ml.train --data data/raw                             # real recordings
+cd ..
+
+node --test "docs/demo/test/*.test.js"                 # demo + parity tests
+python -m http.server --directory docs 8000            # demo at http://localhost:8000
+```
+
+---
+
+<div align="center">
+<img src="docs/assets/tikki.svg" width="64" alt="Tikki"><br/>
+<sub>Built by <a href="https://github.com/SrijaMalhar">Srija Malhar</a> for the iQOO Builders Cup: India Edition · <a href="LICENSE">MIT License</a></sub>
+</div>
