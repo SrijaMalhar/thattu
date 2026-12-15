@@ -65,6 +65,7 @@ dependencies {
     ksp(libs.androidx.room.compiler)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.zxing.core)
 
     testImplementation(libs.junit)
 }
