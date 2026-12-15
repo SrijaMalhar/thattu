@@ -67,7 +67,13 @@ fun TileTestScreen(onBack: () -> Unit) {
 
         SectionCard {
             Text("1 · Calibrate", style = MaterialTheme.typography.titleMedium)
-            MutedText("Tap a tile you know is solid three times. Every floor rings differently.")
+            MutedText(
+                if (state.usingModel) {
+                    "A trained model is scoring taps. Calibrating on a solid tile switches to this floor's own baseline."
+                } else {
+                    "Tap a tile you know is solid three times. Every floor rings differently."
+                },
+            )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = { vm.startCalibration(); listen() }) { Text(if (state.calibrated) "Recalibrate" else "Calibrate") }
                 when {
