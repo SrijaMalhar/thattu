@@ -144,6 +144,23 @@ docs/   data-collection protocol and assets
 | Evidence | SHA-256 hash chain, Android Keystore (EC P-256), C2PA | Tamper-evident and verifiable by anyone |
 | Training | Python, NumPy, scikit-learn | Features identical to the app's Kotlin |
 
+## Status
+
+Prototype in progress for the iQOO Builders Cup. Core logic is built and tested: **50 Kotlin unit tests and
+13 Python tests**.
+
+- [x] Tap onset detection, spectrum and per-tap acoustic features
+- [x] Hollow-tile scorer with solid-tile calibration and dual confidence
+- [x] Floor slope with 180° sensor-offset cancellation, and drain-fall check
+- [x] Hash-chained evidence records and a signed QR report seal
+- [x] RERA 14(3) liability window and 30-day repair clock
+- [x] Python feature mirror, dataset loader and grouped cross-validated training
+- [ ] Android screens: tap test with camera heat-map, slope and ponding tests
+- [ ] Keystore signer and C2PA manifests on captured media
+- [ ] On-device agent with voice guidance in Kannada, Hindi and English
+- [ ] Crack and damp vision model
+- [ ] Snag list, RERA notice and K-RERA complaint generation
+
 ## Build
 
 Open the project in Android Studio and run the `app` configuration, or:
@@ -155,7 +172,3 @@ Open the project in Android Studio and run the `app` configuration, or:
 
 Python tooling lives in [`ml/`](ml/README.md).
 
-## Status
-
-Prototype in progress. Thattu screens for defects; serious findings should be checked by a
-qualified engineer.
