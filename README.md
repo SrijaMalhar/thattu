@@ -46,6 +46,22 @@ flowchart LR
 An on-device agent guides the user room by room by voice, picks the next test from the evidence so far,
 and scores every finding for severity and confidence.
 
+## Live demo
+
+**[srijamalhar.github.io/thattu](https://srijamalhar.github.io/thattu/)**: open it on a phone, nothing to install.
+
+<img src="docs/assets/demo-preview.png" alt="Thattu live demo: blind tile board, floor slope and signed evidence vault" width="100%">
+
+| Section | What you can do |
+| --- | --- |
+| Tap test | Find two hidden hollow tiles on a blind 3×3 board, or switch to your real microphone and tap a floor |
+| Slope | Measure a floor with your phone's motion sensor, using the 180° turn that cancels sensor error |
+| Evidence | Seal the findings with an ECDSA-signed QR code, then tamper with a record and watch verification fail |
+| RERA | Run the 30-day clock and get a drafted defect notice or K-RERA complaint from your findings |
+
+The demo runs the same algorithms as the app, ported line for line and checked against the Kotlin
+core: identical tap features, identical canonical JSON, and seals the Kotlin verifier accepts.
+
 ## What the phone does
 
 No extra hardware. Every sensor becomes an instrument, and every model runs on the phone's NPU.
