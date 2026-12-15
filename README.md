@@ -58,6 +58,19 @@ No extra hardware. Every sensor becomes an instrument, and every model runs on t
 | Microphone, speaker + local LLM | Voice-guided inspector | Hands-free guidance in Kannada, Hindi or English |
 | Hardware-backed key store | Evidence signer | Tamper-evident records and a QR-verifiable report |
 
+## Meet Tikki
+
+<img align="right" src="docs/assets/tikki.svg" width="170" alt="Tikki the gecko in a hard hat, listening to a floor tile with a stethoscope">
+
+House geckos live on nearly every wall in India and announce themselves with a *tik-tik-tik*.
+**Tikki** is Thattu's guide: she taps, she listens, and she walks you through the inspection one room
+at a time, in the language you speak at home.
+
+When a tile sounds hollow, Tikki marks it. When a floor won't drain, she shows you where the water stops.
+When the builder's 30 days run out, she has the complaint ready.
+
+<br clear="right"/>
+
 ## Repository layout
 
 ```
