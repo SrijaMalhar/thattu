@@ -47,12 +47,14 @@ and scores every finding for severity and confidence.
 
 ## What the phone does
 
-| Phone part | Becomes | Output |
+No extra hardware. Every sensor becomes an instrument, and every model runs on the phone's NPU.
+
+| Phone part | Becomes | What you get |
 | --- | --- | --- |
-| Microphone + audio model | Tap-test instrument | Hollow tiles on a live camera heat-map |
-| Accelerometer + gyroscope | Digital level | Floor slope and fall toward the drain |
-| Camera | Ponding test | Where poured water pools |
-| Camera + vision model | Crack and damp inspector | Crack width against a reference |
+| Microphone + audio model | Tap-test instrument | Hollow tiles painted on a live camera heat-map |
+| Accelerometer + gyroscope | Digital level | Floor slope, and whether wet areas fall toward the drain |
+| Camera (video) | Ponding test | Exactly where a poured mug of water pools |
+| Camera + vision model | Crack and damp inspector | Crack width against a coin or printed marker |
 | Microphone, speaker + local LLM | Voice-guided inspector | Hands-free guidance in Kannada, Hindi or English |
 | Hardware-backed key store | Evidence signer | Tamper-evident records and a QR-verifiable report |
 
