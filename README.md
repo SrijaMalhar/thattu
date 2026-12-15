@@ -147,7 +147,7 @@ trained on a laptop behaves the same on the phone.
 app/    Android app (in progress)
 core/   acoustic · slope · evidence · rera, with JVM unit tests
 ml/     tap features, dataset tools and training (Python)
-docs/   data-collection protocol and assets
+docs/   live web demo (GitHub Pages), data-collection protocol and assets
 ```
 
 ## Tech stack
@@ -163,8 +163,8 @@ docs/   data-collection protocol and assets
 
 ## Status
 
-Prototype in progress for the iQOO Builders Cup. Core logic is built and tested: **50 Kotlin unit tests and
-13 Python tests**.
+Prototype in progress for the iQOO Builders Cup. Core logic is built and tested: **50 Kotlin unit tests,
+13 Python tests and 14 JavaScript tests**.
 
 - [x] Tap onset detection, spectrum and per-tap acoustic features
 - [x] Hollow-tile scorer with solid-tile calibration and dual confidence
@@ -172,6 +172,7 @@ Prototype in progress for the iQOO Builders Cup. Core logic is built and tested:
 - [x] Hash-chained evidence records and a signed QR report seal
 - [x] RERA 14(3) liability window and 30-day repair clock
 - [x] Python feature mirror, dataset loader and grouped cross-validated training
+- [x] Live web demo: blind tap board, microphone taps, slope, evidence vault and RERA clock
 - [ ] Android screens: tap test with camera heat-map, slope and ponding tests
 - [ ] Keystore signer and C2PA manifests on captured media
 - [ ] On-device agent with voice guidance in Kannada, Hindi and English
@@ -192,6 +193,11 @@ cd ml
 pip install -r requirements.txt
 python -m pytest
 python -m thattu_ml.train --synthetic 400 --out runs/tap_model.json   # pipeline check
+cd ..
+
+# Web demo: parity tests, then serve it locally
+node --test "docs/demo/test/*.test.js"
+python -m http.server --directory docs 8000                         # open http://localhost:8000
 ```
 
 To train on real taps, record them as described in [docs/data-collection.md](docs/data-collection.md)
