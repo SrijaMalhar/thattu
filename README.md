@@ -71,6 +71,23 @@ When the builder's 30 days run out, she has the complaint ready.
 
 <br clear="right"/>
 
+## Signed evidence
+
+Every finding becomes an evidence record: hashes of the original photo or audio, time, room, measurement,
+method and calibration, plus two confidences kept apart on purpose.
+
+| Confidence | Question it answers |
+| --- | --- |
+| Measurement | Did the phone capture a clean reading? |
+| Defect | How strongly does that reading point to a real defect? |
+
+- Records form a **SHA-256 hash chain**: editing, removing or reordering one breaks every link after it.
+- The chain's head is **signed with a hardware-backed EC P-256 key** and printed on the report as a **QR seal**.
+- Anyone holding the report can rescan the QR, recompute the head and check the signature.
+
+The seal proves the records are intact and where they came from. It does not prove a defect is real; the
+confidence scores carry that.
+
 ## Repository layout
 
 ```
