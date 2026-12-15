@@ -1,0 +1,38 @@
+# Thattu ML
+
+Python tools for the tap model. The features here match the app's Kotlin code
+(`core/.../acoustic`) number for number, so a model trained here behaves the same on the phone.
+
+## Setup
+
+```
+cd ml
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest
+```
+
+## Data
+
+Record taps as described in [`docs/data-collection.md`](../docs/data-collection.md) and sort them:
+
+```
+ml/data/raw/
+  solid/   one .wav per recording session, several taps each
+  hollow/
+```
+
+Raw recordings stay out of git.
+
+## Train
+
+```
+python -m thattu_ml.train --data data/raw --out runs/tap_model.json
+```
+
+Cross-validation groups taps by recording, so taps from the same session never land in both
+training and test folds. The exported JSON holds the scaler and logistic-regression weights; the
+app evaluates it directly.
+
+`--synthetic N` trains on generated taps. It only checks that the pipeline runs: synthetic accuracy
+says nothing about real floors.
