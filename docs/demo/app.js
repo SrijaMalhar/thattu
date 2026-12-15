@@ -406,3 +406,77 @@ for (const id of ["sim-tilt", "sim-dir"]) {
 }
 window.addEventListener("devicemotion", onMotion);
 showSlopeMode();
+
+// ---------- Evidence vault ----------
+
+let signingKey = null;
+
+async function renderVault() {
+  const list = $("records");
+  list.innerHTML = "";
+  $("no-records").hidden = chain.records.length > 0;
+  const broken = await chain.firstBrokenLink();
+  for (let i = 0; i < chain.records.length; i++) {
+    const r = chain.records[i];
+    const li = document.createElement("li");
+    if (broken !== -1 && i >= broken) li.classList.add("broken");
+    const value = r.measurement ? `${r.measurement.value.toFixed(r.measurement.unit === "p_hollow" ? 2 : 1)} ${r.measurement.unit}` : "";
+    li.innerHTML =
+      `<b>${r.kind}</b> · ${r.room} · ${r.location} · ${value}<br>` +
+      `<code>prev ${r.previousHash.slice(0, 12)}… → hash ${(await hashRecord(r)).slice(0, 12)}…</code>`;
+    list.appendChild(li);
+  }
+}
+
+function showStatus(ok, text) {
+  const s = $("verify-status");
+  s.hidden = false;
+  s.className = `status ${ok ? "ok" : "bad"}`;
+  s.textContent = text;
+}
+
+$("seal").addEventListener("click", async () => {
+  if (!chain.records.length) return showStatus(false, "Nothing to seal yet. Run a test first.");
+  signingKey ??= await newSigningKey();
+  sealed = await seal(chain, signingKey);
+  const payload = toQrPayload(sealed);
+  $("qr-wrap").hidden = false;
+  $("qr").innerHTML = "";
+  $("qr-text").textContent = payload;
+  try {
+    // eslint-disable-next-line no-undef
+    new QRCode($("qr"), { text: payload, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.L });
+  } catch {
+    $("qr").textContent = "QR library unavailable";
+  }
+  showStatus(true, `Sealed ${chain.records.length} records. Head ${sealed.head.slice(0, 16)}…`);
+  renderVault();
+});
+
+$("verify").addEventListener("click", async () => {
+  if (!sealed) return showStatus(false, "Seal the report first.");
+  const scanned = fromQrPayload($("qr-text").textContent);
+  const broken = await chain.firstBrokenLink();
+  if (scanned && (await sealMatches(scanned, chain))) showStatus(true, "Verified: signature valid and every record intact.");
+  else if (broken !== -1) showStatus(false, `Tampering detected: record ${broken + 1} no longer links to the one before it.`);
+  else showStatus(false, "Records changed after sealing: the chain no longer ends at the sealed hash.");
+  renderVault();
+});
+
+$("tamper").addEventListener("click", () => {
+  if (!chain.records.length) return showStatus(false, "Nothing to tamper with yet.");
+  const i = 0;
+  const r = chain.records[i];
+  chain.records[i] = { ...r, defectConfidence: 0, measurement: r.measurement ? { ...r.measurement, value: 0 } : null };
+  showStatus(false, `Record 1 was quietly edited to look harmless. Press Verify.`);
+  renderVault();
+});
+
+$("clear").addEventListener("click", () => {
+  chain.records = [];
+  sealed = null;
+  $("qr-wrap").hidden = true;
+  $("verify-status").hidden = true;
+  $("vault-count").textContent = "0";
+  renderVault();
+});
