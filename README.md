@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="Thattu: Tap. Prove. Fix. Your phone becomes a home inspector that hears what's behind your walls." width="100%">
+<img src="docs/assets/banner.svg" alt="Thattu: a phone hears a hollow tile, seals the evidence in a hash chain, and holds the builder to the 30-day RERA deadline." width="100%">
 
 <br/>
 
