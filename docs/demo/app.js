@@ -304,3 +304,105 @@ async function setMode(next) {
 
 $("mode-sim").addEventListener("click", () => setMode("sim"));
 $("mode-mic").addEventListener("click", () => setMode("mic"));
+
+// ---------- Floor slope ----------
+
+let useSensor = false;
+let latest = null;
+let flip = 1;
+let firstReading = null;
+
+function onMotion(e) {
+  const a = e.accelerationIncludingGravity;
+  if (!a || a.x == null || a.z == null) return;
+  if (!useSensor && Math.abs(Math.hypot(a.x, a.y, a.z) - 9.81) < 1.5) {
+    useSensor = true;
+    showSlopeMode();
+  }
+  latest = { x: a.x, y: a.y, z: a.z };
+  if (useSensor && latest.z !== 0) {
+    flip = latest.z < 0 ? -1 : 1; // some browsers report the opposite sign
+    const r = fromGravity([{ x: flip * latest.x, y: flip * latest.y, z: flip * latest.z }]);
+    $("live-tilt").textContent = `Live: ${r.tiltDeg.toFixed(2)}° from level`;
+  }
+}
+
+function showSlopeMode() {
+  $("sim-controls").hidden = useSensor;
+  $("sensor-note").textContent = useSensor
+    ? "Using your phone's motion sensor."
+    : "No motion sensor found, so this is a simulator. Open the page on a phone to measure a real floor.";
+}
+
+async function collect(turned) {
+  if (!useSensor) {
+    const tilt = Number($("sim-tilt").value);
+    const dir = Number($("sim-dir").value) + (turned ? 180 : 0);
+    const bias = $("sim-bias").checked ? { x: 0.06, y: -0.04 } : { x: 0, y: 0 };
+    return Array.from({ length: 60 }, () => {
+      const g = simulatedGravity(tilt, dir, bias);
+      return { x: g.x + (rand() - 0.5) * 0.01, y: g.y + (rand() - 0.5) * 0.01, z: g.z };
+    });
+  }
+  const samples = [];
+  const take = (e) => {
+    const a = e.accelerationIncludingGravity;
+    if (a && a.x != null) samples.push({ x: flip * a.x, y: flip * a.y, z: flip * a.z });
+  };
+  window.addEventListener("devicemotion", take);
+  await new Promise((r) => setTimeout(r, 1500));
+  window.removeEventListener("devicemotion", take);
+  return samples.length ? samples : [{ x: flip * latest.x, y: flip * latest.y, z: flip * latest.z }];
+}
+
+async function askMotionPermission() {
+  if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+    try { await DeviceMotionEvent.requestPermission(); } catch { /* falls back to the simulator */ }
+  }
+}
+
+$("read-1").addEventListener("click", async () => {
+  await askMotionPermission();
+  $("read-1").textContent = "Reading…";
+  firstReading = await collect(false);
+  $("read-1").textContent = "Reading 1 ✓";
+  $("read-2").disabled = false;
+});
+
+$("read-2").addEventListener("click", async () => {
+  $("read-2").textContent = "Reading…";
+  const second = await collect(true);
+  $("read-2").textContent = "Reading 2 · turned 180°";
+  const naive = fromGravity(firstReading);
+  const r = fromReversal(firstReading, second);
+  const d = drainCheck(r, 0);
+  $("slope-result").hidden = false;
+  $("s-fall").textContent = r.fallMmPerM.toFixed(1);
+  $("s-tilt").textContent = `${r.tiltDeg.toFixed(2)}°`;
+  $("s-drain").textContent = `${d.fallTowardDrainMmPerM.toFixed(1)} mm/m (need ${d.minimumMmPerM})`;
+  $("s-verdict").textContent = { DRAINS: "Drains", TOO_FLAT: "Too flat to drain", FALLS_AWAY: "Falls away from the drain" }[d.verdict];
+  $("s-verdict").className = `verdict ${d.verdict}`;
+  $("s-compare").textContent = `Without the 180° turn the phone would have read ${naive.fallMmPerM.toFixed(1)} mm/m.`;
+  $("arrow-g").style.transform = `rotate(${r.downhillDeg}deg)`;
+  $("read-1").textContent = "Reading 1";
+  $("read-2").disabled = true;
+  await record({
+    room: "Demo bathroom",
+    location: "Floor by the drain",
+    kind: "DRAIN",
+    measurement: { value: d.fallTowardDrainMmPerM, unit: "mm/m" },
+    method: useSensor ? "gravity sensor, 180-degree reversal" : "slope simulator, 180-degree reversal",
+    calibration: "180-degree reversal",
+    measurementConfidence: r.stability,
+    defectConfidence: d.verdict === "DRAINS" ? 0.1 : d.verdict === "TOO_FLAT" ? 0.6 : 0.9,
+  });
+});
+
+for (const id of ["sim-tilt", "sim-dir"]) {
+  $(id).addEventListener("input", () => {
+    $("sim-tilt-v").textContent = `${Number($("sim-tilt").value).toFixed(2)}°`;
+    $("sim-dir-v").textContent = `${$("sim-dir").value}°`;
+  });
+}
+window.addEventListener("devicemotion", onMotion);
+showSlopeMode();
