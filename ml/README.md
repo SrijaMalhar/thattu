@@ -34,5 +34,15 @@ Cross-validation groups taps by recording, so taps from the same session never l
 training and test folds. The exported JSON holds the scaler and logistic-regression weights; the
 app evaluates it directly.
 
+To ship a model in the app, copy it into the app's assets; the app uses it automatically and falls back to the
+calibrated baseline when no model is bundled:
+
+```
+cp runs/tap_model.json ../app/src/main/assets/tap_model.json
+```
+
+`python tools/make_parity_fixture.py` regenerates the fixture that proves Kotlin and Python compute the same
+probabilities (`core/.../model/LinearTapModelTest`).
+
 `--synthetic N` trains on generated taps. It only checks that the pipeline runs: synthetic accuracy
 says nothing about real floors.
