@@ -29,13 +29,21 @@ coin to tap the floor, no record of what they found, and nothing to show the bui
 Thattu closes that gap with the phone already in their pocket, for homebuyers at handover, owners inside the
 five-year window, tenants protecting their deposit, housing societies and builders' own quality teams.
 
-## The loop: Detect → Prove → Enforce
+## How it works
 
-| Stage | What happens |
-| --- | --- |
-| Detect | Phone sensors and on-device AI test tiles, floors and walls room by room |
-| Prove | Every photo, sound and reading is hashed and signed at capture |
-| Enforce | An agent tracks the builder's 30 days, re-scans the repair, and drafts a K-RERA complaint if nothing is fixed |
+Thattu runs one loop: **Detect → Prove → Enforce**.
+
+```mermaid
+flowchart LR
+    A["Detect<br/>tap, slope, ponding, cracks"] --> B["Prove<br/>hash-chained, signed records"]
+    B --> C["Notice<br/>RERA 14(3) defect notice"]
+    C --> D{"Day 30<br/>re-scan"}
+    D -- fixed --> E["Closed<br/>logged in the health timeline"]
+    D -- not fixed --> F["Escalate<br/>K-RERA complaint drafted"]
+```
+
+An on-device agent guides the user room by room by voice, picks the next test from the evidence so far,
+and scores every finding for severity and confidence.
 
 ## What the phone does
 
