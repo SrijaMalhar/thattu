@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Thattu</string>
+    <string name="tagline">Tap. Prove. Fix.</string>
+    <string name="reminder_channel">RERA repair deadlines</string>
+</resources>
