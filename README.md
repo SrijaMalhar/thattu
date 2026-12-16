@@ -198,7 +198,21 @@ $$
 A stability score drops when the phone wobbles or moves, and the drain check returns `DRAINS`, `TOO_FLAT`
 (below 10 mm/m by default, configurable to local guidance) or `FALLS_AWAY`.
 
-### 6.3 The RERA clock
+### 6.3 Crack width and ponding
+
+**Cracks.** A crack is a thin region darker than its surroundings: pixels at least 25 grey levels below their
+local mean (31 × 31 box) are kept, and the largest connected region is the crack. A chamfer distance transform
+gives the widest point; Zhang–Suen thinning gives the centre line and its length. Two taps on a coin or ruler of
+known length set the scale, and the width is graded with the damage categories of BRE Digest 251; category 3
+(over 5 mm) and above is flagged for a structural engineer. Confidence falls when the crack is only a pixel or two
+wide, which tells the user to move closer.
+
+**Ponding.** The phone records the dry floor with its crosshair on the drain, then watches a poured mug of water.
+Wet tiles read darker than dry ones, after subtracting the frame's median shift so a moving camera is not mistaken
+for water. The tracker follows the wet area until it reaches the drain or stops growing, and reports where it pooled
+and which way it flowed.
+
+### 6.4 The RERA clock
 
 The legal process is a state machine, not a reminder:
 
