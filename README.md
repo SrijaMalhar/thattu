@@ -9,7 +9,6 @@
 [![Evidence](https://img.shields.io/badge/evidence-SHA--256%20chain%20%2B%20ECDSA%20P--256-F5B700)](#7-evidence-you-can-verify)
 [![Build](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml/badge.svg)](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml)
 [![Tests](https://img.shields.io/badge/tests-108%20across%203%20languages-6E56CF)](#9-verification)
-[![Track](https://img.shields.io/badge/iQOO%20Builders%20Cup-Smart%20Living-0F2C35)](#1-the-problem-the-law-is-on-the-buyers-side-the-evidence-isnt)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ### Your phone becomes a home inspector that hears what's behind your walls.
