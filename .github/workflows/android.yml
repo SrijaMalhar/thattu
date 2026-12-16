@@ -61,5 +61,5 @@ jobs:
         working-directory: ml
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - run: node --test "docs/demo/test/*.test.js"
