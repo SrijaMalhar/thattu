@@ -1,0 +1,107 @@
+package com.srijamalhar.thattu
+
+import android.content.Intent
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.Direction
+import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.UiObject2
+import androidx.test.uiautomator.Until
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.io.File
+import java.util.regex.Pattern
+
+/**
+ * Opens every screen from the home list, presses its main button, and goes back, the way a
+ * first-time user would. Fails if the app crashes or leaves the foreground at any step.
+ *
+ * Each screen's screenshot and visible text are saved under the app's files/smoke folder so
+ * the CI job can attach them. Permissions are granted at install time (adb install -g).
+ */
+@RunWith(AndroidJUnit4::class)
+class ScreensSmokeTest {
+
+    private val instrumentation = InstrumentationRegistry.getInstrumentation()
+    private val device = UiDevice.getInstance(instrumentation)
+    private val context = instrumentation.targetContext
+    private val pkg = context.packageName
+    private val out = File(context.filesDir, "smoke").apply {
+        deleteRecursively()
+        mkdirs()
+    }
+
+    @Test
+    fun everyScreenOpensWithoutCrashing() {
+        launchHome()
+        capture("00-home")
+
+        SCREENS.forEachIndexed { i, (title, button) ->
+            launchHome()
+            val entry = findOnHome(title)
+            assertNotNull("'$title' is missing from the home screen", entry)
+            entry!!.click()
+            settle()
+            assertInApp("opening '$title'")
+
+            if (button != null) {
+                device.findObject(By.text(button))?.takeIf { it.isEnabled }?.click()
+                settle()
+                assertInApp("pressing '$button' on '$title'")
+            }
+
+            capture("%02d-%s".format(i + 1, title.lowercase().replace(' ', '-')))
+            device.pressBack()
+            settle()
+            assertInApp("leaving '$title'")
+        }
+    }
+
+    private fun launchHome() {
+        val intent = context.packageManager.getLaunchIntentForPackage(pkg)!!
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        context.startActivity(intent)
+        assertNotNull("home screen did not appear", device.wait(Until.findObject(By.text(SCREENS.first().first)), 20_000))
+    }
+
+    private fun findOnHome(title: String): UiObject2? {
+        repeat(8) {
+            device.findObject(By.text(title))?.let { return it }
+            device.findObject(By.scrollable(true))?.scroll(Direction.DOWN, 0.5f)
+        }
+        return null
+    }
+
+    private fun settle() {
+        device.waitForIdle(2_000)
+        Thread.sleep(2_500)
+    }
+
+    private fun assertInApp(step: String) =
+        assertEquals("app crashed or left the foreground while $step", pkg, device.currentPackageName)
+
+    private fun capture(name: String) {
+        device.takeScreenshot(File(out, "$name.png"))
+        val text = device.findObjects(By.text(Pattern.compile(".+", Pattern.DOTALL)))
+            .mapNotNull { it.text?.replace('\n', ' ')?.trim() }
+            .filter { it.isNotEmpty() }
+        File(out, "$name.txt").writeText(text.joinToString("\n"))
+        File(out, "summary.txt").appendText("$name: ${text.joinToString(" | ").take(400)}\n")
+    }
+
+    private companion object {
+        /** Home entry, and the button a first-time user would press on that screen. */
+        val SCREENS = listOf(
+            "Tap test" to null,
+            "Floor slope" to "Reading 1",
+            "Ponding test" to "Record dry floor",
+            "Crack width" to "Capture",
+            "Property health" to null,
+            "Evidence vault" to "Seal report",
+            "RERA clock" to "Save details",
+        )
+    }
+}
