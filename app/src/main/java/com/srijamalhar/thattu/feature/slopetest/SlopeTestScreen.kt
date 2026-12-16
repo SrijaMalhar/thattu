@@ -45,6 +45,7 @@ fun SlopeTestScreen(onBack: () -> Unit) {
     ScreenFrame("Floor slope", onBack) {
         MutedText("Lay the phone flat with its top edge pointing at the drain. Take a reading, turn the phone 180° on the same spot, and take another. The turn cancels the sensor's own error.")
         if (!state.sensorAvailable) Text("This phone has no gravity sensor.", color = Verdict.Bad)
+        state.message?.let { Text(it, color = Verdict.Bad) }
 
         SectionCard {
             state.liveTiltDeg?.let { Text("Live: %.2f° from level".format(Locale.ROOT, it), color = Brand.Muted) }

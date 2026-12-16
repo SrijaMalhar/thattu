@@ -16,6 +16,7 @@ import com.srijamalhar.thattu.data.repository.EvidenceDraft
 import com.srijamalhar.thattu.data.repository.EvidenceRepository
 import com.srijamalhar.thattu.di.AppContainer
 import com.srijamalhar.thattu.platform.sensors.GravitySensor
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -34,6 +35,7 @@ data class SlopeState(
     val naiveFallMmPerM: Double? = null,
     val drain: DrainCheck? = null,
     val sensorAvailable: Boolean = true,
+    val message: String? = null,
 )
 
 class SlopeTestViewModel(
@@ -51,7 +53,13 @@ class SlopeTestViewModel(
     fun startLive() {
         if (liveJob != null || !gravity.available) return
         liveJob = viewModelScope.launch {
-            gravity.readings().collect { g -> _state.update { it.copy(liveTiltDeg = SlopeEstimator.fromGravity(listOf(g)).tiltDeg) } }
+            try {
+                gravity.readings().collect { g -> _state.update { it.copy(liveTiltDeg = SlopeEstimator.fromGravity(listOf(g)).tiltDeg) } }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _state.update { it.copy(message = "Sensor stopped: ${e.message}") }
+            }
         }
     }
 
@@ -65,8 +73,18 @@ class SlopeTestViewModel(
     fun measure() {
         if (_state.value.measuring) return
         viewModelScope.launch {
-            _state.update { it.copy(measuring = true) }
-            val samples = gravity.sample()
+            _state.update { it.copy(measuring = true, message = null) }
+            val samples = try {
+                gravity.sample()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                emptyList()
+            }
+            if (samples.isEmpty()) {
+                _state.update { it.copy(measuring = false, message = "No sensor readings came in. Keep the phone still and try again.") }
+                return@launch
+            }
             when (_state.value.step) {
                 SlopeStep.FIRST -> {
                     first = samples
