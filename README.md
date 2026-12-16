@@ -372,5 +372,5 @@ python -m http.server --directory docs 8000            # demo at http://localhos
 
 <div align="center">
 <img src="docs/assets/tikki.svg" width="64" alt="Tikki"><br/>
-<sub>Built by <a href="https://github.com/SrijaMalhar">Srija Malhar</a> for the iQOO Builders Cup: India Edition · <a href="LICENSE">MIT License</a></sub>
+<sub>Built by <a href="https://github.com/SrijaMalhar">Srija Malhar</a> · <a href="LICENSE">MIT License</a></sub>
 </div>
