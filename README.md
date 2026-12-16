@@ -137,8 +137,10 @@ docs/   live demo · data-collection protocol · finale plan · assets
 | Microphone | Tap-test instrument | **Implemented** (app + core) |
 | Gravity sensor (accelerometer + gyroscope fusion) | Digital level and drain checker | **Implemented** (app + core) |
 | Hardware key store | Evidence signer | **Implemented** (app + core) |
-| Camera + ARCore | Floor-anchored heat-map, ponding test | Planned: finale |
-| Camera + vision model on the NPU | Crack width and damp detection | Planned: finale |
+| Camera | Crack width in mm against a coin or ruler, graded by BRE Digest 251 | **Implemented** (app + core) |
+| Camera | Ponding test: tracks poured water to the drain or a pool | **Implemented** (app + core) |
+| Camera + ARCore | Floor-anchored heat-map | Planned: finale |
+| Camera + vision model on the NPU | Learned crack and damp segmentation | Planned: finale |
 | Mic, speaker + local LLM on the NPU | Voice-guided inspector in Kannada, Hindi, English | Planned: finale |
 
 ### 6.1 Tap test: hearing a void under a tile
@@ -174,7 +176,7 @@ itself is poor (low SNR, too quiet or clipped). Noise never turns into a verdict
 
 **Learned model.** `ml/` trains a standardised logistic regression with **grouped** cross-validation (taps from one
 recording never sit in both train and test) and exports it as plain JSON, so the app can evaluate it with the same
-arithmetic and no ML runtime; loading it in the app is part of the prototype round. The explainable scorer above is
+arithmetic and no ML runtime. The app loads it from its assets when one is bundled; the explainable scorer above is
 the fallback and the baseline it must beat.
 
 ### 6.2 Floor slope and drain fall
