@@ -7,7 +7,7 @@
 [![Android](https://img.shields.io/badge/Android-Kotlin%20%2B%20Compose-3DDC84?logo=android&logoColor=white)](#5-system-design)
 [![On-device](https://img.shields.io/badge/runs-100%25%20on%20device-2BB5A3)](#11-privacy-and-limits)
 [![Evidence](https://img.shields.io/badge/evidence-SHA--256%20chain%20%2B%20ECDSA%20P--256-F5B700)](#7-evidence-you-can-verify)
-[![Tests](https://img.shields.io/badge/tests-86%20across%203%20languages-6E56CF)](#9-verification)
+[![Tests](https://img.shields.io/badge/tests-108%20across%203%20languages-6E56CF)](#9-verification)
 [![Track](https://img.shields.io/badge/iQOO%20Builders%20Cup-Smart%20Living-0F2C35)](#1-the-problem-the-law-is-on-the-buyers-side-the-evidence-isnt)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
@@ -32,7 +32,7 @@ Don't take this README's word for anything. Three checks; the first two need onl
 |---|---|---|---|
 | 1 | Find the two hollow tiles on a blind 3×3 board | [Live demo](https://srijamalhar.github.io/thattu/) → **Tap test** | The heat-map marks the two tiles over voids |
 | 2 | Edit one evidence record after it has been sealed | Live demo → **Evidence** | The QR seal stops verifying, and the broken link is named |
-| 3 | Run every rule that makes a decision | `./gradlew :core:test` · `pytest` · `node --test` | 86 tests across Kotlin, Python and JavaScript |
+| 3 | Run every rule that makes a decision | `./gradlew :core:test` · `pytest` · `node --test` | 108 tests across Kotlin, Python and JavaScript |
 
 <img src="docs/assets/demo-preview.png" alt="Thattu live demo: blind tile board, floor slope and signed evidence vault" width="100%">
 
@@ -283,11 +283,14 @@ flowchart LR
 | `core/acoustic` | FFT, spectrum, onset detection, streaming windows at any chunk size, features, scorer | 22 |
 | `core/evidence` | Canonical JSON, chain breaks on edit, delete and reorder, seal and QR round trip | 15 |
 | `core/slope` | Tilt, 180° reversal, drain verdicts | 10 |
-| `core/rera` | Liability window, 30-day clock, stages, letters list only real defects | 10 |
+| `core/rera` | Liability window, 30-day clock, stages, letters list only real defects (tiles, drains, cracks, ponding) | 11 |
+| `core/model` | **Python–Kotlin parity:** the exported tap model gives the same probability to 1e-12; JSON reader | 4 |
+| `core/vision` | Crack width, length and BRE 251 category; scale references; ponding verdicts and flow; frame rotation | 14 |
+| `core/timeline` | Repairs, crack growth, new defects; move-in vs move-out | 3 |
 | `app` | Evidence rows round-trip through Room without changing the hash | 2 |
 | `ml` | Feature physics, onsets, dataset loader, training pipeline | 13 |
 | `docs/demo` | **Parity with Kotlin:** identical tap features, byte-identical canonical JSON, same RERA deadlines; slope; tamper detection | 14 |
-| | | **86** |
+| | | **108** |
 
 **What the numbers do not show yet.** The training pipeline reaches 99.8% grouped-CV accuracy on **synthetic** taps,
 which only proves the pipeline works. Real accuracy will be reported on recordings collected by the
