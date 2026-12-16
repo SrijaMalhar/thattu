@@ -10,6 +10,7 @@ import com.srijamalhar.thattu.core.evidence.EvidenceRecord
 import com.srijamalhar.thattu.data.repository.EvidenceRepository
 import com.srijamalhar.thattu.di.AppContainer
 import com.srijamalhar.thattu.platform.security.KeystoreSigner
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -26,6 +27,7 @@ data class VaultState(
     val sealPayload: String? = null,
     val sealValid: Boolean? = null,
     val keyLevel: String? = null,
+    val sealError: String? = null,
 )
 
 class EvidenceVaultViewModel(
@@ -49,11 +51,18 @@ class EvidenceVaultViewModel(
 
     fun seal() {
         viewModelScope.launch {
-            val (payload, valid, level) = withContext(Dispatchers.Default) {
-                val seal = evidence.seal()
-                Triple(seal.toQrPayload(), seal.matches(evidence.chain()), signer.securityLevel)
+            val sealed = runCatching {
+                withContext(Dispatchers.Default) {
+                    val seal = evidence.seal()
+                    Triple(seal.toQrPayload(), seal.matches(evidence.chain()), signer.securityLevel)
+                }
             }
-            _state.update { it.copy(sealPayload = payload, sealValid = valid, keyLevel = level) }
+            sealed.onSuccess { (payload, valid, level) ->
+                _state.update { it.copy(sealPayload = payload, sealValid = valid, keyLevel = level, sealError = null) }
+            }.onFailure { e ->
+                if (e is CancellationException) throw e
+                _state.update { it.copy(sealError = "Could not seal: ${e.message ?: e.javaClass.simpleName}") }
+            }
         }
     }
 

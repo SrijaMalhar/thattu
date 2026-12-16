@@ -49,6 +49,7 @@ fun EvidenceVaultScreen(onBack: () -> Unit) {
             } else {
                 VerdictChip("Chain broken", Verdict.Bad, onColor = Brand.Ink)
             }
+            state.sealError?.let { Text(it, color = Verdict.Bad) }
             state.sealPayload?.let { payload ->
                 QrCode(payload)
                 Text(payload, fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = Brand.Muted)
