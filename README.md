@@ -116,14 +116,14 @@ between sensors, storage and screen. That makes every rule testable on a laptop,
 
 | Module | Language | Responsibility |
 |---|---|---|
-| `core/` | Kotlin (JVM) | Acoustics, slope, evidence chain, RERA clock. Pure functions, unit-tested |
+| `core/` | Kotlin (JVM) | Acoustics, tap model, slope, vision, evidence chain, timeline, RERA clock. Pure functions, unit-tested |
 | `app/` | Kotlin, Jetpack Compose | Sensors on demand, Room storage, Keystore signing, WorkManager reminder, UI |
 | `ml/` | Python | Feature mirror, dataset loader, grouped cross-validation, model export |
 | `docs/demo/` | JavaScript | The same algorithms in a browser, parity-tested against the Kotlin core |
 
 ```
-app/    feature/ (tiletest, slopetest, evidencevault, rera) · platform/ (audio, sensors, security) · data/ · work/
-core/   acoustic/ · slope/ · evidence/ · rera/        + JVM unit tests
+app/    feature/ (tiletest, slopetest, ponding, crackcapture, propertypassport, evidencevault, rera) · platform/ (audio, camera, sensors, security) · data/ · work/
+core/   acoustic/ · model/ · slope/ · vision/ · evidence/ · timeline/ · rera/   + JVM unit tests
 ml/     thattu_ml/ (features, onsets, dataset, synth, train) + tests
 docs/   live demo · data-collection protocol · finale plan · assets
 ```
