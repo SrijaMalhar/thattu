@@ -309,6 +309,9 @@ flowchart LR
 | `docs/demo` | **Parity with Kotlin:** identical tap features, byte-identical canonical JSON, same RERA deadlines; slope; tamper detection | 14 |
 | | | **108** |
 
+Every push runs all 108 tests and builds the debug APK on GitHub Actions; the APK from the latest
+[build](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml) can be installed on any Android 10+ phone.
+
 **What the numbers do not show yet.** The training pipeline reaches 99.8% grouped-CV accuracy on **synthetic** taps,
 which only proves the pipeline works. Real accuracy will be reported on recordings collected by the
 [data-collection protocol](docs/data-collection.md): at least 20 recordings per label across 3+ floor types, plus a
@@ -343,6 +346,11 @@ held-out building.
 - **Every floor is different.** Each new floor type starts with calibration taps on a tile known to be solid.
 
 ## 12. Run it
+
+**On a phone:** open the latest [Build run](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml),
+download `thattu-debug-apk`, unzip it and install the APK (allow installs from your browser or file manager).
+
+**From source:**
 
 ```bash
 git clone https://github.com/SrijaMalhar/thattu
