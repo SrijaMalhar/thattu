@@ -1,6 +1,5 @@
 package com.srijamalhar.thattu
 
-import android.content.Intent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
@@ -61,10 +60,13 @@ class ScreensSmokeTest {
     }
 
     private fun launchHome() {
-        val intent = context.packageManager.getLaunchIntentForPackage(pkg)!!
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
-        context.startActivity(intent)
-        assertNotNull("home screen did not appear", device.wait(Until.findObject(By.text(SCREENS.first().first)), 20_000))
+        // A freshly booted emulator can sit on the lock screen, which hides the app.
+        device.wakeUp()
+        device.executeShellCommand("wm dismiss-keyguard")
+        device.executeShellCommand("am start -W --activity-clear-task -n $pkg/.MainActivity")
+        val home = device.wait(Until.findObject(By.text(SCREENS.first().first)), 20_000)
+        if (home == null) capture("launch-failed")
+        assertNotNull("home screen did not appear; the foreground app was ${device.currentPackageName}", home)
     }
 
     private fun findOnHome(title: String): UiObject2? {
