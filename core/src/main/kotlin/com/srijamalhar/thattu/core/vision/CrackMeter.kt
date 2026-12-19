@@ -57,26 +57,21 @@ object ScaleReference {
 object CrackMeter {
 
     /**
-     * Pixels at least [contrast] grey levels darker than the mean of their neighbourhood, at two scales.
+     * Pixels at least [contrast] grey levels darker than the mean of their neighbourhood, at several scales.
      *
-     * The small window follows uneven lighting closely, which hairlines need. A crack wider than about
-     * half that window darkens its own neighbourhood mean, so only its edges would pass; the wide window
-     * ([wideRadius]) still sees the wall around it and keeps the crack whole.
+     * The small window ([radius]) follows uneven lighting closely, which hairlines need. A crack wider than
+     * about half a window darkens that window's own mean, so only its edges would pass; each further scale
+     * is three times wider and still sees the wall around such a crack, so a wide crack photographed up
+     * close stays whole. [scales] windows of radius r, 3r+2, 9r+8, …
      */
-    fun segment(
-        image: GrayImage,
-        radius: Int = 15,
-        contrast: Int = 25,
-        minPixels: Int = 40,
-        wideRadius: Int = 3 * radius + 2,
-    ): Mask? {
-        val near = image.boxMean(radius)
-        val wide = image.boxMean(wideRadius)
+    fun segment(image: GrayImage, radius: Int = 15, contrast: Int = 25, minPixels: Int = 40, scales: Int = 3): Mask? {
+        require(scales >= 1) { "need at least one scale" }
+        val means = generateSequence(radius) { 3 * it + 2 }.take(scales).map { image.boxMean(it) }.toList()
         val dark = Mask(image.width, image.height)
         for (y in 0 until image.height) for (x in 0 until image.width) {
             val i = y * image.width + x
             val v = image[x, y]
-            dark[x, y] = v < near[i] - contrast || v < wide[i] - contrast
+            dark[x, y] = means.any { v < it[i] - contrast }
         }
         return dark.components().firstOrNull()?.takeIf { it.count >= minPixels }
     }
