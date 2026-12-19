@@ -82,15 +82,15 @@ export const scaleFromLength = (pixels, millimetres) => {
 
 /**
  * The largest region at least `contrast` grey levels darker than its neighbourhood, or null.
- * Two window sizes, as in the Kotlin core: the wide one keeps a crack wider than half the
- * small window whole instead of leaving only its edges.
+ * Several window sizes (r, 3r+2, 9r+8, …), as in the Kotlin core, so a crack wider than half
+ * the small window stays whole instead of leaving only its edges.
  */
-export function segmentCrack(img, { radius = 15, contrast = 25, minPixels = 40, wideRadius = 3 * radius + 2 } = {}) {
+export function segmentCrack(img, { radius = 15, contrast = 25, minPixels = 40, scales = 3 } = {}) {
   const { width: w, height: h, pixels } = img;
-  const near = boxMean(img, radius);
-  const wide = boxMean(img, wideRadius);
+  const means = [];
+  for (let r = radius, k = 0; k < scales; k++, r = 3 * r + 2) means.push(boxMean(img, r));
   const dark = new Uint8Array(w * h);
-  for (let i = 0; i < w * h; i++) dark[i] = pixels[i] < near[i] - contrast || pixels[i] < wide[i] - contrast ? 1 : 0;
+  for (let i = 0; i < w * h; i++) dark[i] = means.some((m) => pixels[i] < m[i] - contrast) ? 1 : 0;
   const first = components(dark, w, h)[0];
   return first && first.count >= minPixels ? first.bits : null;
 }
