@@ -50,9 +50,18 @@ async function show(text) {
     : a.trustworthy
       ? `attested by Google, key in ${a.keyLevel === "STRONGBOX" ? "StrongBox" : "the TEE"}; the phone ${BOOT[a.verifiedBoot]}${a.bootloaderLocked ? " with a locked bootloader" : ""}`
       : a.problems.join("; ") || `key level ${a.keyLevel}`));
-  checks.append(row(c.clockIssues.length === 0, "Clock", c.clockIssues.length === 0
-    ? "times run forward in capture order"
-    : c.clockIssues.map((i) => `record ${i.index + 1} ${i.kind === "STEPS_BACK" ? "is earlier than a record before it" : "is in the future"}`).join("; ")));
+  const span = (ms) => (ms >= 2 * 86400000 ? `${Math.round(ms / 86400000)} days` : ms >= 3600000 ? `${Math.round(ms / 3600000)} h` : `${Math.round(ms / 60000)} min`);
+  const ISSUE = {
+    STEPS_BACK: (i) => `record ${i.index + 1} is ${span(i.byMs)} earlier than a record before it`,
+    IN_THE_FUTURE: (i) => `record ${i.index + 1} is ${span(i.byMs)} in the future`,
+    WRONG_AT_ANCHOR: (i) => `record ${i.index + 1} shows the phone's clock was ${span(i.byMs)} off trusted time`,
+  };
+  const anchor = c.anchor
+    ? ` Checked against network or satellite time at record ${c.anchor.index + 1}: ${Math.abs(c.anchor.offsetS).toFixed(1)} s ${c.anchor.offsetS >= 0 ? "ahead" : "behind"}.`
+    : " No trusted-time check in this report, so a clock that was wrong from the start would not show.";
+  checks.append(row(c.clockIssues.length === 0, "Clock", (c.clockIssues.length === 0
+    ? "times run forward in capture order."
+    : c.clockIssues.map((i) => ISSUE[i.kind](i)).join("; ") + ".") + anchor));
   $("results").hidden = false;
   $("summary").textContent = c.intact
     ? "The records are exactly what the phone sealed."
