@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { derInt, derRead, pemToDer, verifyAttestation, parseCert } from "../attest.js";
-import { checkBundle, decodeBundle } from "../bundle.js";
+import { checkBundle, clockIssues, decodeBundle, latestAnchor } from "../bundle.js";
 
 const here = new URL(".", import.meta.url);
 const fixture = readFileSync(new URL("fixtures/report.thattu.json", here), "utf8");
@@ -71,4 +71,23 @@ test("der reads high tag numbers and long lengths, and junk is not a bundle", ()
   assert.equal(derInt(Uint8Array.of(1, 0)), 256);
   assert.equal(decodeBundle("hello"), null);
   assert.equal(decodeBundle('{"format":"other"}'), null);
+});
+
+test("clock rules match the kotlin ClockCheck, including time anchors", () => {
+  const t0 = Date.parse("2026-12-15T10:00:00Z");
+  const at = (ms) => new Date(ms).toISOString().replace(/\.000Z$/, "Z");
+  const rec = (ms, extra = {}) => ({ capturedAt: at(ms), kind: "TAP", measurement: { value: 0.2, unit: "p_hollow" }, ...extra });
+  const anchor = (ms, offsetS) => rec(ms, { kind: "NOTE", measurement: { value: offsetS, unit: "clock_offset_s" } });
+  const day = 86400000;
+
+  // Clock set 40 days back before the inspection: only the anchor can tell.
+  const early = t0 - 40 * day;
+  const wrong = [rec(early), rec(early + 60000), anchor(early + 120000, -40 * 86400)];
+  assert.deepEqual(clockIssues(wrong, t0), [{ index: 2, kind: "WRONG_AT_ANCHOR", byMs: 40 * day }]);
+  assert.deepEqual(latestAnchor(wrong), { index: 2, offsetS: -40 * 86400 });
+
+  assert.deepEqual(clockIssues([rec(t0), anchor(t0 + 30000, 1.5)], t0 + 60000), []);
+  assert.equal(clockIssues([rec(t0), rec(t0 + 600000), rec(t0 - 40 * day)], t0 + 3600000)[0].kind, "STEPS_BACK");
+  assert.equal(clockIssues([rec(t0 + 30 * day)], t0)[0].kind, "IN_THE_FUTURE");
+  assert.equal(latestAnchor([rec(t0)]), null);
 });
