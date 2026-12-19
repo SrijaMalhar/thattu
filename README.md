@@ -393,7 +393,18 @@ python -m http.server --directory docs 8000            # demo at http://localhos
 
 ---
 
+## Contributors
+
+Thattu is built by a two-person team.
+
+| Contributor | GitHub |
+|---|---|
+| Srija Malhar | [@SrijaMalhar](https://github.com/SrijaMalhar) |
+| Sriya Malhar | [@Sriyamalhar](https://github.com/Sriyamalhar) |
+
+---
+
 <div align="center">
 <img src="docs/assets/tikki.svg" width="64" alt="Tikki"><br/>
-<sub>Built by <a href="https://github.com/SrijaMalhar">Srija Malhar</a> · <a href="LICENSE">MIT License</a></sub>
+<sub>Built by <a href="https://github.com/SrijaMalhar">Srija Malhar</a> and <a href="https://github.com/Sriyamalhar">Sriya Malhar</a> · <a href="LICENSE">MIT License</a></sub>
 </div>
