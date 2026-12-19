@@ -49,4 +49,28 @@ class ClockCheckTest {
         assertEquals(ClockIssueKind.IN_THE_FUTURE, issues.single().kind)
         assertEquals(1, issues.single().index)
     }
+
+    private fun anchor(i: Int, at: Instant, offsetS: Double) = rec(i, at).copy(
+        kind = TestKind.NOTE, location = TimeAnchor.LOCATION, measurement = Measurement(offsetS, TimeAnchor.UNIT), defectConfidence = 0.0,
+    )
+
+    @Test
+    fun aClockWrongFromTheStartIsCaughtByAnAnchor() {
+        // The phone was set 40 days back before the inspection began, so the times alone look honest.
+        val early = t0.minus(Duration.ofDays(40))
+        val records = listOf(rec(0, early), rec(1, early.plusSeconds(60)), anchor(2, early.plusSeconds(120), -40 * 86_400.0))
+        val issues = ClockCheck.inspect(records, now = t0)
+        assertEquals(1, issues.size)
+        assertEquals(ClockIssueKind.WRONG_AT_ANCHOR, issues.single().kind)
+        assertEquals(Duration.ofDays(40), issues.single().by)
+        assertEquals(2 to Duration.ofDays(-40), TimeAnchor.latest(records))
+    }
+
+    @Test
+    fun anAccurateAnchorRaisesNothing() {
+        val records = listOf(rec(0, t0), anchor(1, t0.plusSeconds(30), 1.5))
+        assertTrue(ClockCheck.inspect(records, now = t0.plusSeconds(60)).isEmpty())
+        assertEquals(1.5, TimeAnchor.offsetSeconds(t0.plusMillis(1_500), t0), 1e-9)
+        assertEquals(null, TimeAnchor.offsetOf(records[0]))
+    }
 }
