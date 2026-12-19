@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Thattu · Live demo</title>
-  <meta name="description" content="Thattu turns your phone into a home inspector that hears what's behind your walls. Live demo: tap test, floor slope, signed evidence and the RERA clock.">
+  <meta name="description" content="Thattu turns your phone into a home inspector that hears what's behind your walls. Live demo: tap test, floor slope, crack width, ponding, signed evidence and the RERA clock.">
   <meta name="theme-color" content="#0F2C35">
   <link rel="icon" href="assets/tikki.svg" type="image/svg+xml">
   <link rel="stylesheet" href="demo/style.css">
@@ -22,6 +22,8 @@
   <nav class="tabs" role="tablist" aria-label="Demo sections">
     <button role="tab" aria-selected="true" data-tab="tap">Tap test</button>
     <button role="tab" aria-selected="false" data-tab="slope">Slope</button>
+    <button role="tab" aria-selected="false" data-tab="crack">Crack</button>
+    <button role="tab" aria-selected="false" data-tab="ponding">Ponding</button>
     <button role="tab" aria-selected="false" data-tab="vault">Evidence <span id="vault-count" class="count">0</span></button>
     <button role="tab" aria-selected="false" data-tab="rera">RERA</button>
   </nav>
@@ -95,6 +97,51 @@
             <p class="muted" id="s-compare"></p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Crack width -->
+    <section id="tab-crack" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <h2>How wide is that crack?</h2>
+        <p class="muted">The app photographs the crack next to a coin. The coin sets the scale, the crack is found as a thin region darker than the wall around it, and its widest point is graded with the damage categories of BRE Digest 251.</p>
+        <div class="sim">
+          <label>Crack width <input id="ck-width" type="range" min="2" max="16" step="1" value="5"> <b id="ck-width-v">5 px</b></label>
+          <label>Angle <input id="ck-angle" type="range" min="-60" max="60" step="5" value="15"> <b id="ck-angle-v">15°</b></label>
+          <label>Coin across <input id="ck-coin" type="range" min="40" max="120" step="2" value="80"> <b id="ck-coin-v">80 px</b></label>
+        </div>
+        <div class="row">
+          <button id="ck-new" class="btn ghost">New wall</button>
+          <button id="ck-measure" class="btn">Measure</button>
+        </div>
+        <canvas id="ck-canvas" class="scene" width="320" height="240" aria-label="Wall photo with a crack and a 23 mm coin"></canvas>
+      </div>
+      <div class="card" id="ck-result" hidden>
+        <p class="big"><span id="ck-max"></span> <small>mm at its widest</small></p>
+        <p class="muted">Typical width <b id="ck-mean"></b> · length <b id="ck-length"></b> · scale <b id="ck-scale"></b></p>
+        <p><span id="ck-cat" class="verdict"></span> <span id="ck-engineer" class="muted"></span></p>
+        <p class="muted" id="ck-conf"></p>
+      </div>
+    </section>
+
+    <!-- Ponding -->
+    <section id="tab-ponding" class="panel" role="tabpanel" hidden>
+      <div class="card">
+        <h2>Where does the water go?</h2>
+        <p class="muted">Point the camera at the floor with the crosshair on the drain and record the dry floor. Then pour a mug of water. Wet tiles read darker; Thattu follows the wet area until it reaches the drain or stops spreading.</p>
+        <div class="sim">
+          <label>Floor dips <select id="pd-dip"><option value="drain">toward the drain</option><option value="corner">into a low spot</option></select> <b></b></label>
+          <label class="check"><input id="pd-shake" type="checkbox"> Camera shifts a little while filming</label>
+        </div>
+        <div class="row">
+          <button id="pd-pour" class="btn">Record dry floor, then pour</button>
+        </div>
+        <canvas id="pd-canvas" class="scene" width="200" height="160" aria-label="Floor seen from above with the drain and the wet area"></canvas>
+        <p class="muted" id="pd-live"></p>
+      </div>
+      <div class="card" id="pd-result" hidden>
+        <p><span id="pd-verdict" class="verdict"></span></p>
+        <p class="muted" id="pd-detail"></p>
       </div>
     </section>
 

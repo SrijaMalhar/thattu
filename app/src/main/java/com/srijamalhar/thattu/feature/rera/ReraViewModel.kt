@@ -6,8 +6,10 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.srijamalhar.thattu.core.evidence.EvidenceChain
+import com.srijamalhar.thattu.core.evidence.EvidenceRecord
 import com.srijamalhar.thattu.core.rera.ClaimStage
 import com.srijamalhar.thattu.core.rera.FlatDetails
+import com.srijamalhar.thattu.core.rera.LetterLanguage
 import com.srijamalhar.thattu.core.rera.ReraLetters
 import com.srijamalhar.thattu.core.rera.RescanResult
 import com.srijamalhar.thattu.data.prefs.ProfileStore
@@ -35,6 +37,10 @@ data class ReraState(
     val daysLeft: Long? = null,
     val letterTitle: String = "Defect notice",
     val letter: String = "",
+    /** Language of the defect notice; the K-RERA complaint is always drafted in English. */
+    val language: LetterLanguage = LetterLanguage.ENGLISH,
+    /** False once the claim escalates, because the complaint has no Kannada version. */
+    val canChooseLanguage: Boolean = true,
     val error: String? = null,
 )
 
@@ -47,20 +53,21 @@ class ReraViewModel(
 
     private val _state = MutableStateFlow(ReraState())
     val state: StateFlow<ReraState> = _state.asStateFlow()
+    private val language = MutableStateFlow(LetterLanguage.ENGLISH)
 
     init {
         viewModelScope.launch {
             val savedPossession = profile.possessionOn.first()
             if (savedPossession != null) _state.update { it.copy(possessionInput = savedPossession) }
-            combine(claims.latest, profile.details, evidence.records) { claim, details, records ->
-                Triple(claim, details, records)
-            }.collect { (claim, details, records) ->
+            combine(claims.latest, profile.details, evidence.records, language) { claim, details, records, lang ->
+                Inputs(claim, details, records, lang)
+            }.collect { (claim, details, records, lang) ->
                 val today = LocalDate.now()
                 val head = EvidenceChain(records).head
                 val stage = claim?.claim?.stage(today)
                 val escalate = stage == ClaimStage.ESCALATE
                 val letter = claim?.claim?.let {
-                    if (escalate) ReraLetters.complaint(details, it, records, head) else ReraLetters.notice(details, it, records, head)
+                    if (escalate) ReraLetters.complaint(details, it, records, head) else ReraLetters.notice(details, it, records, head, lang)
                 } ?: ""
                 _state.update {
                     it.copy(
@@ -70,10 +77,16 @@ class ReraViewModel(
                         daysLeft = claim?.claim?.daysLeft(today),
                         letterTitle = if (escalate) "Draft complaint to K-RERA" else "Defect notice",
                         letter = letter,
+                        language = lang,
+                        canChooseLanguage = !escalate,
                     )
                 }
             }
         }
+    }
+
+    fun chooseLanguage(lang: LetterLanguage) {
+        language.value = lang
     }
 
     fun editDetails(details: FlatDetails) = _state.update { it.copy(details = details) }
@@ -109,6 +122,13 @@ class ReraViewModel(
     } catch (e: DateTimeParseException) {
         null
     }
+
+    private data class Inputs(
+        val claim: StoredClaim?,
+        val details: FlatDetails,
+        val records: List<EvidenceRecord>,
+        val language: LetterLanguage,
+    )
 
     companion object {
         fun factory(container: AppContainer) = viewModelFactory {

@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.srijamalhar.thattu.core.rera.ClaimStage
+import com.srijamalhar.thattu.core.rera.LetterLanguage
 import com.srijamalhar.thattu.ui.appContainer
 import com.srijamalhar.thattu.ui.components.MutedText
 import com.srijamalhar.thattu.ui.components.ScreenFrame
@@ -94,6 +95,17 @@ fun ReraScreen(onBack: () -> Unit) {
             }
             SectionCard {
                 Text(state.letterTitle, style = MaterialTheme.typography.titleMedium)
+                if (state.canChooseLanguage) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        for ((lang, label) in listOf(LetterLanguage.ENGLISH to "English", LetterLanguage.KANNADA to "ಕನ್ನಡ")) {
+                            if (state.language == lang) {
+                                Button(onClick = { vm.chooseLanguage(lang) }) { Text(label) }
+                            } else {
+                                OutlinedButton(onClick = { vm.chooseLanguage(lang) }) { Text(label) }
+                            }
+                        }
+                    }
+                }
                 SelectionContainer { Text(state.letter, fontFamily = FontFamily.Monospace, fontSize = 12.sp) }
                 Button(onClick = {
                     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, state.letter)

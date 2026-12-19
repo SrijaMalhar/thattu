@@ -38,8 +38,10 @@ class PondingTracker(
     private val minWetPixels: Int = 60,
     private val settleFrames: Int = 12,
     private val settleTolerance: Double = 0.02,
+    private val settleMovePx: Double = 3.0,
 ) {
     private val areas = ArrayList<Int>()
+    private val centroids = ArrayList<Pair<Double, Double>?>()
     private var firstCentroid: Pair<Double, Double>? = null
     private var lastWet: Mask? = null
 
@@ -77,6 +79,7 @@ class PondingTracker(
         }
         val n = water.count
         val centroid = if (n > 0) sx / n to sy / n else null
+        centroids += centroid
         if (firstCentroid == null && centroid != null) firstCentroid = centroid
         val flow = if (centroid != null && firstCentroid != null) {
             val dx = centroid.first - firstCentroid!!.first
@@ -106,13 +109,18 @@ class PondingTracker(
         )
     }
 
-    /** The wet area has held within [settleTolerance] for the last [settleFrames] frames. */
+    /**
+     * The wet area has held within [settleTolerance] for the last [settleFrames] frames and its centre has
+     * stayed within [settleMovePx]. A puddle that keeps its size while it runs across the floor is still flowing.
+     */
     private fun isSettled(): Boolean {
         if (areas.size < settleFrames || areas.last() < minWetPixels) return false
         val recent = areas.takeLast(settleFrames)
         val hi = recent.max()
         val lo = recent.min()
-        return (hi - lo).toDouble() / hi <= settleTolerance
+        if ((hi - lo).toDouble() / hi > settleTolerance) return false
+        val last = centroids.last() ?: return false
+        return centroids.takeLast(settleFrames).all { c -> c != null && hypot(c.first - last.first, c.second - last.second) <= settleMovePx }
     }
 
     private fun medianShift(histogram: IntArray, total: Int): Int {

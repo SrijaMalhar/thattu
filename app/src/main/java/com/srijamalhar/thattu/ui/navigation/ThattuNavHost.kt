@@ -6,12 +6,14 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.srijamalhar.thattu.feature.crackcapture.CrackScreen
+import com.srijamalhar.thattu.feature.datacollection.RecordTapsScreen
 import com.srijamalhar.thattu.feature.evidencevault.EvidenceVaultScreen
 import com.srijamalhar.thattu.feature.inspection.HomeScreen
 import com.srijamalhar.thattu.feature.ponding.PondingScreen
 import com.srijamalhar.thattu.feature.propertypassport.TimelineScreen
 import com.srijamalhar.thattu.feature.rera.ReraScreen
 import com.srijamalhar.thattu.feature.slopetest.SlopeTestScreen
+import com.srijamalhar.thattu.feature.tenancy.TenancyScreen
 import com.srijamalhar.thattu.feature.tiletest.TileTestScreen
 
 object Routes {
@@ -23,6 +25,8 @@ object Routes {
     const val CRACK = "crack"
     const val PONDING = "ponding"
     const val TIMELINE = "timeline"
+    const val TENANCY = "tenancy"
+    const val RECORD_TAPS = "record_taps"
 }
 
 @Composable
@@ -36,5 +40,7 @@ fun ThattuNavHost(navController: NavHostController = rememberNavController()) {
         composable(Routes.CRACK) { CrackScreen(onBack = { navController.popBackStack() }) }
         composable(Routes.PONDING) { PondingScreen(onBack = { navController.popBackStack() }) }
         composable(Routes.TIMELINE) { TimelineScreen(onBack = { navController.popBackStack() }) }
+        composable(Routes.TENANCY) { TenancyScreen(onBack = { navController.popBackStack() }) }
+        composable(Routes.RECORD_TAPS) { RecordTapsScreen(onBack = { navController.popBackStack() }) }
     }
 }

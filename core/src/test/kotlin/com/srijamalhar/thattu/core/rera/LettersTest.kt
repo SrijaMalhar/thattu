@@ -69,4 +69,29 @@ class LettersTest {
         assertTrue(n.contains("[No defects recorded yet.]"))
         assertFalse(n.lines().any { it.startsWith("1. ") })
     }
+
+    @Test
+    fun kannadaNoticeListsTheSameDefectsWithTheSameNumbers() {
+        val all = records + listOf(rec(TestKind.CRACK, 6.2, "Wall by window"), rec(TestKind.PONDING, 1.0, "Balcony floor"))
+        val en = ReraLetters.defects(all)
+        val kn = ReraLetters.defects(all, LetterLanguage.KANNADA)
+        assertEquals(en.size, kn.size)
+        assertTrue(kn[0].startsWith("ಟೊಳ್ಳು") && kn[0].contains("95%") && kn[0].contains("Tile B3"))
+        assertTrue(kn[1].contains("4.2"))
+        assertTrue(kn[2].contains("3.0") && kn[2].contains("ತಪ್ಪು"))
+        assertTrue(kn[3].startsWith("ಬಿರುಕು") && kn[3].contains("6.2") && kn[3].contains("ಮಧ್ಯಮ"))
+        assertTrue(kn[4].contains("Balcony floor"))
+    }
+
+    @Test
+    fun kannadaNoticeCarriesDatesHeadAndKannadaPlaceholders() {
+        val n = ReraLetters.notice(FlatDetails(flat = "B-402"), claim, records, "a".repeat(64), LetterLanguage.KANNADA)
+        assertTrue(n.contains("ಫ್ಲ್ಯಾಟ್: B-402"))
+        assertTrue(n.contains("[ಪ್ರವರ್ತಕ / ಬಿಲ್ಡರ್ ಹೆಸರು]"))
+        assertTrue(n.contains("14(3)"))
+        assertTrue(n.contains("2027-01-19 ರೊಳಗೆ"))
+        assertTrue(n.contains("a".repeat(32)) && !n.contains("a".repeat(33)))
+        assertTrue(n.contains("1. ಟೊಳ್ಳು"))
+        assertFalse(n.contains("Notice of defects"))
+    }
 }

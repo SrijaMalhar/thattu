@@ -102,8 +102,10 @@ class ScreensSmokeTest {
             "Ponding test" to "Record dry floor",
             "Crack width" to "Capture",
             "Property health" to null,
+            "Move-in vs move-out" to "Start move-out scan",
             "Evidence vault" to "Seal report",
             "RERA clock" to "Save details",
+            "Record taps" to null,
         )
     }
 }

@@ -3,6 +3,7 @@ package com.srijamalhar.thattu.di
 import android.content.Context
 import android.os.Build
 import com.srijamalhar.thattu.core.model.LinearTapModel
+import com.srijamalhar.thattu.data.dataset.DatasetStore
 import com.srijamalhar.thattu.data.db.ThattuDatabase
 import com.srijamalhar.thattu.data.prefs.ProfileStore
 import com.srijamalhar.thattu.data.repository.ClaimRepository
@@ -37,6 +38,9 @@ class AppContainer(val context: Context) {
     val claims: ClaimRepository by lazy { ClaimRepository(database.claims()) }
 
     val profile: ProfileStore by lazy { ProfileStore(context) }
+
+    /** Labelled tap recordings collected for training the tap model. */
+    val dataset: DatasetStore by lazy { DatasetStore(context) }
 
     val evidence: EvidenceRepository by lazy {
         EvidenceRepository(database.evidence(), signer, device, appVersion)
