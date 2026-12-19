@@ -238,3 +238,14 @@ footer { max-width: 760px; margin: 0 auto; padding: 8px 16px 32px; font-size: 13
 .checks li.neutral .mark { color: var(--muted); font-weight: 800; }
 .records li.broken { color: #fca5a5; }
 label.btn { cursor: pointer; }
+
+/* Society dashboard */
+.stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.stat { background: var(--panel-2); border-radius: 10px; padding: 10px 14px; min-width: 120px; display: grid; }
+.stat b { font-size: 28px; }
+.stat span { color: var(--muted); font-size: 13px; }
+table.flats { width: 100%; border-collapse: collapse; font-size: 14px; }
+table.flats th, table.flats td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.flats th { color: var(--muted); font-weight: 600; }
+table.flats tr.broken td { color: #fca5a5; }
+table.flats td:first-child { white-space: nowrap; font-weight: 700; }
