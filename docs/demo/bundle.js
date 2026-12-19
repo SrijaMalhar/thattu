@@ -35,6 +35,34 @@ export function decodeBundle(text) {
   }
 }
 
+export const ANCHOR_UNIT = "clock_offset_s";
+const TOLERANCE_MS = 2 * 60 * 1000;
+
+/** Same rules as ClockCheck.inspect: times that step back, lie in the future, or anchors that show a wrong clock. */
+export function clockIssues(records, now = Date.now()) {
+  const issues = [];
+  let latest = null;
+  records.forEach((r, i) => {
+    const t = Date.parse(r.capturedAt);
+    if (latest !== null && t < latest - TOLERANCE_MS) issues.push({ index: i, kind: "STEPS_BACK", byMs: latest - t });
+    if (t > now + TOLERANCE_MS) issues.push({ index: i, kind: "IN_THE_FUTURE", byMs: t - now });
+    if (r.kind === "NOTE" && r.measurement?.unit === ANCHOR_UNIT && Math.abs(r.measurement.value * 1000) > TOLERANCE_MS) {
+      issues.push({ index: i, kind: "WRONG_AT_ANCHOR", byMs: Math.abs(Math.round(r.measurement.value * 1000)) });
+    }
+    if (latest === null || t > latest) latest = t;
+  });
+  return issues;
+}
+
+/** The latest time anchor: { index, offsetS } (phone minus trusted time), or null. */
+export function latestAnchor(records) {
+  for (let i = records.length - 1; i >= 0; i--) {
+    const r = records[i];
+    if (r.kind === "NOTE" && r.measurement?.unit === ANCHOR_UNIT) return { index: i, offsetS: r.measurement.value };
+  }
+  return null;
+}
+
 /** Same checks as ReportBundle.check in the app. */
 export async function checkBundle(bundle, now = Date.now()) {
   const chain = new EvidenceChain(bundle.records);
@@ -42,23 +70,15 @@ export async function checkBundle(bundle, now = Date.now()) {
   const sealValid = await isValid(bundle.seal);
   const headMatches = (await chain.head()) === bundle.seal.head;
   const attestation = bundle.attestation.length ? await verifyAttestation(bundle.attestation, bundle.seal.publicKey, now) : null;
-  // A time earlier than a record before it means the clock was wound back; later than now, set ahead.
-  const tolerance = 2 * 60 * 1000;
-  const clockIssues = [];
-  let latest = null;
-  bundle.records.forEach((r, i) => {
-    const t = Date.parse(r.capturedAt);
-    if (latest !== null && t < latest - tolerance) clockIssues.push({ index: i, kind: "STEPS_BACK" });
-    if (t > now + tolerance) clockIssues.push({ index: i, kind: "IN_THE_FUTURE" });
-    if (latest === null || t > latest) latest = t;
-  });
+  const clock = clockIssues(bundle.records, now);
   return {
+    anchor: latestAnchor(bundle.records),
     records: bundle.records.length,
     firstBrokenLink: broken === -1 ? null : broken,
     sealValid,
     headMatches,
     attestation,
-    clockIssues,
+    clockIssues: clock,
     intact: broken === -1 && sealValid && headMatches,
   };
 }
