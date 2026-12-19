@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thattu · The cost of a bad handover</title>
+  <meta name="description" content="What a new-flat handover with hidden defects costs you, and what Thattu saves, in rupees.">
+  <meta name="theme-color" content="#0F2C35">
+  <link rel="icon" href="assets/tikki.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo/style.css">
+</head>
+<body>
+  <header class="hero">
+    <img class="hero-mascot" src="assets/tikki.svg" alt="Tikki the gecko" width="96" height="96">
+    <div>
+      <h1>The cost of a bad handover <span class="pill">Thattu</span></h1>
+      <p class="tagline">What the defects nobody measured are worth.</p>
+      <p class="sub">Human snagging costs <a href="https://www.snagmash360.in/blogs/home-inspection-cost-guide/">Rs 8,000 to Rs 18,000 a flat</a>. A new flat handed over as "ready" can carry <a href="https://nemmadi.in/what-is-snagging-a-new-flat-snag-list-guide-for-indian-homebuyers/">100 or more defects</a>. RERA Section 14(3) says the builder must fix them free within 30 days, but only if you can prove they were there.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="form">
+        <label>Flat size (sq ft)
+          <input id="sqft" type="number" min="100" max="6000" step="50" value="1200">
+        </label>
+        <label>If you fix the defects yourself later, assume (Rs per sq ft)
+          <input id="repair" type="number" min="0" max="2000" step="10" value="50">
+          <span class="muted" style="font-size:12px">An illustrative assumption you can change. Hollow tiles, re-waterproofing and slope fixes add up.</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="card">
+      <p id="verdict" style="font-size:18px;font-weight:700;margin:0"></p>
+      <p class="muted" id="detail" style="margin:8px 0 0"></p>
+    </section>
+
+    <section class="card">
+      <p class="muted">Snagging prices and the defect count are from published sources (linked above). The repair bill is illustrative and set by the slider; everything else follows from the flat size. Got a report from the app? <a href="verify.html">Verify it</a>. Running a society? <a href="society.html">Combine every flat</a>.</p>
+    </section>
+
+    <footer>
+      <p>Thattu · <a href="https://github.com/SrijaMalhar/thattu">Source on GitHub</a></p>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { estimate, rupees } from "./demo/value.js";
+    const $ = (id) => document.getElementById(id);
+    function render() {
+      const e = estimate({ sqft: Number($("sqft").value), repairPerSqft: Number($("repair").value) });
+      $("stats").innerHTML = [
+        ["Human snagging", rupees(e.snag), "one visit, a PDF a builder can dispute"],
+        ["Thattu", rupees(e.thattu), "measured, signed, re-scannable, in Kannada"],
+        ["You save", rupees(e.saved), `about ${e.savedMultiple} times cheaper`],
+        ["Measured checkpoints", String(e.checkpoints), "tiles, drains and walls Thattu records"],
+      ].map(([k, v, s]) => `<div class="stat"><span class="muted" style="font-size:12px">${k}</span><strong style="font-size:22px">${v}</strong><span class="muted" style="font-size:12px">${s}</span></div>`).join("");
+      $("verdict").textContent = `Without proof, a ${rupees(e.repairBill)} repair bill is yours. With Thattu, it is the builder's.`;
+      $("detail").textContent = `For a ${e.sqft} sq ft flat: Thattu costs ${rupees(e.thattu)}, records ${e.checkpoints} checkpoints, and turns a dispute you would lose into signed evidence the builder cannot deny under RERA 14(3).`;
+    }
+    $("sqft").addEventListener("input", render);
+    $("repair").addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
