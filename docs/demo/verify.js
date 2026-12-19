@@ -1,0 +1,89 @@
+import { checkBundle, decodeBundle } from "./bundle.js";
+
+const $ = (id) => document.getElementById(id);
+let current = null;
+
+function status(text, bad = false) {
+  $("status").hidden = false;
+  $("status").textContent = text;
+  $("status").className = `status${bad ? " bad" : ""}`;
+}
+
+function row(ok, title, detail) {
+  const li = document.createElement("li");
+  li.className = ok === null ? "neutral" : ok ? "ok" : "bad";
+  li.innerHTML = `<span class="mark">${ok === null ? "–" : ok ? "✓" : "✗"}</span> <b></b> <span class="muted"></span>`;
+  li.querySelector("b").textContent = title;
+  li.querySelector(".muted").textContent = detail;
+  return li;
+}
+
+const BOOT = {
+  VERIFIED: "booted its maker's signed software",
+  SELF_SIGNED: "runs modified system software",
+  UNVERIFIED: "runs unverified system software",
+  FAILED: "failed its boot check",
+  UNKNOWN: "did not report how it booted",
+};
+
+async function show(text) {
+  const bundle = decodeBundle(text);
+  if (!bundle) {
+    status("This is not a Thattu report file (thattu-report-1).", true);
+    $("results").hidden = $("records-card").hidden = true;
+    return;
+  }
+  current = text;
+  $("tamper").disabled = false;
+  const c = await checkBundle(bundle);
+  const checks = $("checks");
+  checks.innerHTML = "";
+  checks.append(row(c.firstBrokenLink === null, "Chain", c.firstBrokenLink === null
+    ? `all ${c.records} links hold`
+    : `record ${c.firstBrokenLink + 1} does not follow the record before it: something was edited, removed or reordered`));
+  checks.append(row(c.sealValid && c.headMatches, "Seal", !c.sealValid
+    ? "the signature does not verify"
+    : c.headMatches ? `signature valid over head ${bundle.seal.head.slice(0, 16)}…` : "the records no longer hash to the head that was signed"));
+  const a = c.attestation;
+  checks.append(row(a ? a.trustworthy : null, "Hardware key", !a
+    ? "the report carries no attestation certificates"
+    : a.trustworthy
+      ? `attested by Google, key in ${a.keyLevel === "STRONGBOX" ? "StrongBox" : "the TEE"}; the phone ${BOOT[a.verifiedBoot]}${a.bootloaderLocked ? " with a locked bootloader" : ""}`
+      : a.problems.join("; ") || `key level ${a.keyLevel}`));
+  checks.append(row(c.clockIssues.length === 0, "Clock", c.clockIssues.length === 0
+    ? "times run forward in capture order"
+    : c.clockIssues.map((i) => `record ${i.index + 1} ${i.kind === "STEPS_BACK" ? "is earlier than a record before it" : "is in the future"}`).join("; ")));
+  $("results").hidden = false;
+  $("summary").textContent = c.intact
+    ? "The records are exactly what the phone sealed."
+    : "This report was changed after it was sealed. Do not rely on it.";
+  status(c.intact ? "Report intact." : "Report has been tampered with.", !c.intact);
+
+  const list = $("records");
+  list.innerHTML = "";
+  bundle.records.forEach((r, i) => {
+    const li = document.createElement("li");
+    if (c.firstBrokenLink !== null && i >= c.firstBrokenLink) li.className = "broken";
+    const m = r.measurement ? `${r.measurement.value} ${r.measurement.unit}` : "";
+    li.textContent = `${r.capturedAt.replace("T", " ").replace("Z", " UTC")} · ${r.kind} · ${r.room} · ${r.location} ${m ? "· " + m : ""}`;
+    list.append(li);
+  });
+  $("records-card").hidden = false;
+}
+
+$("file").addEventListener("change", async (e) => {
+  const f = e.target.files[0];
+  if (f) await show(await f.text());
+});
+
+$("sample").addEventListener("click", async () => {
+  await show(await (await fetch("demo/test/fixtures/report.thattu.json")).text());
+});
+
+$("tamper").addEventListener("click", async () => {
+  const root = JSON.parse(current);
+  const r = root.records.find((x) => x.measurement) || root.records[0];
+  if (r.measurement) r.measurement.value = Number((r.measurement.value * 0.25).toFixed(3));
+  else r.room = r.room + " (edited)";
+  await show(JSON.stringify(root));
+});
