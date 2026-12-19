@@ -39,7 +39,7 @@ class SocietySummaryTest {
         assertTrue(s.flats.first().needsEngineer)
         assertEquals(0, s.flats.single { it.flat == "A-202" }.defects.size) // tile re-scanned after repair
         assertFalse(s.flats.single { it.flat == "A-102" }.intact)
-        assertEquals(5, s.totalDefects)
+        assertEquals(4, s.totalDefects) // A-102's defect is not counted: its report failed its checks
     }
 
     @Test
@@ -51,6 +51,12 @@ class SocietySummaryTest {
         assertEquals(3, p.flatsWithDefect)
         assertEquals(5, p.flatsTested)
         assertEquals(0.6, p.share, 1e-12)
+    }
+
+    @Test
+    fun aTamperedReportDoesNotCountTowardAPattern() {
+        val s = SocietySummary.of(building(), intact = mapOf("A-101" to false))
+        assertTrue(s.patterns.isEmpty()) // drains: 2 of 4 trusted flats is not enough
     }
 
     @Test

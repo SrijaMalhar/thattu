@@ -30,7 +30,8 @@ data class BuildingPattern(val kind: TestKind, val flatsWithDefect: Int, val fla
  */
 data class SocietySummary(val flats: List<FlatSummary>, val patterns: List<BuildingPattern>) {
 
-    val totalDefects: Int get() = flats.sumOf { it.defects.size }
+    /** Open defects in reports that passed their checks; a tampered report's numbers can't be counted on. */
+    val totalDefects: Int get() = flats.filter { it.intact }.sumOf { it.defects.size }
 
     companion object {
         /** Defects in at least half the flats that tested for them, and in at least this many flats. */
@@ -50,10 +51,12 @@ data class SocietySummary(val flats: List<FlatSummary>, val patterns: List<Build
                 )
             }.sortedWith(compareByDescending<FlatSummary> { it.needsEngineer }.thenByDescending { it.defects.size }.thenBy { it.flat })
 
-            val kinds = reports.values.flatten().map { it.kind }.toSet()
+            // Patterns are built from intact reports only.
+            val trusted = reports.filterKeys { intact[it] ?: true }
+            val kinds = trusted.values.flatten().map { it.kind }.toSet()
             val patterns = kinds.mapNotNull { kind ->
-                val tested = reports.count { (_, records) -> records.any { it.kind == kind } }
-                val withDefect = flats.count { kind in it.defectKinds }
+                val tested = trusted.count { (_, records) -> records.any { it.kind == kind } }
+                val withDefect = flats.count { it.intact && kind in it.defectKinds }
                 BuildingPattern(kind, withDefect, tested).takeIf { withDefect >= PATTERN_MIN_FLATS && it.share >= PATTERN_MIN_SHARE }
             }.sortedByDescending { it.share }
             return SocietySummary(flats, patterns)
