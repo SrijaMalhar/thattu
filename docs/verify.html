@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thattu · Verify a report</title>
+  <meta name="description" content="Check a Thattu inspection report: every record, the signed seal and the phone's hardware key attestation, in your browser.">
+  <meta name="theme-color" content="#0F2C35">
+  <link rel="icon" href="assets/tikki.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo/style.css">
+</head>
+<body>
+  <header class="hero">
+    <img class="hero-mascot" src="assets/tikki.svg" alt="Tikki the gecko" width="96" height="96">
+    <div>
+      <h1>Verify a report <span class="pill">Thattu</span></h1>
+      <p class="tagline">Don't trust the report. Check it.</p>
+      <p class="sub">Open the <code>.thattu.json</code> file shared from the app's evidence vault. Everything is checked here in your browser; the file is not uploaded anywhere.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="card">
+        <h2>Report file</h2>
+        <div class="row">
+          <label class="btn" for="file">Open report file</label>
+          <input id="file" type="file" accept=".json,application/json" hidden>
+          <button id="sample" class="btn ghost">Try a sample report</button>
+          <button id="tamper" class="btn ghost danger" disabled>Edit a record and re-check</button>
+        </div>
+        <p id="status" class="status" hidden></p>
+      </div>
+
+      <div class="card" id="results" hidden>
+        <h2>Checks</h2>
+        <ul class="checks" id="checks"></ul>
+        <p class="muted" id="summary"></p>
+      </div>
+
+      <div class="card" id="records-card" hidden>
+        <h2>Records</h2>
+        <ol id="records" class="records"></ol>
+      </div>
+
+      <div class="card">
+        <h2>What each check means</h2>
+        <ul class="muted">
+          <li><b>Chain</b>: each record carries the SHA-256 hash of the one before it, so an edited, removed or reordered record breaks a link.</li>
+          <li><b>Seal</b>: the last hash is signed with ECDSA P-256; a valid signature over the recomputed head means nothing changed after sealing.</li>
+          <li><b>Hardware key</b>: the phone's secure hardware issues certificates for the seal key. A chain to Google's attestation root proves the key was made inside that hardware and never left it.</li>
+          <li><b>Clock</b>: records are in capture order; a time that jumps backwards, or lies in the future, means the phone's clock was changed.</li>
+        </ul>
+        <p class="muted">A seal proves the records were not changed. It does not prove a defect is real: that comes from the measurements, re-scans and an engineer's review.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="./">Live demo</a> · <a href="https://github.com/SrijaMalhar/thattu">Source on GitHub</a></p>
+  </footer>
+
+  <script type="module" src="demo/verify.js"></script>
+</body>
+</html>
