@@ -88,3 +88,24 @@ export async function explainReport({ baseUrl, apiKey, model, records, language 
 }
 
 export { LANGUAGES };
+
+/**
+ * Explain the same report with several models at once, for a side-by-side view. Each model is called
+ * independently, so one model failing yields an { error } for that column instead of sinking the
+ * rest. Results keep the order the models were given. This is the view that spends credits across
+ * platforms: ask Gemini and Claude the same question and compare the answers.
+ */
+export async function explainAcross({ baseUrl, apiKey, models, records, language = "en", maxTokens = 400, fetchImpl }) {
+  const list = (models || []).map((m) => String(m).trim()).filter(Boolean);
+  if (list.length === 0) throw new Error("Choose at least one model");
+  return Promise.all(
+    list.map(async (model) => {
+      try {
+        const text = await explainReport({ baseUrl, apiKey, model, records, language, maxTokens, fetchImpl });
+        return { model, text };
+      } catch (e) {
+        return { model, error: String(e.message || e) };
+      }
+    }),
+  );
+}
