@@ -2,6 +2,7 @@ import { SAMPLE_RATE, TapDetector, assessTap, extractFeatures, rng, solidReferen
 import { EvidenceChain, fromQrPayload, hashRecord, newSigningKey, seal, sealMatches, sha256Hex, toQrPayload } from "./evidence.js";
 import { drainCheck, fromGravity, fromReversal, simulatedGravity } from "./slope.js";
 import { daysLeft, isWithinLiability, liabilityEndsOn, repairDueOn, stage } from "./rera.js";
+import { PondingTracker, crackCategory, grayImage, measureCrack, parityFloor, scaleFromLength, segmentCrack } from "./vision.js";
 
 const $ = (id) => document.getElementById(id);
 const APP_VERSION = "web-demo-0.1";
@@ -407,6 +408,185 @@ for (const id of ["sim-tilt", "sim-dir"]) {
 window.addEventListener("devicemotion", onMotion);
 showSlopeMode();
 
+// ---------- Crack width ----------
+
+const COIN_MM = 23; // a ₹5 coin
+let wallSeed = 1;
+
+/** A wall photo: plaster texture, a slightly wavy crack, and a bright coin of known size. */
+function wallScene() {
+  const w = 320, h = 240, r = rng(wallSeed);
+  const img = grayImage(w, h);
+  const width = Number($("ck-width").value);
+  const angle = (Number($("ck-angle").value) * Math.PI) / 180;
+  const coin = Number($("ck-coin").value);
+  const cx = 150, cy = 120, half = 125;
+  const ux = Math.cos(angle), uy = Math.sin(angle);
+  const wobble = [r() * 6.28, r() * 6.28];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let v = 188 + Math.floor(x / 60) + Math.round((r() - 0.5) * 8);
+    const along = (x - cx) * ux + (y - cy) * uy;
+    const across = -(x - cx) * uy + (y - cy) * ux - 4 * Math.sin(along / 23 + wobble[0]) - 2 * Math.sin(along / 9 + wobble[1]);
+    const local = width * (0.75 + 0.25 * Math.cos(along / 40 + wobble[1]));
+    if (Math.abs(along) <= half && Math.abs(across) <= local / 2) v = 72 + Math.round(r() * 10);
+    if (Math.hypot(x - 62, y - 188) <= coin / 2) v = 232 - Math.round(Math.hypot(x - 62, y - 188) / 4);
+    img.pixels[y * w + x] = v;
+  }
+  return { img, coin };
+}
+
+function drawGray(canvas, img, tint = null) {
+  const g = canvas.getContext("2d");
+  const data = g.createImageData(img.width, img.height);
+  for (let i = 0; i < img.pixels.length; i++) {
+    let rr = img.pixels[i], gg = rr, bb = rr;
+    if (tint) {
+      const t = tint(i);
+      if (t) [rr, gg, bb] = [(rr + t[0]) / 2, (gg + t[1]) / 2, (bb + t[2]) / 2];
+    }
+    data.data.set([rr, gg, bb, 255], i * 4);
+  }
+  g.putImageData(data, 0, 0);
+  return g;
+}
+
+let wall = null;
+
+function showWall() {
+  $("ck-width-v").textContent = `${$("ck-width").value} px`;
+  $("ck-angle-v").textContent = `${$("ck-angle").value}°`;
+  $("ck-coin-v").textContent = `${$("ck-coin").value} px`;
+  wall = wallScene();
+  drawGray($("ck-canvas"), wall.img);
+  $("ck-result").hidden = true;
+}
+
+$("ck-measure").addEventListener("click", async () => {
+  const { img, coin } = wall;
+  const bits = segmentCrack(img);
+  const canvas = $("ck-canvas");
+  if (!bits) {
+    drawGray(canvas, img);
+    $("ck-result").hidden = false;
+    $("ck-max").textContent = "–";
+    $("ck-cat").textContent = "No crack found";
+    $("ck-cat").className = "verdict RETAKE";
+    $("ck-engineer").textContent = "";
+    return;
+  }
+  const mmPerPixel = scaleFromLength(coin, COIN_MM);
+  const m = measureCrack(bits, img.width, img.height, mmPerPixel);
+  drawGray(canvas, img, (i) => (m.skeleton[i] ? [245, 183, 0] : bits[i] ? [239, 68, 68] : null));
+  const g = canvas.getContext("2d");
+  g.strokeStyle = "#2bb5a3";
+  g.lineWidth = 2;
+  g.beginPath();
+  g.moveTo(62 - coin / 2, 188);
+  g.lineTo(62 + coin / 2, 188);
+  g.stroke();
+
+  $("ck-result").hidden = false;
+  $("ck-max").textContent = m.maxWidthMm.toFixed(2);
+  $("ck-mean").textContent = `${m.meanWidthMm.toFixed(2)} mm`;
+  $("ck-length").textContent = `${(m.lengthMm / 10).toFixed(1)} cm`;
+  $("ck-scale").textContent = `${mmPerPixel.toFixed(3)} mm/px from the ${COIN_MM} mm coin`;
+  $("ck-cat").textContent = `BRE 251: ${m.category.label}`;
+  $("ck-cat").className = `verdict ${m.category.needsEngineer ? "bad" : m.maxWidthMm > 1 ? "TOO_FLAT" : "ok"}`;
+  $("ck-engineer").textContent = m.category.needsEngineer ? "Get a structural engineer to look at this." : "";
+  $("ck-conf").textContent = m.measurementConfidence < 0.5
+    ? "The crack is only a pixel or two wide in this photo: move the camera closer for a reliable width."
+    : `Measurement confidence ${Math.round(m.measurementConfidence * 100)}%.`;
+  await record({
+    room: "Demo hall",
+    location: "Wall by the window",
+    kind: "CRACK",
+    measurement: { value: m.maxWidthMm, unit: "mm" },
+    method: "camera, dark-region segmentation, chamfer distance and Zhang-Suen centre line",
+    calibration: `${COIN_MM} mm coin across ${coin} px`,
+    mediaSha256: [await sha256Hex(img.pixels)],
+    measurementConfidence: m.measurementConfidence,
+    defectConfidence: m.category.needsEngineer ? 0.9 : m.maxWidthMm >= 0.1 ? 0.6 : 0.1,
+  });
+});
+
+$("ck-new").addEventListener("click", () => { wallSeed++; showWall(); });
+for (const id of ["ck-width", "ck-angle", "ck-coin"]) $(id).addEventListener("input", showWall);
+showWall();
+
+// ---------- Ponding ----------
+
+const PD_W = 200, PD_H = 160, DRAIN = { x: 170, y: 80 }, LOW_SPOT = { x: 80, y: 125 };
+let pouring = false;
+
+function floorFrame(frame, water, shift) {
+  const img = parityFloor(PD_W, PD_H, frame, water);
+  if (shift) for (let i = 0; i < img.pixels.length; i++) img.pixels[i] += shift;
+  return img;
+}
+
+function drawFloor(img, wet) {
+  const g = drawGray($("pd-canvas"), img, (i) => (wet && wet[i] ? [43, 181, 163] : null));
+  g.strokeStyle = "#f97316";
+  g.lineWidth = 2;
+  g.beginPath();
+  g.arc(DRAIN.x, DRAIN.y, 7, 0, Math.PI * 2);
+  g.moveTo(DRAIN.x - 12, DRAIN.y); g.lineTo(DRAIN.x + 12, DRAIN.y);
+  g.moveTo(DRAIN.x, DRAIN.y - 12); g.lineTo(DRAIN.x, DRAIN.y + 12);
+  g.stroke();
+}
+
+const PD_LABEL = { SPREADING: "Still spreading", REACHES_DRAIN: "Reaches the drain", PONDS_AWAY: "Pools away from the drain" };
+const compass = (deg) => ["up", "up-right", "right", "down-right", "down", "down-left", "left", "up-left"][Math.round(deg / 45) % 8];
+
+$("pd-pour").addEventListener("click", async () => {
+  if (pouring) return;
+  pouring = true;
+  $("pd-pour").disabled = true;
+  $("pd-result").hidden = true;
+  const toDrain = $("pd-dip").value === "drain";
+  const shake = $("pd-shake").checked;
+  const start = { x: 50, y: 50 };
+  const target = toDrain ? DRAIN : LOW_SPOT;
+  const dry = floorFrame(0, null, 0);
+  const tracker = new PondingTracker(dry, DRAIN.x, DRAIN.y);
+  drawFloor(dry, null);
+  let s = null;
+  for (let k = 1; k <= 60; k++) {
+    const t = Math.min(1, k / 30);
+    const water = { cx: start.x + (target.x - start.x) * t, cy: start.y + (target.y - start.y) * t, r: 6 + Math.min(k, 12) };
+    const frame = floorFrame(k, water, shake ? Math.round(Math.sin(k / 3) * 6) : 0);
+    s = tracker.update(frame);
+    drawFloor(frame, tracker.wetMask);
+    $("pd-live").textContent = `Frame ${s.frames} · ${(s.wetFraction * 100).toFixed(1)}% wet · ${s.gapToDrainPx === null ? "no water yet" : `${s.gapToDrainPx.toFixed(0)} px from the drain`}`;
+    await new Promise((r) => setTimeout(r, 60));
+    if (s.verdict !== "SPREADING") break;
+  }
+  $("pd-result").hidden = false;
+  $("pd-verdict").textContent = PD_LABEL[s.verdict];
+  $("pd-verdict").className = `verdict ${s.verdict}`;
+  $("pd-detail").textContent = [
+    s.flowDeg === null ? "The water did not move." : `The water ran ${compass(s.flowDeg)} on screen.`,
+    s.verdict === "PONDS_AWAY" ? `It stopped ${s.gapToDrainPx.toFixed(0)} px short of the drain.` : "",
+    `Measurement confidence ${Math.round(s.measurementConfidence * 100)}%${s.measurementConfidence < 0.9 ? ": the camera moved, so hold it steadier." : "."}`,
+  ].filter(Boolean).join(" ");
+  if (s.verdict !== "SPREADING") {
+    await record({
+      room: "Demo bathroom",
+      location: "Floor by the drain",
+      kind: "PONDING",
+      measurement: { value: s.verdict === "PONDS_AWAY" ? 1 : 0, unit: "ponds" },
+      method: "camera, wet area tracked against a dry-floor frame",
+      calibration: "dry floor recorded before the pour",
+      measurementConfidence: s.measurementConfidence,
+      defectConfidence: s.verdict === "PONDS_AWAY" ? 0.9 : 0.1,
+    });
+  }
+  pouring = false;
+  $("pd-pour").disabled = false;
+});
+
+drawFloor(floorFrame(0, null, 0), null);
+
 // ---------- Evidence vault ----------
 
 let signingKey = null;
@@ -511,8 +691,15 @@ function findings() {
         ? `Floor falls away from the drain: ${r.location}, ${r.room} (${Math.abs(v).toFixed(1)} mm per metre the wrong way).`
         : `Floor too flat to drain: ${r.location}, ${r.room} (${v.toFixed(1)} mm per metre toward the drain).`);
     }
+    if (r.kind === "CRACK" && r.measurement && r.measurement.value >= 0.1) {
+      const c = crackCategory(r.measurement.value);
+      lines.push(`Crack: ${r.location}, ${r.room} (${r.measurement.value.toFixed(1)} mm at its widest, ${c.label.toLowerCase()}).`);
+    }
+    if (r.kind === "PONDING" && r.measurement && r.measurement.value >= 1) {
+      lines.push(`Water pools instead of reaching the drain: ${r.location}, ${r.room}.`);
+    }
   }
-  return lines.length ? lines : ["[No defects recorded yet. Run the tap test or slope check first.]"];
+  return lines.length ? lines : ["[No defects recorded yet. Run a tap, slope, crack or ponding test first.]"];
 }
 
 async function letter(st, possession, served, due) {
