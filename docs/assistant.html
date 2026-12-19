@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thattu · Tikki explains your report</title>
+  <meta name="description" content="Tikki explains a signed Thattu report in plain Kannada, Hindi or English, through the reskill-console AI gateway.">
+  <meta name="theme-color" content="#0F2C35">
+  <link rel="icon" href="assets/tikki.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo/style.css">
+</head>
+<body>
+  <header class="hero">
+    <img class="hero-mascot" src="assets/tikki.svg" alt="Tikki the gecko" width="96" height="96">
+    <div>
+      <h1>Tikki explains your report <span class="pill">AI</span></h1>
+      <p class="tagline">The evidence, in words a homeowner understands.</p>
+      <p class="sub">The signed report proves the defects. Tikki turns it into plain Kannada, Hindi or English, through the <strong>reskill-console</strong> gateway, which reaches many models (Gemini, Claude and others) behind one key. Only the public findings are sent; the private key, the seal and the photos never leave the phone.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="form">
+        <label>reskill-console base URL
+          <input id="baseUrl" type="text" placeholder="https://your-reskill-console-endpoint/v1" autocomplete="off">
+        </label>
+        <label>API key (used only in your browser, never stored or sent anywhere else)
+          <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off">
+        </label>
+        <label>Model
+          <input id="model" type="text" list="models" placeholder="e.g. a Gemini or Claude model your console exposes" autocomplete="off">
+          <datalist id="models">
+            <option value="gemini-2.0-flash"></option>
+            <option value="gemini-1.5-pro"></option>
+            <option value="claude-3-5-sonnet"></option>
+            <option value="gpt-4o-mini"></option>
+          </datalist>
+        </label>
+        <label>Language
+          <select id="language">
+            <option value="kn">Kannada</option>
+            <option value="hi">Hindi</option>
+            <option value="en" selected>English</option>
+          </select>
+        </label>
+      </div>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <button id="run" class="btn">Explain the sample report</button>
+        <span class="muted" id="status" style="align-self:center;font-size:13px"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <p class="muted" style="margin:0 0 8px">What Tikki will read (the public findings only):</p>
+      <ul class="records" id="findings"></ul>
+    </section>
+
+    <section class="card" id="answerCard" hidden>
+      <p class="muted" style="margin:0 0 8px">Tikki says:</p>
+      <p id="answer" style="margin:0;white-space:pre-wrap;line-height:1.5"></p>
+    </section>
+
+    <section class="card">
+      <p class="muted">This is the online path that spends the hackathon AI credits. Offline, the on-device agent does the same job without a network. Switch the model to show the same report explained by Gemini and by Claude. Back to the <a href="index.html">live demo</a> or the <a href="verify.html">verifier</a>.</p>
+    </section>
+
+    <footer>
+      <p>Thattu · <a href="https://github.com/SrijaMalhar/thattu">Source on GitHub</a></p>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { explainReport, summariseFindings } from "./demo/assistant.js";
+    const $ = (id) => document.getElementById(id);
+    let records = [];
+
+    fetch("demo/test/fixtures/report.thattu.json")
+      .then((r) => r.json())
+      .then((report) => {
+        records = report.records || [];
+        $("findings").innerHTML = summariseFindings(records).map((f) => `<li>${f}</li>`).join("");
+      })
+      .catch(() => { $("findings").innerHTML = "<li>Could not load the sample report.</li>"; });
+
+    $("run").addEventListener("click", async () => {
+      $("status").textContent = "Asking Tikki...";
+      $("run").disabled = true;
+      try {
+        const text = await explainReport({
+          baseUrl: $("baseUrl").value.trim(),
+          apiKey: $("apiKey").value.trim(),
+          model: $("model").value.trim(),
+          records,
+          language: $("language").value,
+        });
+        $("answer").textContent = text;
+        $("answerCard").hidden = false;
+        $("status").textContent = "Done.";
+      } catch (e) {
+        $("status").textContent = String(e.message || e);
+      } finally {
+        $("run").disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
