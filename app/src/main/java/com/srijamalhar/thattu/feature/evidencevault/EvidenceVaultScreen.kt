@@ -65,10 +65,24 @@ fun EvidenceVaultScreen(onBack: () -> Unit) {
                     val what = when (issue.kind) {
                         ClockIssueKind.STEPS_BACK -> "is $amount earlier than a record before it"
                         ClockIssueKind.IN_THE_FUTURE -> "is $amount in the future"
+                        ClockIssueKind.WRONG_AT_ANCHOR -> "shows the phone's clock was $amount off trusted time"
                     }
                     MutedText("Record ${issue.index + 1} (${issue.record.location}) $what.")
                 }
             }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = vm::checkClock) { Text("Check the clock") }
+            }
+            state.clockOffset?.let { offset ->
+                val seconds = offset.toMillis() / 1000.0
+                val text = if (kotlin.math.abs(seconds) < 120) {
+                    "Phone clock within ${"%.1f".format(Locale.ROOT, kotlin.math.abs(seconds))} s of trusted time at the last check."
+                } else {
+                    "Phone clock was ${"%.0f".format(Locale.ROOT, kotlin.math.abs(seconds))} s ${if (seconds > 0) "ahead of" else "behind"} trusted time at the last check."
+                }
+                MutedText(text)
+            }
+            state.clockMessage?.let { MutedText(it) }
             state.sealError?.let { Text(it, color = Verdict.Bad) }
             state.sealPayload?.let { payload ->
                 QrCode(payload)
