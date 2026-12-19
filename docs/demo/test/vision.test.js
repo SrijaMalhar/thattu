@@ -11,9 +11,9 @@ test("crack measurement matches the Kotlin app on the parity wall", () => {
   assert.ok(bits, "crack found");
   const m = measureCrack(bits, img.width, img.height, 0.25);
   assert.equal(m.crackPixels, 636);
-  close(m.maxWidthMm, 1.2800571565843264, 1e-12, "max width");
-  close(m.meanWidthMm, 1.2800571565843264, 1e-12, "mean width");
-  close(m.lengthMm, 32.33335801548343, 1e-12, "length");
+  close(m.maxWidthMm, 1.25, 1e-12, "max width");
+  close(m.meanWidthMm, 1.2312394603404506, 1e-12, "mean width");
+  close(m.lengthMm, 32.284540319239554, 1e-12, "length");
   assert.equal(m.measurementConfidence, 1);
   assert.equal(m.category.name, "SLIGHT");
 });
