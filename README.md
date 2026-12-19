@@ -8,7 +8,7 @@
 [![On-device](https://img.shields.io/badge/runs-100%25%20on%20device-2BB5A3)](#11-privacy-and-limits)
 [![Evidence](https://img.shields.io/badge/evidence-SHA--256%20chain%20%2B%20ECDSA%20P--256-F5B700)](#7-evidence-you-can-verify)
 [![Build](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml/badge.svg)](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml)
-[![Tests](https://img.shields.io/badge/tests-157%20across%203%20languages-6E56CF)](#9-verification)
+[![Tests](https://img.shields.io/badge/tests-161%20across%203%20languages-6E56CF)](#9-verification)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ### Your phone becomes a home inspector that hears what's behind your walls.
@@ -32,7 +32,7 @@ Don't take this README's word for anything. Three checks; the first two need onl
 |---|---|---|---|
 | 1 | Find the two hollow tiles on a blind 3×3 board | [Live demo](https://srijamalhar.github.io/thattu/) → **Tap test** | The heat-map marks the two tiles over voids |
 | 2 | Edit one evidence record after it has been sealed | Live demo → **Evidence**, or the [report verifier](https://srijamalhar.github.io/thattu/verify.html) → **Try a sample report** → **Edit a record** | The seal stops verifying, and the broken link is named |
-| 3 | Run every rule that makes a decision | `./gradlew :core:test` · `pytest` · `node --test` | 157 tests across Kotlin, Python and JavaScript |
+| 3 | Run every rule that makes a decision | `./gradlew :core:test` · `pytest` · `node --test` | 161 tests across Kotlin, Python and JavaScript |
 
 <img src="docs/assets/demo-preview.png" alt="Thattu live demo: blind tile board, floor slope and signed evidence vault" width="100%">
 
@@ -125,7 +125,7 @@ between sensors, storage and screen. That makes every rule testable on a laptop,
 app/    feature/ (tiletest, slopetest, ponding, crackcapture, propertypassport, evidencevault, rera, tenancy, datacollection) · platform/ (audio, camera, sensors, security) · data/ · work/
 core/   acoustic/ · model/ · slope/ · vision/ · evidence/ · dataset/ · timeline/ · rera/   + JVM unit tests
 ml/     thattu_ml/ (features, onsets, dataset, synth, train) + tests
-docs/   live demo · data-collection protocol · finale plan · assets
+docs/   live demo · data-collection protocol · finale plan · demo kit · assets
 ```
 
 ---
@@ -201,11 +201,19 @@ A stability score drops when the phone wobbles or moves, and the drain check ret
 ### 6.3 Crack width and ponding
 
 **Cracks.** A crack is a thin region darker than its surroundings: pixels at least 25 grey levels below their
-local mean (31 × 31 box) are kept, and the largest connected region is the crack. A chamfer distance transform
+local mean are kept, and the largest connected region is the crack. The mean is taken over three windows
+(31, 95 and 287 px across), so a hairline under uneven light and a wide crack filling the frame are both found whole. A chamfer distance transform
 gives the widest point; Zhang–Suen thinning gives the centre line and its length. Two taps on a coin or ruler of
 known length set the scale, and the width is graded with the damage categories of BRE Digest 251; category 3
 (over 5 mm) and above is flagged for a structural engineer. Confidence falls when the crack is only a pixel or two
 wide, which tells the user to move closer.
+
+**Accuracy.** A test renders cracks the way a camera records them (partly dark edge pixels, lens blur, sensor
+noise) from 1.5 to 100 px wide at four angles: the widest point is within 1.5 px or 10% of the truth from 3 px
+up, and never reads narrower below that. A printable [crack test card](docs/kit/README.md#crack-test-card)
+puts five known widths (0.5 to 12 mm) in front of the real camera; rendered at 3, 5 and 10 px per mm, every
+one lands in its BRE category. Length is less exact for a crack that is wide for its length, and the category
+depends only on width.
 
 **Ponding.** The phone records the dry floor with its crosshair on the drain, then watches a poured mug of water.
 Wet tiles read darker than dry ones, after subtracting the frame's median shift so a moving camera is not mistaken
@@ -315,16 +323,16 @@ flowchart LR
 | `core/slope` | Tilt, 180° reversal, drain verdicts | 10 |
 | `core/rera` | Liability window, 30-day clock, stages, letters list only real defects (tiles, drains, cracks, ponding), Kannada notice | 13 |
 | `core/model` | **Python–Kotlin parity:** the exported tap model gives the same probability to 1e-12; JSON reader | 4 |
-| `core/vision` | Crack width, length and BRE 251 category; scale references; ponding verdicts and flow; moving water is not a pool; frame rotation; fixed scenes shared with the demo | 17 |
+| `core/vision` | Crack width, length and BRE 251 category; width accuracy across widths, angles and blur; scale references; ponding verdicts and flow; moving water is not a pool; frame rotation; fixed scenes shared with the demo | 21 |
 | `core/dataset` | WAV round trip within one step, recording names, dataset progress, a shared fixture | 5 |
 | `core/society` | Worst flats first, repairs drop out, building-wide patterns, tampered reports not counted | 4 |
 | `core/timeline` | Repairs, crack growth, new defects; move-in vs move-out, cracks that widened during a tenancy | 6 |
 | `app` | Evidence rows round-trip through Room without changing the hash | 2 |
 | `ml` | Feature physics, onsets, dataset loader, training pipeline, reads a recording saved by the app | 15 |
 | `docs/demo` | **Parity with Kotlin:** identical tap features, byte-identical canonical JSON, same RERA deadlines, crack and ponding results to 1e-12, report files and key attestation, clock rules, society summary; slope; tamper detection | 27 |
-| | | **157** |
+| | | **161** |
 
-Every push runs all 157 tests and builds the debug APK on GitHub Actions; the APK from the latest
+Every push runs all 161 tests and builds the debug APK on GitHub Actions; the APK from the latest
 [build](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml) can be installed on any Android 10+ phone.
 
 **What the numbers do not show yet.** The training pipeline reaches 99.8% grouped-CV accuracy on **synthetic** taps,
@@ -339,7 +347,7 @@ held-out building.
 | Phase | Scope | Status |
 |---|---|---|
 | **Idea round** (Dec 15) | Core algorithms, Android app (tap, slope, vault, RERA), live web demo | Done |
-| **Prototype round** (Dec 16–20) | Done: trained-model loading with Python–Kotlin parity, crack width, ponding test, health timeline, move-in vs move-out screen, crack and ponding in the live demo, RERA notice in Kannada, clock-change detection, in-app tap recorder for the dataset, hardware key attestation, report verifier and society dashboard on the web, trusted time, 157 tests. Next: record the real tap dataset with it, APK on a real phone, demo video | In progress |
+| **Prototype round** (Dec 16–20) | Done: trained-model loading with Python–Kotlin parity, crack width, ponding test, health timeline, move-in vs move-out screen, crack and ponding in the live demo, RERA notice in Kannada, clock-change detection, in-app tap recorder for the dataset, hardware key attestation, report verifier and society dashboard on the web, trusted time, crack width accuracy test and printable test card, 161 tests. Next: record the real tap dataset with it, APK on a real phone, demo video | In progress |
 | **Finale** (30 h on the iQOO 16) | Model on the NPU via LiteRT, ARCore heat-map, on-device LLM agent with voice in 3 languages, learned crack and damp vision, C2PA, Kannada voice and complaint | Planned: [finale plan](docs/finale-plan.md) |
 | **After** | Society dashboard inside the app | Planned |
 
@@ -347,7 +355,7 @@ held-out building.
 
 1. **Blind tile board.** Two of nine tiles sit over hidden voids. A juror taps; Thattu maps; we lift the tiles.
 2. **Ponding tray.** A tiled tray with a slight dip: slope measured, then poured water tracked to where it pools.
-3. **Crack card.** A cracked sample with a printed marker, compared against an earlier signed scan.
+3. **Crack card.** The printed [test card](docs/kit/README.md) with five known widths, then a cracked sample compared against an earlier signed scan.
 4. **Tamper test.** A juror edits a sealed record and scans the QR.
 5. **Venue floor.** A live tap test on the floor we're standing on.
 

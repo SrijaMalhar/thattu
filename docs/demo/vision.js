@@ -80,12 +80,17 @@ export const scaleFromLength = (pixels, millimetres) => {
   return millimetres / pixels;
 };
 
-/** The largest region at least `contrast` grey levels darker than its neighbourhood, or null. */
-export function segmentCrack(img, { radius = 15, contrast = 25, minPixels = 40 } = {}) {
+/**
+ * The largest region at least `contrast` grey levels darker than its neighbourhood, or null.
+ * Several window sizes (r, 3r+2, 9r+8, …), as in the Kotlin core, so a crack wider than half
+ * the small window stays whole instead of leaving only its edges.
+ */
+export function segmentCrack(img, { radius = 15, contrast = 25, minPixels = 40, scales = 3 } = {}) {
   const { width: w, height: h, pixels } = img;
-  const mean = boxMean(img, radius);
+  const means = [];
+  for (let r = radius, k = 0; k < scales; k++, r = 3 * r + 2) means.push(boxMean(img, r));
   const dark = new Uint8Array(w * h);
-  for (let i = 0; i < w * h; i++) dark[i] = pixels[i] < mean[i] - contrast ? 1 : 0;
+  for (let i = 0; i < w * h; i++) dark[i] = means.some((m) => pixels[i] < m[i] - contrast) ? 1 : 0;
   const first = components(dark, w, h)[0];
   return first && first.count >= minPixels ? first.bits : null;
 }
@@ -160,9 +165,12 @@ export function measureCrack(bits, w, h, mmPerPixel) {
   let maxLocal = 0;
   for (let i = 0; i < skeleton.length; i++) if (skeleton[i]) maxLocal = Math.max(maxLocal, 2 * distance[i] - 1);
   const area = count(bits);
-  const meanPx = skeletonLengthPx > 0 ? area / skeletonLengthPx : 0;
+  // True length = centre line + one mean width, and area = mean × length: solve m² + L·m − A = 0.
+  const meanPx = skeletonLengthPx > 0 || area > 0
+    ? (-skeletonLengthPx + Math.sqrt(skeletonLengthPx * skeletonLengthPx + 4 * area)) / 2
+    : 0;
   const maxPx = Math.max(maxLocal, meanPx);
-  const lengthPx = skeletonLengthPx + meanPx; // thinning trims about half a width off each end
+  const lengthPx = skeletonLengthPx + meanPx;
   const maxWidthMm = maxPx * mmPerPixel;
   return {
     maxWidthMm,

@@ -38,9 +38,9 @@ class VisionParityTest {
         val crack = CrackMeter.segment(wall(160, 120, 20.0, 60.0, 140.0, 75.0, 5.0))!!
         val m = CrackMeter.measure(crack, mmPerPixel = 0.25)
         assertEquals(636, m.crackPixels)
-        assertEquals(1.2800571565843264, m.maxWidthMm, 1e-12)
-        assertEquals(1.2800571565843264, m.meanWidthMm, 1e-12)
-        assertEquals(32.33335801548343, m.lengthMm, 1e-12)
+        assertEquals(1.25, m.maxWidthMm, 1e-12)
+        assertEquals(1.2312394603404506, m.meanWidthMm, 1e-12)
+        assertEquals(32.284540319239554, m.lengthMm, 1e-12)
         assertEquals(1.0, m.measurementConfidence, 0.0)
         assertEquals(CrackCategory.SLIGHT, m.category)
     }
