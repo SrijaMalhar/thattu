@@ -7,6 +7,7 @@ import com.srijamalhar.thattu.core.evidence.EvidenceSigner
 import com.srijamalhar.thattu.core.evidence.Measurement
 import com.srijamalhar.thattu.core.evidence.ReportSeal
 import com.srijamalhar.thattu.core.evidence.TestKind
+import com.srijamalhar.thattu.core.evidence.TimeAnchor
 import com.srijamalhar.thattu.data.db.EvidenceDao
 import com.srijamalhar.thattu.data.db.EvidenceEntity
 import kotlinx.coroutines.flow.Flow
@@ -61,6 +62,26 @@ class EvidenceRepository(
         )
         dao.insert(EvidenceEntity.from(record, seq = (last?.seq ?: -1) + 1, hash = EvidenceHash.of(record)))
         record
+    }
+
+    /**
+     * Appends a time anchor: how far the phone's clock is from a trusted source. [trusted] and [phone] are
+     * read together by the caller; the record keeps the phone's own time like every other record.
+     */
+    suspend fun anchorTime(trusted: Instant, phone: Instant, source: String): EvidenceRecord {
+        val offset = TimeAnchor.offsetSeconds(phone, trusted)
+        return append(
+            EvidenceDraft(
+                room = "Report",
+                location = TimeAnchor.LOCATION,
+                kind = TestKind.NOTE,
+                measurement = Measurement(offset, TimeAnchor.UNIT),
+                method = "phone clock compared with $source",
+                calibration = null,
+                measurementConfidence = 1.0,
+                defectConfidence = 0.0,
+            ),
+        )
     }
 
     suspend fun chain(): EvidenceChain = EvidenceChain(dao.all().map { it.toRecord() })
