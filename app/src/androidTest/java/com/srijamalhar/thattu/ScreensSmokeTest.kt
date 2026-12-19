@@ -4,11 +4,13 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Direction
+import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.io.File
@@ -20,6 +22,12 @@ import java.util.regex.Pattern
  *
  * Each screen's screenshot and visible text are saved under the app's files/smoke folder so
  * the CI job can attach them. Permissions are granted at install time (adb install -g).
+ *
+ * The CI emulator runs under a software renderer, where the launcher is slow enough to raise an
+ * "isn't responding" ANR, and a recomposition can retire a node between finding it and using it
+ * (a StaleObjectException). Both used to turn into false failures. The job now suppresses system
+ * error dialogs at the OS level (hide_error_dialogs) so the ANR never appears; this test adds a
+ * watcher as a backstop and re-tries any node action that hits a stale node.
  */
 @RunWith(AndroidJUnit4::class)
 class ScreensSmokeTest {
@@ -35,19 +43,20 @@ class ScreensSmokeTest {
 
     @Test
     fun everyScreenOpensWithoutCrashing() {
+        registerAnrWatcher()
         launchHome()
         capture("00-home")
 
         SCREENS.forEachIndexed { i, (title, button) ->
             launchHome()
-            val entry = findOnHome(title)
-            assertNotNull("'$title' is missing from the home screen", entry)
-            entry!!.click()
+            assertNotNull("'$title' is missing from the home screen", findOnHome(title))
+            val opened = retryStale { findOnHome(title)?.takeIf { it.isEnabled }?.let { it.click(); true } }
+            assertTrue("could not open '$title'", opened == true)
             settle()
             assertInApp("opening '$title'")
 
             if (button != null) {
-                device.findObject(By.text(button))?.takeIf { it.isEnabled }?.click()
+                retryStale { device.findObject(By.text(button))?.takeIf { it.isEnabled }?.let { it.click(); true } }
                 settle()
                 assertInApp("pressing '$button' on '$title'")
             }
@@ -75,21 +84,56 @@ class ScreensSmokeTest {
         assertNotNull("home screen did not appear; the foreground app was ${device.currentPackageName}", home)
     }
 
-    /** Answers "Wait" on a system ANR dialog that belongs to another app, so it can't cover ours. */
+    /**
+     * Registers a watcher that answers a system "isn't responding" ANR dialog whenever UiAutomator
+     * finds the UI blocked. It runs automatically on every wait timeout, and is a backstop in case
+     * the OS-level hide_error_dialogs setting ever lets one through.
+     */
+    private fun registerAnrWatcher() {
+        device.registerWatcher("anr") {
+            val button = device.findObject(By.res("android", "aerr_wait"))
+                ?: device.findObject(By.res("android", "aerr_close"))
+            button?.click()
+            button != null
+        }
+        device.runWatchers()
+    }
+
+    /** Answers "Wait" or "Close app" on a system ANR dialog that belongs to another app, so it can't cover ours. */
     private fun dismissSystemDialogs() {
         repeat(3) {
-            val wait = device.findObject(By.res("android", "aerr_wait"))
+            val button = device.findObject(By.res("android", "aerr_wait"))
+                ?: device.findObject(By.res("android", "aerr_close"))
                 ?: device.findObject(By.text("Wait"))?.takeIf { it.applicationPackage == "android" }
                 ?: return
-            wait.click()
+            button.click()
             device.waitForIdle(1_000)
         }
     }
 
     private fun findOnHome(title: String): UiObject2? {
         repeat(8) {
-            device.findObject(By.text(title))?.let { return it }
-            device.findObject(By.scrollable(true))?.scroll(Direction.DOWN, 0.5f)
+            try {
+                device.findObject(By.text(title))?.let { return it }
+                device.findObject(By.scrollable(true))?.scroll(Direction.DOWN, 0.5f)
+            } catch (e: StaleObjectException) {
+                device.waitForIdle(1_000)
+            }
+        }
+        return null
+    }
+
+    /**
+     * Re-runs a UiAutomator action when the node under it is retired mid-flight (a recomposition,
+     * or a dialog appearing and leaving). Returns null if every attempt hit a stale node.
+     */
+    private fun <T> retryStale(times: Int = 4, block: () -> T?): T? {
+        repeat(times) {
+            try {
+                return block()
+            } catch (e: StaleObjectException) {
+                device.waitForIdle(1_000)
+            }
         }
         return null
     }
@@ -97,6 +141,7 @@ class ScreensSmokeTest {
     private fun settle() {
         device.waitForIdle(2_000)
         Thread.sleep(2_500)
+        device.runWatchers()
         dismissSystemDialogs()
     }
 
@@ -118,7 +163,13 @@ class ScreensSmokeTest {
     private fun capture(name: String) {
         device.takeScreenshot(File(out, "$name.png"))
         val text = device.findObjects(By.text(Pattern.compile(".+", Pattern.DOTALL)))
-            .mapNotNull { it.text?.replace('\n', ' ')?.trim() }
+            .mapNotNull { obj ->
+                try {
+                    obj.text?.replace('\n', ' ')?.trim()
+                } catch (e: StaleObjectException) {
+                    null
+                }
+            }
             .filter { it.isNotEmpty() }
         File(out, "$name.txt").writeText(text.joinToString("\n"))
         File(out, "summary.txt").appendText("$name: ${text.joinToString(" | ").take(400)}\n")
