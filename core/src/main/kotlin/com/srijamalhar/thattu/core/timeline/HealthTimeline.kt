@@ -4,6 +4,7 @@ import com.srijamalhar.thattu.core.evidence.EvidenceRecord
 import com.srijamalhar.thattu.core.evidence.TestKind
 import com.srijamalhar.thattu.core.rera.ReraLetters
 import com.srijamalhar.thattu.core.slope.DrainFall
+import java.time.Instant
 
 enum class Change { OK, NEW_DEFECT, STILL_DEFECTIVE, WORSENED, FIXED }
 
@@ -18,9 +19,20 @@ data class SpotHistory(
     val latest: EvidenceRecord get() = readings.last()
 }
 
-enum class TenancyStatus { PRE_EXISTING, NEW_DURING_TENANCY }
+enum class TenancyStatus { PRE_EXISTING, WORSENED_DURING_TENANCY, NEW_DURING_TENANCY }
 
-data class TenancyFinding(val location: String, val room: String, val kind: TestKind, val status: TenancyStatus, val moveOut: EvidenceRecord)
+data class TenancyFinding(
+    val location: String,
+    val room: String,
+    val kind: TestKind,
+    val status: TenancyStatus,
+    val moveOut: EvidenceRecord,
+    /** The move-in reading of the same spot, if there was one. */
+    val moveIn: EvidenceRecord? = null,
+) {
+    /** Damage the tenant may be asked to pay for: it appeared or grew while they lived there. */
+    val chargeable: Boolean get() = status != TenancyStatus.PRE_EXISTING
+}
 
 /**
  * The property's health over time. Records are never edited, so a re-scan is a new record at the
@@ -70,12 +82,30 @@ object HealthTimeline {
         return b - a > CRACK_GROWTH_MM
     }
 
-    /** For tenants: which defects at move-out were already recorded at move-in. */
+    /**
+     * For tenants: which defects at move-out were already recorded at move-in. Only the latest
+     * reading of each spot in each scan counts, so a spot re-tested during a scan is listed once.
+     * A crack that was there at move-in but widened beyond measurement noise counts as worsened.
+     */
     fun tenancy(moveIn: List<EvidenceRecord>, moveOut: List<EvidenceRecord>): List<TenancyFinding> {
-        val known = moveIn.filter(::isDefect).map { Triple(it.room, it.location, it.kind) }.toSet()
-        return moveOut.filter(::isDefect).map {
-            val status = if (Triple(it.room, it.location, it.kind) in known) TenancyStatus.PRE_EXISTING else TenancyStatus.NEW_DURING_TENANCY
-            TenancyFinding(it.location, it.room, it.kind, status, it)
-        }
+        val before = latestBySpot(moveIn)
+        return latestBySpot(moveOut).values.filter(::isDefect).map { now ->
+            val then = before[spotOf(now)]
+            val status = when {
+                then == null || !isDefect(then) -> TenancyStatus.NEW_DURING_TENANCY
+                now.kind == TestKind.CRACK && grew(then, now) -> TenancyStatus.WORSENED_DURING_TENANCY
+                else -> TenancyStatus.PRE_EXISTING
+            }
+            TenancyFinding(now.location, now.room, now.kind, status, now, then)
+        }.sortedWith(compareBy({ !it.chargeable }, { it.room }, { it.location }))
     }
+
+    /** Splits the flat's records into the move-in scan and the move-out scan, which starts at [moveOutFrom]. */
+    fun splitAt(records: List<EvidenceRecord>, moveOutFrom: Instant): Pair<List<EvidenceRecord>, List<EvidenceRecord>> =
+        records.partition { it.capturedAt < moveOutFrom }
+
+    private fun spotOf(r: EvidenceRecord) = Triple(r.room, r.location, r.kind)
+
+    private fun latestBySpot(records: List<EvidenceRecord>): Map<Triple<String, String, TestKind>, EvidenceRecord> =
+        records.groupBy(::spotOf).mapValues { (_, group) -> group.maxBy { it.capturedAt } }
 }
