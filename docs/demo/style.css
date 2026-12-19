@@ -168,6 +168,11 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 12px 24px; }
 .bar.alt i { background: var(--teal); }
 .meter b { color: var(--ink); text-align: right; }
 
+canvas.scene { display: block; width: 100%; max-width: 480px; margin-top: 12px; image-rendering: pixelated; border-radius: 10px; background: var(--bg); }
+.sim select { background: var(--panel-2); color: inherit; border: 1px solid var(--line, #1d4a56); border-radius: 8px; padding: 4px 6px; }
+.verdict.REACHES_DRAIN { background: var(--solid); color: #052e14; }
+.verdict.SPREADING { background: var(--uncertain); color: #3a2a00; }
+.verdict.PONDS_AWAY { background: var(--hollow); color: #fff; }
 canvas#wave { width: 100%; height: 90px; margin-top: 10px; background: var(--bg); border-radius: 10px; }
 .feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 12px 0 0; }
 .feats div { background: var(--panel-2); border-radius: 10px; padding: 8px 10px; }
