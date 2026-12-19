@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thattu · Polish your RERA notice</title>
+  <meta name="description" content="Reword and translate the rule-drafted RERA Section 14(3) notice through the reskill-console AI gateway, with a guardrail that checks every date and the evidence head survived.">
+  <meta name="theme-color" content="#0F2C35">
+  <link rel="icon" href="assets/tikki.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo/style.css">
+</head>
+<body>
+  <header class="hero">
+    <img class="hero-mascot" src="assets/tikki.svg" alt="Tikki the gecko" width="96" height="96">
+    <div>
+      <h1>Polish your RERA notice <span class="pill">AI</span></h1>
+      <p class="tagline">The rules draft it. The AI makes it read like a lawyer wrote it, in the builder's language.</p>
+      <p class="sub">Thattu already drafts the Section 14(3) defect notice from your findings. This sends that draft to the <strong>reskill-console</strong> gateway to tighten the wording and translate it. A legal letter must stay true, so the model may reword but never re-fact: every date and the evidence head is checked against the original, and anything it changes is flagged. The signed evidence, the seal and the key never leave the phone.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="form">
+        <label>reskill-console base URL
+          <input id="baseUrl" type="text" placeholder="https://your-reskill-console-endpoint/v1" autocomplete="off">
+        </label>
+        <label>API key (used only in your browser, never stored or sent anywhere else)
+          <input id="apiKey" type="password" placeholder="sk-..." autocomplete="off">
+        </label>
+        <label>Model
+          <input id="model" type="text" list="models" placeholder="e.g. a Gemini or Claude model your console exposes" autocomplete="off">
+          <datalist id="models">
+            <option value="gemini-2.0-flash"></option>
+            <option value="gemini-1.5-pro"></option>
+            <option value="claude-3-5-sonnet"></option>
+            <option value="gpt-4o-mini"></option>
+          </datalist>
+        </label>
+        <label>Language of the polished notice
+          <select id="language">
+            <option value="en" selected>English</option>
+            <option value="kn">Kannada</option>
+            <option value="hi">Hindi</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <label class="muted" for="notice" style="display:block;margin:0 0 8px">The Section 14(3) notice your app drafts from the findings (edit it, or paste your own):</label>
+      <textarea id="notice" style="width:100%;min-height:230px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,.18);box-sizing:border-box" spellcheck="false"></textarea>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <button id="run" class="btn">Polish and translate</button>
+        <span class="muted" id="status" style="align-self:center;font-size:13px"></span>
+      </div>
+    </section>
+
+    <section class="card" id="guardCard" hidden>
+      <p id="guard" style="margin:0;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.45"></p>
+    </section>
+
+    <section class="card" id="answerCard" hidden>
+      <p class="muted" style="margin:0 0 8px">Polished notice:</p>
+      <p id="answer" style="margin:0;white-space:pre-wrap;line-height:1.5"></p>
+    </section>
+
+    <section class="card">
+      <p class="muted">This is an online use of the hackathon AI credits that also strengthens the enforcement step. Switch the model to show the same notice reworded by Gemini and by Claude. Back to the <a href="index.html">live demo</a>, the <a href="verify.html">verifier</a> or <a href="assistant.html">Ask Tikki</a>.</p>
+    </section>
+
+    <footer>
+      <p>Thattu · <a href="https://github.com/SrijaMalhar/thattu">Source on GitHub</a></p>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { refineNotice } from "./demo/notice.js";
+    const $ = (id) => document.getElementById(id);
+
+    const SAMPLE = [
+      "To: [Promoter / builder name]",
+      "Project: Green Acres, RERA registration PRM/KA/RERA/1251/309",
+      "Flat: B-404",
+      "Date: 2026-12-19",
+      "",
+      "Subject: Notice of defects under Section 14(3) of the Real Estate",
+      "(Regulation and Development) Act, 2016",
+      "",
+      "I took possession of the above flat on 2026-11-30. An inspection",
+      "recorded the following defects:",
+      "",
+      "1. Hollow-sounding tile: Tile B3 near door, Bathroom (hollow probability 92%).",
+      "2. Floor falls away from the drain: floor, Bathroom (3.3 mm per metre the wrong way).",
+      "3. Crack: Wall by window, Hall (1.4 mm at its widest, slight).",
+      "",
+      "Each finding was recorded with its time, location, method and a SHA-256 hash,",
+      "sealed under evidence head 5722680345a7505817c68e872bf05b4b.",
+      "",
+      "Under Section 14(3), I request that these defects be rectified free of charge",
+      "within 30 days, that is by 2027-01-18.",
+      "",
+      "[Your name]",
+    ].join("\n");
+    $("notice").value = SAMPLE;
+
+    $("run").addEventListener("click", async () => {
+      $("status").textContent = "Asking the gateway...";
+      $("run").disabled = true;
+      $("guardCard").hidden = true;
+      $("answerCard").hidden = true;
+      try {
+        const { text, missing } = await refineNotice({
+          baseUrl: $("baseUrl").value.trim(),
+          apiKey: $("apiKey").value.trim(),
+          model: $("model").value.trim(),
+          noticeText: $("notice").value,
+          language: $("language").value,
+        });
+        $("answer").textContent = text;
+        $("answerCard").hidden = false;
+        const g = $("guard");
+        if (missing.length === 0) {
+          g.textContent = "Guardrail passed: every date and the evidence head came through unchanged.";
+          g.style.background = "#E7F5EC";
+          g.style.color = "#17603A";
+        } else {
+          g.textContent = "Guardrail caught a change: the model dropped or altered " + missing.join(", ") + ". Keep the rule-drafted original and send that instead.";
+          g.style.background = "#FBE7E7";
+          g.style.color = "#8A1F1F";
+        }
+        $("guardCard").hidden = false;
+        $("status").textContent = "Done.";
+      } catch (e) {
+        $("status").textContent = String(e.message || e);
+      } finally {
+        $("run").disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
