@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.srijamalhar.thattu.core.evidence.ClockIssueKind
 import com.srijamalhar.thattu.ui.appContainer
 import com.srijamalhar.thattu.ui.components.MutedText
 import com.srijamalhar.thattu.ui.components.QrCode
@@ -48,6 +49,18 @@ fun EvidenceVaultScreen(onBack: () -> Unit) {
                 VerdictChip("Chain intact · ${state.rows.size} records", Verdict.Good)
             } else {
                 VerdictChip("Chain broken", Verdict.Bad, onColor = Brand.Ink)
+            }
+            if (state.clockIssues.isNotEmpty()) {
+                VerdictChip("Clock changed during inspection", Verdict.Warn)
+                for (issue in state.clockIssues) {
+                    val hours = issue.by.toHours()
+                    val amount = if (hours >= 48) "${hours / 24} days" else if (hours >= 1) "$hours h" else "${issue.by.toMinutes()} min"
+                    val what = when (issue.kind) {
+                        ClockIssueKind.STEPS_BACK -> "is $amount earlier than a record before it"
+                        ClockIssueKind.IN_THE_FUTURE -> "is $amount in the future"
+                    }
+                    MutedText("Record ${issue.index + 1} (${issue.record.location}) $what.")
+                }
             }
             state.sealError?.let { Text(it, color = Verdict.Bad) }
             state.sealPayload?.let { payload ->
