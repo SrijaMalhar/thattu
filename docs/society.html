@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thattu · Society dashboard</title>
+  <meta name="description" content="Combine many flats' sealed Thattu reports: worst flats first, defects that repeat across the building, and a joint letter to the builder.">
+  <meta name="theme-color" content="#0F2C35">
+  <link rel="icon" href="assets/tikki.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo/style.css">
+</head>
+<body>
+  <header class="hero">
+    <img class="hero-mascot" src="assets/tikki.svg" alt="Tikki the gecko" width="96" height="96">
+    <div>
+      <h1>Society dashboard <span class="pill">Thattu</span></h1>
+      <p class="tagline">One building. Every flat. One complaint.</p>
+      <p class="sub">Open the report files your residents shared from the app. Each is checked here in your browser; nothing is uploaded.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="card">
+        <h2>Reports</h2>
+        <div class="row">
+          <label class="btn" for="files">Open report files</label>
+          <input id="files" type="file" accept=".json,application/json" multiple hidden>
+          <button id="sample" class="btn ghost">Try a sample building</button>
+        </div>
+        <p class="muted">Name each file after its flat (for example <code>A-101.thattu.json</code>); the name is used as the flat number.</p>
+        <p id="status" class="status" hidden></p>
+      </div>
+
+      <div class="card" id="overview" hidden>
+        <h2>Building</h2>
+        <div class="stats" id="stats"></div>
+        <h3>Defects that repeat across the building</h3>
+        <ul class="checks" id="patterns"></ul>
+      </div>
+
+      <div class="card" id="flats-card" hidden>
+        <h2>Flats, worst first</h2>
+        <table class="flats">
+          <thead><tr><th>Flat</th><th>Report</th><th>Spots tested</th><th>Open defects</th><th>Engineer</th></tr></thead>
+          <tbody id="flats"></tbody>
+        </table>
+      </div>
+
+      <div class="card" id="letter-card" hidden>
+        <h3>Joint letter to the builder (draft)</h3>
+        <textarea id="letter" rows="16" readonly></textarea>
+        <p class="muted">A draft to review before sending. Reports that failed their checks are left out of it.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="./">Live demo</a> · <a href="verify.html">Verify one report</a> · <a href="https://github.com/SrijaMalhar/thattu">Source on GitHub</a></p>
+  </footer>
+
+  <script type="module" src="demo/society-page.js"></script>
+</body>
+</html>
