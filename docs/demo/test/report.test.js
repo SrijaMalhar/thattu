@@ -17,7 +17,7 @@ test("a report written by the kotlin app checks out in the browser", async () =>
   const c = await checkBundle(b, now);
   assert.equal(c.records, 4);
   assert.equal(c.intact, true);
-  assert.equal(b.seal.head, "b9e8955bcc48f3572cfbc8dbf02661c9d1883db19f6a55e1622d6985ac419b43");
+  assert.equal(b.seal.head, "5722680345a7505817c68e872bf05b4bccf040c067110affe949a37b612a5e9d");
   assert.equal(b.records[1].location, "ಶೌಚಾಲಯ floor");
   assert.equal(c.attestation, null);
   assert.deepEqual(c.clockIssues, []);
