@@ -57,11 +57,11 @@ export function buildMessages({ records, language = "en" }) {
 }
 
 /**
- * Ask the gateway to explain the report. OpenAI-compatible: POST {baseUrl}/chat/completions with a
- * Bearer key. `model` is whatever reskill-console exposes (e.g. a Gemini or a Claude model name).
- * fetchImpl is injectable so the message building can be tested without a network.
+ * The shared reskill-console call. OpenAI-compatible: POST {baseUrl}/chat/completions with a Bearer
+ * key. `model` is whatever reskill-console exposes (e.g. a Gemini or a Claude model name). fetchImpl
+ * is injectable so callers can be tested without a network.
  */
-export async function explainReport({ baseUrl, apiKey, model, records, language = "en", maxTokens = 400, fetchImpl }) {
+export async function callGateway({ baseUrl, apiKey, model, messages, maxTokens = 400, temperature = 0.4, fetchImpl }) {
   if (!baseUrl) throw new Error("Set the reskill-console base URL");
   if (!apiKey) throw new Error("Set your reskill-console API key");
   if (!model) throw new Error("Choose a model");
@@ -70,13 +70,21 @@ export async function explainReport({ baseUrl, apiKey, model, records, language 
   const res = await doFetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({ model, messages: buildMessages({ records, language }), max_tokens: maxTokens, temperature: 0.4 }),
+    body: JSON.stringify({ model, messages, max_tokens: maxTokens, temperature }),
   });
   if (!res.ok) throw new Error(`Gateway returned ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const data = await res.json();
   const text = data?.choices?.[0]?.message?.content;
   if (!text) throw new Error("The gateway returned no text");
   return text.trim();
+}
+
+/**
+ * Ask the gateway to explain the report. fetchImpl is injectable so the message building can be
+ * tested without a network.
+ */
+export async function explainReport({ baseUrl, apiKey, model, records, language = "en", maxTokens = 400, fetchImpl }) {
+  return callGateway({ baseUrl, apiKey, model, messages: buildMessages({ records, language }), maxTokens, temperature: 0.4, fetchImpl });
 }
 
 export { LANGUAGES };
