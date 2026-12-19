@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.srijamalhar.thattu.core.evidence.ClockCheck
+import com.srijamalhar.thattu.core.evidence.ClockIssue
 import com.srijamalhar.thattu.core.evidence.EvidenceChain
 import com.srijamalhar.thattu.core.evidence.EvidenceHash
 import com.srijamalhar.thattu.core.evidence.EvidenceRecord
@@ -18,12 +20,15 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.Instant
 
 data class RecordRow(val record: EvidenceRecord, val hash: String, val linkHolds: Boolean)
 
 data class VaultState(
     val rows: List<RecordRow> = emptyList(),
     val chainIntact: Boolean = true,
+    /** Records whose time shows the phone's clock was changed during the inspection. */
+    val clockIssues: List<ClockIssue> = emptyList(),
     val sealPayload: String? = null,
     val sealValid: Boolean? = null,
     val keyLevel: String? = null,
@@ -44,7 +49,8 @@ class EvidenceVaultViewModel(
                 val broken = EvidenceChain(records).firstBrokenLink()
                 val rows = records.mapIndexed { i, r -> RecordRow(r, EvidenceHash.of(r), broken == null || i < broken) }
                 // Any new finding invalidates an earlier seal; the user seals again when ready.
-                _state.update { it.copy(rows = rows, chainIntact = broken == null, sealPayload = null, sealValid = null) }
+                val clock = ClockCheck.inspect(records, Instant.now())
+                _state.update { it.copy(rows = rows, chainIntact = broken == null, clockIssues = clock, sealPayload = null, sealValid = null) }
             }
         }
     }
