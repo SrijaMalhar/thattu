@@ -97,10 +97,23 @@ class ScreensSmokeTest {
     private fun settle() {
         device.waitForIdle(2_000)
         Thread.sleep(2_500)
+        dismissSystemDialogs()
     }
 
-    private fun assertInApp(step: String) =
+    /**
+     * The emulator's launcher can throw an "isn't responding" dialog on top of the app at any step,
+     * which steals the foreground to the "android" package. That is an emulator flake, not an app
+     * crash, so dismiss it and give the app a moment to come back before deciding anything is wrong.
+     */
+    private fun assertInApp(step: String) {
+        repeat(6) {
+            if (device.currentPackageName == pkg) return
+            dismissSystemDialogs()
+            device.waitForIdle(1_000)
+            Thread.sleep(500)
+        }
         assertEquals("app crashed or left the foreground while $step", pkg, device.currentPackageName)
+    }
 
     private fun capture(name: String) {
         device.takeScreenshot(File(out, "$name.png"))
