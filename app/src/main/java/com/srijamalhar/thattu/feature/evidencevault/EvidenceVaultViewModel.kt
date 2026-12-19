@@ -4,11 +4,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.srijamalhar.thattu.core.evidence.AttestationReport
 import com.srijamalhar.thattu.core.evidence.ClockCheck
 import com.srijamalhar.thattu.core.evidence.ClockIssue
 import com.srijamalhar.thattu.core.evidence.EvidenceChain
 import com.srijamalhar.thattu.core.evidence.EvidenceHash
 import com.srijamalhar.thattu.core.evidence.EvidenceRecord
+import com.srijamalhar.thattu.core.evidence.KeyAttestation
 import com.srijamalhar.thattu.data.repository.EvidenceRepository
 import com.srijamalhar.thattu.di.AppContainer
 import com.srijamalhar.thattu.platform.security.KeystoreSigner
@@ -21,6 +23,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.Instant
+import java.util.Base64
 
 data class RecordRow(val record: EvidenceRecord, val hash: String, val linkHolds: Boolean)
 
@@ -33,6 +36,10 @@ data class VaultState(
     val sealValid: Boolean? = null,
     val keyLevel: String? = null,
     val sealError: String? = null,
+    /** What the phone's secure hardware says about the seal key; null until checked. */
+    val attestation: AttestationReport? = null,
+    /** The attestation chain as PEM, for anyone who wants to check it themselves. */
+    val attestationPem: String = "",
 )
 
 class EvidenceVaultViewModel(
@@ -44,6 +51,15 @@ class EvidenceVaultViewModel(
     val state: StateFlow<VaultState> = _state.asStateFlow()
 
     init {
+        viewModelScope.launch {
+            val checked = runCatching {
+                withContext(Dispatchers.Default) {
+                    val chain = signer.attestationChain
+                    KeyAttestation.verify(chain, signer.publicKeyDer) to pem(chain)
+                }
+            }.getOrNull()
+            if (checked != null) _state.update { it.copy(attestation = checked.first, attestationPem = checked.second) }
+        }
         viewModelScope.launch {
             evidence.records.collect { records ->
                 val broken = EvidenceChain(records).firstBrokenLink()
@@ -74,6 +90,10 @@ class EvidenceVaultViewModel(
 
     fun clear() {
         viewModelScope.launch { evidence.clear() }
+    }
+
+    private fun pem(chain: List<ByteArray>): String = chain.joinToString("\n") { der ->
+        "-----BEGIN CERTIFICATE-----\n" + Base64.getMimeEncoder(64, "\n".toByteArray()).encodeToString(der) + "\n-----END CERTIFICATE-----"
     }
 
     companion object {
