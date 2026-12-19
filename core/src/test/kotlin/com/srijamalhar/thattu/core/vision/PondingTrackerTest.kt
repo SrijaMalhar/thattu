@@ -77,4 +77,14 @@ class PondingTrackerTest {
         assertEquals(0.0, s.wetFraction, 0.0)
         assertTrue("confidence ${s.measurementConfidence}", s.measurementConfidence < 0.6)
     }
+
+    @Test
+    fun aPuddleThatKeepsItsSizeWhileRunningIsStillFlowing() {
+        val tracker = PondingTracker(floor(), drainX = 10, drainY = 150)
+        var last: PondingState? = null
+        for (k in 0..24) last = tracker.update(withWater(floor(seed = 300L + k), 40.0 + k * 5.0, 60.0, 12.0)) // runs right, away from the drain
+        val s = last!!
+        assertFalse("settled while still moving", s.settled)
+        assertEquals(PondingVerdict.SPREADING, s.verdict)
+    }
 }
