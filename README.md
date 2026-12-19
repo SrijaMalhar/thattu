@@ -8,7 +8,7 @@
 [![On-device](https://img.shields.io/badge/runs-100%25%20on%20device-2BB5A3)](#11-privacy-and-limits)
 [![Evidence](https://img.shields.io/badge/evidence-SHA--256%20chain%20%2B%20ECDSA%20P--256-F5B700)](#7-evidence-you-can-verify)
 [![Build](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml/badge.svg)](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml)
-[![Tests](https://img.shields.io/badge/tests-124%20across%203%20languages-6E56CF)](#9-verification)
+[![Tests](https://img.shields.io/badge/tests-131%20across%203%20languages-6E56CF)](#9-verification)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ### Your phone becomes a home inspector that hears what's behind your walls.
@@ -32,7 +32,7 @@ Don't take this README's word for anything. Three checks; the first two need onl
 |---|---|---|---|
 | 1 | Find the two hollow tiles on a blind 3×3 board | [Live demo](https://srijamalhar.github.io/thattu/) → **Tap test** | The heat-map marks the two tiles over voids |
 | 2 | Edit one evidence record after it has been sealed | Live demo → **Evidence** | The QR seal stops verifying, and the broken link is named |
-| 3 | Run every rule that makes a decision | `./gradlew :core:test` · `pytest` · `node --test` | 124 tests across Kotlin, Python and JavaScript |
+| 3 | Run every rule that makes a decision | `./gradlew :core:test` · `pytest` · `node --test` | 131 tests across Kotlin, Python and JavaScript |
 
 <img src="docs/assets/demo-preview.png" alt="Thattu live demo: blind tile board, floor slope and signed evidence vault" width="100%">
 
@@ -122,8 +122,8 @@ between sensors, storage and screen. That makes every rule testable on a laptop,
 | `docs/demo/` | JavaScript | The same algorithms in a browser, parity-tested against the Kotlin core |
 
 ```
-app/    feature/ (tiletest, slopetest, ponding, crackcapture, propertypassport, evidencevault, rera) · platform/ (audio, camera, sensors, security) · data/ · work/
-core/   acoustic/ · model/ · slope/ · vision/ · evidence/ · timeline/ · rera/   + JVM unit tests
+app/    feature/ (tiletest, slopetest, ponding, crackcapture, propertypassport, evidencevault, rera, tenancy, datacollection) · platform/ (audio, camera, sensors, security) · data/ · work/
+core/   acoustic/ · model/ · slope/ · vision/ · evidence/ · dataset/ · timeline/ · rera/   + JVM unit tests
 ml/     thattu_ml/ (features, onsets, dataset, synth, train) + tests
 docs/   live demo · data-collection protocol · finale plan · assets
 ```
@@ -311,18 +311,19 @@ flowchart LR
 | `core/rera` | Liability window, 30-day clock, stages, letters list only real defects (tiles, drains, cracks, ponding), Kannada notice | 13 |
 | `core/model` | **Python–Kotlin parity:** the exported tap model gives the same probability to 1e-12; JSON reader | 4 |
 | `core/vision` | Crack width, length and BRE 251 category; scale references; ponding verdicts and flow; moving water is not a pool; frame rotation; fixed scenes shared with the demo | 17 |
+| `core/dataset` | WAV round trip within one step, recording names, dataset progress, a shared fixture | 5 |
 | `core/timeline` | Repairs, crack growth, new defects; move-in vs move-out, cracks that widened during a tenancy | 6 |
 | `app` | Evidence rows round-trip through Room without changing the hash | 2 |
-| `ml` | Feature physics, onsets, dataset loader, training pipeline | 13 |
+| `ml` | Feature physics, onsets, dataset loader, training pipeline, reads a recording saved by the app | 15 |
 | `docs/demo` | **Parity with Kotlin:** identical tap features, byte-identical canonical JSON, same RERA deadlines, crack and ponding results to 1e-12; slope; tamper detection | 18 |
-| | | **124** |
+| | | **131** |
 
-Every push runs all 124 tests and builds the debug APK on GitHub Actions; the APK from the latest
+Every push runs all 131 tests and builds the debug APK on GitHub Actions; the APK from the latest
 [build](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml) can be installed on any Android 10+ phone.
 
 **What the numbers do not show yet.** The training pipeline reaches 99.8% grouped-CV accuracy on **synthetic** taps,
 which only proves the pipeline works. Real accuracy will be reported on recordings collected by the
-[data-collection protocol](docs/data-collection.md): at least 20 recordings per label across 3+ floor types, plus a
+[data-collection protocol](docs/data-collection.md), which the app's **Record taps** screen follows: at least 20 recordings per label across 3+ floor types, plus a
 held-out building.
 
 ---
@@ -332,7 +333,7 @@ held-out building.
 | Phase | Scope | Status |
 |---|---|---|
 | **Idea round** (Dec 15) | Core algorithms, Android app (tap, slope, vault, RERA), live web demo | Done |
-| **Prototype round** (Dec 16–20) | Done: trained-model loading with Python–Kotlin parity, crack width, ponding test, health timeline, move-in vs move-out screen, crack and ponding in the live demo, RERA notice in Kannada, clock-change detection, 124 tests. Next: real tap dataset, APK on a real phone, demo video | In progress |
+| **Prototype round** (Dec 16–20) | Done: trained-model loading with Python–Kotlin parity, crack width, ponding test, health timeline, move-in vs move-out screen, crack and ponding in the live demo, RERA notice in Kannada, clock-change detection, in-app tap recorder for the dataset, 131 tests. Next: record the real tap dataset with it, APK on a real phone, demo video | In progress |
 | **Finale** (30 h on the iQOO 16) | Model on the NPU via LiteRT, ARCore heat-map, on-device LLM agent with voice in 3 languages, learned crack and damp vision, C2PA, Kannada voice and complaint | Planned: [finale plan](docs/finale-plan.md) |
 | **After** | Society dashboard, key attestation, trusted time | Planned |
 
