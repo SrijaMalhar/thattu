@@ -13,6 +13,9 @@ import com.srijamalhar.thattu.core.evidence.EvidenceRecord
 import com.srijamalhar.thattu.core.evidence.KeyAttestation
 import com.srijamalhar.thattu.core.evidence.ReportBundle
 import com.srijamalhar.thattu.core.evidence.ReportSeal
+import com.srijamalhar.thattu.core.evidence.TimeAnchor
+import com.srijamalhar.thattu.platform.time.TrustedClock
+import java.time.Duration
 import com.srijamalhar.thattu.data.repository.EvidenceRepository
 import com.srijamalhar.thattu.di.AppContainer
 import com.srijamalhar.thattu.platform.security.KeystoreSigner
@@ -40,6 +43,9 @@ data class VaultState(
     val sealError: String? = null,
     /** The sealed report as a thattu-report-1 file, ready to share; null until sealed. */
     val bundle: String? = null,
+    /** The latest time anchor's offset (phone minus trusted time), if the evidence has one. */
+    val clockOffset: Duration? = null,
+    val clockMessage: String? = null,
     /** What the phone's secure hardware says about the seal key; null until checked. */
     val attestation: AttestationReport? = null,
     /** The attestation chain as PEM, for anyone who wants to check it themselves. */
@@ -70,7 +76,8 @@ class EvidenceVaultViewModel(
                 val rows = records.mapIndexed { i, r -> RecordRow(r, EvidenceHash.of(r), broken == null || i < broken) }
                 // Any new finding invalidates an earlier seal; the user seals again when ready.
                 val clock = ClockCheck.inspect(records, Instant.now())
-                _state.update { it.copy(rows = rows, chainIntact = broken == null, clockIssues = clock, sealPayload = null, sealValid = null, bundle = null) }
+                val offset = TimeAnchor.latest(records)?.second
+                _state.update { it.copy(rows = rows, chainIntact = broken == null, clockIssues = clock, clockOffset = offset, sealPayload = null, sealValid = null, bundle = null) }
             }
         }
     }
@@ -91,6 +98,19 @@ class EvidenceVaultViewModel(
             }.onFailure { e ->
                 if (e is CancellationException) throw e
                 _state.update { it.copy(sealError = "Could not seal: ${e.message ?: e.javaClass.simpleName}") }
+            }
+        }
+    }
+
+    /** Records how far the phone's clock is from time the user cannot set, so the report's times can be trusted. */
+    fun checkClock() {
+        viewModelScope.launch {
+            val reading = withContext(Dispatchers.Default) { TrustedClock.read() }
+            if (reading == null) {
+                _state.update { it.copy(clockMessage = "No network or satellite time on this phone right now. Connect to the internet and try again.") }
+            } else {
+                evidence.anchorTime(reading.trusted, reading.phone, reading.source)
+                _state.update { it.copy(clockMessage = "Clock checked against ${reading.source}.") }
             }
         }
     }

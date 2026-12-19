@@ -60,13 +60,30 @@ class ScreensSmokeTest {
     }
 
     private fun launchHome() {
-        // A freshly booted emulator can sit on the lock screen, which hides the app.
-        device.wakeUp()
-        device.executeShellCommand("wm dismiss-keyguard")
-        device.executeShellCommand("am start -W --activity-clear-task -n $pkg/.MainActivity")
-        val home = device.wait(Until.findObject(By.text(SCREENS.first().first)), 20_000)
-        if (home == null) capture("launch-failed")
+        var home: UiObject2? = null
+        for (attempt in 1..3) {
+            // A freshly booted emulator can sit on the lock screen, which hides the app, and a
+            // slow system app (often the launcher) can raise an "isn't responding" dialog on top.
+            device.wakeUp()
+            device.executeShellCommand("wm dismiss-keyguard")
+            dismissSystemDialogs()
+            device.executeShellCommand("am start -W --activity-clear-task -n $pkg/.MainActivity")
+            home = device.wait(Until.findObject(By.text(SCREENS.first().first)), 20_000)
+            if (home != null) break
+            capture("launch-failed-$attempt")
+        }
         assertNotNull("home screen did not appear; the foreground app was ${device.currentPackageName}", home)
+    }
+
+    /** Answers "Wait" on a system ANR dialog that belongs to another app, so it can't cover ours. */
+    private fun dismissSystemDialogs() {
+        repeat(3) {
+            val wait = device.findObject(By.res("android", "aerr_wait"))
+                ?: device.findObject(By.text("Wait"))?.takeIf { it.applicationPackage == "android" }
+                ?: return
+            wait.click()
+            device.waitForIdle(1_000)
+        }
     }
 
     private fun findOnHome(title: String): UiObject2? {
