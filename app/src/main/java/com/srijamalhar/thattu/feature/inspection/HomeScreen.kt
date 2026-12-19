@@ -35,6 +35,7 @@ private val entries = listOf(
     Entry(Routes.PONDING, "Ponding test", "Pour water and see whether it reaches the drain"),
     Entry(Routes.CRACK, "Crack width", "Measure a crack in millimetres against a coin or ruler"),
     Entry(Routes.TIMELINE, "Property health", "Re-scans over time: repairs, growing cracks, new defects"),
+    Entry(Routes.TENANCY, "Move-in vs move-out", "Prove which damage was already there, to protect your deposit"),
     Entry(Routes.VAULT, "Evidence vault", "Every finding, hash-chained and sealed with a QR code"),
     Entry(Routes.RERA, "RERA clock", "Track the builder's 30 days and draft the notice"),
 )
