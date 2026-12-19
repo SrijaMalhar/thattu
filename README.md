@@ -8,7 +8,7 @@
 [![On-device](https://img.shields.io/badge/runs-100%25%20on%20device-2BB5A3)](#11-privacy-and-limits)
 [![Evidence](https://img.shields.io/badge/evidence-SHA--256%20chain%20%2B%20ECDSA%20P--256-F5B700)](#7-evidence-you-can-verify)
 [![Build](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml/badge.svg)](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml)
-[![Tests](https://img.shields.io/badge/tests-137%20across%203%20languages-6E56CF)](#9-verification)
+[![Tests](https://img.shields.io/badge/tests-154%20across%203%20languages-6E56CF)](#9-verification)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ### Your phone becomes a home inspector that hears what's behind your walls.
@@ -31,8 +31,8 @@ Don't take this README's word for anything. Three checks; the first two need onl
 | # | Check | Where | What you should see |
 |---|---|---|---|
 | 1 | Find the two hollow tiles on a blind 3×3 board | [Live demo](https://srijamalhar.github.io/thattu/) → **Tap test** | The heat-map marks the two tiles over voids |
-| 2 | Edit one evidence record after it has been sealed | Live demo → **Evidence** | The QR seal stops verifying, and the broken link is named |
-| 3 | Run every rule that makes a decision | `./gradlew :core:test` · `pytest` · `node --test` | 137 tests across Kotlin, Python and JavaScript |
+| 2 | Edit one evidence record after it has been sealed | Live demo → **Evidence**, or the [report verifier](https://srijamalhar.github.io/thattu/verify.html) → **Try a sample report** → **Edit a record** | The seal stops verifying, and the broken link is named |
+| 3 | Run every rule that makes a decision | `./gradlew :core:test` · `pytest` · `node --test` | 154 tests across Kotlin, Python and JavaScript |
 
 <img src="docs/assets/demo-preview.png" alt="Thattu live demo: blind tile board, floor slope and signed evidence vault" width="100%">
 
@@ -57,7 +57,7 @@ A right is only as strong as the proof behind it. Thattu supplies the proof, and
 | Homebuyer | Handover day | A snag list with measurements, before signing anything |
 | Owner | Anytime in the 5-year window | A signed defect notice and a running 30-day clock |
 | Tenant | Move-in and move-out | Signed proof of the flat's condition to protect the deposit |
-| Housing society | Common areas, many flats | One evidence format across the whole building |
+| Housing society | Common areas, many flats | One evidence format across the whole building, and a [dashboard](https://srijamalhar.github.io/thattu/society.html) that finds defects repeated across flats |
 | Builder's QA team | Before handover | Catch defects before buyers do |
 
 **Who pays:** a per-flat inspection for buyers and tenants, and a licence for builders' QA teams and housing societies, who inspect hundreds of units.
@@ -273,6 +273,9 @@ flowchart LR
    absent). The private key never leaves secure hardware, and the hardware's attestation certificates, checked against
    Google's roots, prove it.
 5. **QR.** Anyone holding the report scans the QR, recomputes the head from the records and checks the signature.
+6. **Report file.** The vault shares one `.thattu.json` file with every record, the seal and the key's attestation
+   certificates. The [report verifier](https://srijamalhar.github.io/thattu/verify.html) checks the chain, the seal, the
+   hardware key and the clock in any browser, without uploading the file.
 
 ### Threat model
 
@@ -308,19 +311,20 @@ flowchart LR
 | Module | What is tested | Tests |
 |---|---|---|
 | `core/acoustic` | FFT, spectrum, onset detection, streaming windows at any chunk size, features, scorer | 22 |
-| `core/evidence` | Canonical JSON, chain breaks on edit, delete and reorder, seal and QR round trip, clock wound back or set ahead, key attestation chains | 25 |
+| `core/evidence` | Canonical JSON, chain breaks on edit, delete and reorder, seal and QR round trip, clock wound back or set ahead, key attestation chains, report files | 30 |
 | `core/slope` | Tilt, 180° reversal, drain verdicts | 10 |
 | `core/rera` | Liability window, 30-day clock, stages, letters list only real defects (tiles, drains, cracks, ponding), Kannada notice | 13 |
 | `core/model` | **Python–Kotlin parity:** the exported tap model gives the same probability to 1e-12; JSON reader | 4 |
 | `core/vision` | Crack width, length and BRE 251 category; scale references; ponding verdicts and flow; moving water is not a pool; frame rotation; fixed scenes shared with the demo | 17 |
 | `core/dataset` | WAV round trip within one step, recording names, dataset progress, a shared fixture | 5 |
+| `core/society` | Worst flats first, repairs drop out, building-wide patterns, tampered reports not counted | 4 |
 | `core/timeline` | Repairs, crack growth, new defects; move-in vs move-out, cracks that widened during a tenancy | 6 |
 | `app` | Evidence rows round-trip through Room without changing the hash | 2 |
 | `ml` | Feature physics, onsets, dataset loader, training pipeline, reads a recording saved by the app | 15 |
-| `docs/demo` | **Parity with Kotlin:** identical tap features, byte-identical canonical JSON, same RERA deadlines, crack and ponding results to 1e-12; slope; tamper detection | 18 |
-| | | **137** |
+| `docs/demo` | **Parity with Kotlin:** identical tap features, byte-identical canonical JSON, same RERA deadlines, crack and ponding results to 1e-12, report files and key attestation, society summary; slope; tamper detection | 26 |
+| | | **154** |
 
-Every push runs all 137 tests and builds the debug APK on GitHub Actions; the APK from the latest
+Every push runs all 154 tests and builds the debug APK on GitHub Actions; the APK from the latest
 [build](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml) can be installed on any Android 10+ phone.
 
 **What the numbers do not show yet.** The training pipeline reaches 99.8% grouped-CV accuracy on **synthetic** taps,
@@ -335,9 +339,9 @@ held-out building.
 | Phase | Scope | Status |
 |---|---|---|
 | **Idea round** (Dec 15) | Core algorithms, Android app (tap, slope, vault, RERA), live web demo | Done |
-| **Prototype round** (Dec 16–20) | Done: trained-model loading with Python–Kotlin parity, crack width, ponding test, health timeline, move-in vs move-out screen, crack and ponding in the live demo, RERA notice in Kannada, clock-change detection, in-app tap recorder for the dataset, hardware key attestation, 137 tests. Next: record the real tap dataset with it, APK on a real phone, demo video | In progress |
+| **Prototype round** (Dec 16–20) | Done: trained-model loading with Python–Kotlin parity, crack width, ponding test, health timeline, move-in vs move-out screen, crack and ponding in the live demo, RERA notice in Kannada, clock-change detection, in-app tap recorder for the dataset, hardware key attestation, report verifier and society dashboard on the web, 154 tests. Next: record the real tap dataset with it, APK on a real phone, demo video | In progress |
 | **Finale** (30 h on the iQOO 16) | Model on the NPU via LiteRT, ARCore heat-map, on-device LLM agent with voice in 3 languages, learned crack and damp vision, C2PA, Kannada voice and complaint | Planned: [finale plan](docs/finale-plan.md) |
-| **After** | Society dashboard, trusted time | Planned |
+| **After** | Trusted time, society dashboard inside the app | Planned |
 
 ### Finale demo: the jury runs every test
 
