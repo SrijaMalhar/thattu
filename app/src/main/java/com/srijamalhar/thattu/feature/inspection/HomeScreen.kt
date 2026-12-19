@@ -38,6 +38,7 @@ private val entries = listOf(
     Entry(Routes.TENANCY, "Move-in vs move-out", "Prove which damage was already there, to protect your deposit"),
     Entry(Routes.VAULT, "Evidence vault", "Every finding, hash-chained and sealed with a QR code"),
     Entry(Routes.RERA, "RERA clock", "Track the builder's 30 days and draft the notice"),
+    Entry(Routes.RECORD_TAPS, "Record taps", "Collect labelled solid and hollow taps to train the tap model"),
 )
 
 @Composable
