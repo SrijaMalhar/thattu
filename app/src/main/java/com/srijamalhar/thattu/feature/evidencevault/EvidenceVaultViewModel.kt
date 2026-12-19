@@ -11,6 +11,8 @@ import com.srijamalhar.thattu.core.evidence.EvidenceChain
 import com.srijamalhar.thattu.core.evidence.EvidenceHash
 import com.srijamalhar.thattu.core.evidence.EvidenceRecord
 import com.srijamalhar.thattu.core.evidence.KeyAttestation
+import com.srijamalhar.thattu.core.evidence.ReportBundle
+import com.srijamalhar.thattu.core.evidence.ReportSeal
 import com.srijamalhar.thattu.data.repository.EvidenceRepository
 import com.srijamalhar.thattu.di.AppContainer
 import com.srijamalhar.thattu.platform.security.KeystoreSigner
@@ -36,6 +38,8 @@ data class VaultState(
     val sealValid: Boolean? = null,
     val keyLevel: String? = null,
     val sealError: String? = null,
+    /** The sealed report as a thattu-report-1 file, ready to share; null until sealed. */
+    val bundle: String? = null,
     /** What the phone's secure hardware says about the seal key; null until checked. */
     val attestation: AttestationReport? = null,
     /** The attestation chain as PEM, for anyone who wants to check it themselves. */
@@ -66,7 +70,7 @@ class EvidenceVaultViewModel(
                 val rows = records.mapIndexed { i, r -> RecordRow(r, EvidenceHash.of(r), broken == null || i < broken) }
                 // Any new finding invalidates an earlier seal; the user seals again when ready.
                 val clock = ClockCheck.inspect(records, Instant.now())
-                _state.update { it.copy(rows = rows, chainIntact = broken == null, clockIssues = clock, sealPayload = null, sealValid = null) }
+                _state.update { it.copy(rows = rows, chainIntact = broken == null, clockIssues = clock, sealPayload = null, sealValid = null, bundle = null) }
             }
         }
     }
@@ -75,12 +79,15 @@ class EvidenceVaultViewModel(
         viewModelScope.launch {
             val sealed = runCatching {
                 withContext(Dispatchers.Default) {
-                    val seal = evidence.seal()
-                    Triple(seal.toQrPayload(), seal.matches(evidence.chain()), signer.securityLevel)
+                    // Seal and bundle the same snapshot, so a record added meanwhile can't slip in between.
+                    val chain = evidence.chain()
+                    val seal = ReportSeal.seal(chain, signer)
+                    val bundle = ReportBundle.encode(chain.records, seal, signer.attestationChain)
+                    Sealed(seal.toQrPayload(), seal.matches(chain), signer.securityLevel, bundle)
                 }
             }
-            sealed.onSuccess { (payload, valid, level) ->
-                _state.update { it.copy(sealPayload = payload, sealValid = valid, keyLevel = level, sealError = null) }
+            sealed.onSuccess { r ->
+                _state.update { it.copy(sealPayload = r.payload, sealValid = r.valid, keyLevel = r.level, bundle = r.bundle, sealError = null) }
             }.onFailure { e ->
                 if (e is CancellationException) throw e
                 _state.update { it.copy(sealError = "Could not seal: ${e.message ?: e.javaClass.simpleName}") }
@@ -91,6 +98,8 @@ class EvidenceVaultViewModel(
     fun clear() {
         viewModelScope.launch { evidence.clear() }
     }
+
+    private class Sealed(val payload: String, val valid: Boolean, val level: String, val bundle: String)
 
     private fun pem(chain: List<ByteArray>): String = chain.joinToString("\n") { der ->
         "-----BEGIN CERTIFICATE-----\n" + Base64.getMimeEncoder(64, "\n".toByteArray()).encodeToString(der) + "\n-----END CERTIFICATE-----"
