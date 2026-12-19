@@ -21,6 +21,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.srijamalhar.thattu.core.evidence.ClockIssueKind
@@ -33,6 +34,8 @@ import com.srijamalhar.thattu.ui.components.SectionCard
 import com.srijamalhar.thattu.ui.components.VerdictChip
 import com.srijamalhar.thattu.ui.theme.Brand
 import com.srijamalhar.thattu.ui.theme.Verdict
+import java.io.File
+import java.time.LocalDate
 import java.util.Locale
 
 @Composable
@@ -74,6 +77,19 @@ fun EvidenceVaultScreen(onBack: () -> Unit) {
                     true -> VerdictChip("Signature verified · key in ${state.keyLevel}", Verdict.Good)
                     false -> VerdictChip("Signature does not match", Verdict.Bad, onColor = Brand.Ink)
                     null -> Unit
+                }
+                state.bundle?.let { bundle ->
+                    Button(onClick = {
+                        val dir = File(context.cacheDir, "exports").apply { mkdirs() }
+                        val file = File(dir, "thattu-report-${LocalDate.now()}.thattu.json").apply { writeText(bundle) }
+                        val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
+                        val send = Intent(Intent.ACTION_SEND)
+                            .setType("application/json")
+                            .putExtra(Intent.EXTRA_STREAM, uri)
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        context.startActivity(Intent.createChooser(send, "Share report"))
+                    }) { Text("Share report file") }
+                    MutedText("Anyone can check it at srijamalhar.github.io/thattu/verify.html, in their browser.")
                 }
             }
         }
