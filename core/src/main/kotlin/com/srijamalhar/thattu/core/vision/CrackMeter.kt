@@ -56,12 +56,27 @@ object ScaleReference {
  */
 object CrackMeter {
 
-    /** Pixels at least [contrast] grey levels darker than the mean of their neighbourhood. */
-    fun segment(image: GrayImage, radius: Int = 15, contrast: Int = 25, minPixels: Int = 40): Mask? {
-        val mean = image.boxMean(radius)
+    /**
+     * Pixels at least [contrast] grey levels darker than the mean of their neighbourhood, at two scales.
+     *
+     * The small window follows uneven lighting closely, which hairlines need. A crack wider than about
+     * half that window darkens its own neighbourhood mean, so only its edges would pass; the wide window
+     * ([wideRadius]) still sees the wall around it and keeps the crack whole.
+     */
+    fun segment(
+        image: GrayImage,
+        radius: Int = 15,
+        contrast: Int = 25,
+        minPixels: Int = 40,
+        wideRadius: Int = 3 * radius + 2,
+    ): Mask? {
+        val near = image.boxMean(radius)
+        val wide = image.boxMean(wideRadius)
         val dark = Mask(image.width, image.height)
         for (y in 0 until image.height) for (x in 0 until image.width) {
-            dark[x, y] = image[x, y] < mean[y * image.width + x] - contrast
+            val i = y * image.width + x
+            val v = image[x, y]
+            dark[x, y] = v < near[i] - contrast || v < wide[i] - contrast
         }
         return dark.components().firstOrNull()?.takeIf { it.count >= minPixels }
     }
@@ -75,9 +90,14 @@ object CrackMeter {
         var maxLocal = 0.0
         for (i in skeleton.bits.indices) if (skeleton.bits[i]) maxLocal = maxOf(maxLocal, 2.0 * distance[i] - 1.0)
         val area = crack.count.toDouble()
-        val meanPx = if (skeletonLengthPx > 0) area / skeletonLengthPx else 0.0
+        // Thinning trims about half a width off each end, so the true length is the centre line plus
+        // one mean width, and area = mean × length. Solving m² + L·m − A = 0 keeps a wide, short crack
+        // from reading wider than it is (area over the trimmed line alone overstates it).
+        val meanPx = if (skeletonLengthPx > 0 || area > 0) {
+            (-skeletonLengthPx + sqrt(skeletonLengthPx * skeletonLengthPx + 4 * area)) / 2
+        } else 0.0
         val maxPx = maxOf(maxLocal, meanPx)
-        val lengthPx = skeletonLengthPx + meanPx // thinning trims about half a width off each end
+        val lengthPx = skeletonLengthPx + meanPx
 
         val maxMm = maxPx * mmPerPixel
         return CrackMeasurement(
