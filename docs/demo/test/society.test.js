@@ -24,8 +24,12 @@ test("society summary matches the kotlin core", () => {
   assert.equal(s.flats[0].needsEngineer, true);
   assert.equal(s.flats.find((f) => f.flat === "A-202").defects.length, 0);
   assert.equal(s.flats.find((f) => f.flat === "A-102").intact, false);
-  assert.equal(s.totalDefects, 5);
-  assert.deepEqual(s.patterns, [{ kind: "DRAIN", flatsWithDefect: 3, flatsTested: 5, share: 0.6 }]);
+  assert.equal(s.totalDefects, 4);
+  assert.deepEqual(societySummary(building()).patterns, [{ kind: "DRAIN", flatsWithDefect: 3, flatsTested: 5, share: 0.6 }]);
+});
+
+test("a tampered report does not count toward a pattern", () => {
+  assert.deepEqual(societySummary(building(), { "A-101": false }).patterns, []);
 });
 
 test("two flats are not a pattern", () => {

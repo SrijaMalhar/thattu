@@ -42,12 +42,14 @@ export function societySummary(reports, intact = {}) {
     };
   }).sort((a, b) => (b.needsEngineer - a.needsEngineer) || (b.defects.length - a.defects.length) || (a.flat < b.flat ? -1 : a.flat > b.flat ? 1 : 0));
 
-  const kinds = new Set(Object.values(reports).flat().map((r) => r.kind));
+  // Patterns are built from intact reports only; a tampered report's numbers can't be counted on.
+  const trusted = Object.entries(reports).filter(([flat]) => intact[flat] ?? true).map(([, rs]) => rs);
+  const kinds = new Set(trusted.flat().map((r) => r.kind));
   const patterns = [...kinds].map((kind) => {
-    const flatsTested = Object.values(reports).filter((rs) => rs.some((r) => r.kind === kind)).length;
-    const flatsWithDefect = flats.filter((f) => f.defects.some((d) => d.kind === kind)).length;
+    const flatsTested = trusted.filter((rs) => rs.some((r) => r.kind === kind)).length;
+    const flatsWithDefect = flats.filter((f) => f.intact && f.defects.some((d) => d.kind === kind)).length;
     return { kind, flatsWithDefect, flatsTested, share: flatsWithDefect / flatsTested };
   }).filter((p) => p.flatsWithDefect >= PATTERN_MIN_FLATS && p.share >= PATTERN_MIN_SHARE).sort((a, b) => b.share - a.share);
 
-  return { flats, patterns, totalDefects: flats.reduce((n, f) => n + f.defects.length, 0) };
+  return { flats, patterns, totalDefects: flats.filter((f) => f.intact).reduce((n, f) => n + f.defects.length, 0) };
 }
