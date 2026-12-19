@@ -1,5 +1,6 @@
 package com.srijamalhar.thattu.feature.evidencevault
 
+import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -15,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -22,6 +24,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.srijamalhar.thattu.core.evidence.ClockIssueKind
+import com.srijamalhar.thattu.core.evidence.VerifiedBoot
 import com.srijamalhar.thattu.ui.appContainer
 import com.srijamalhar.thattu.ui.components.MutedText
 import com.srijamalhar.thattu.ui.components.QrCode
@@ -36,6 +39,7 @@ import java.util.Locale
 fun EvidenceVaultScreen(onBack: () -> Unit) {
     val vm: EvidenceVaultViewModel = viewModel(factory = EvidenceVaultViewModel.factory(appContainer()))
     val state by vm.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
     ScreenFrame("Evidence vault", onBack) {
         MutedText("Each finding carries the SHA-256 hash of the one before it. Sealing signs the last hash with a key locked in this phone's secure hardware.")
@@ -70,6 +74,32 @@ fun EvidenceVaultScreen(onBack: () -> Unit) {
                     true -> VerdictChip("Signature verified · key in ${state.keyLevel}", Verdict.Good)
                     false -> VerdictChip("Signature does not match", Verdict.Bad, onColor = Brand.Ink)
                     null -> Unit
+                }
+            }
+        }
+
+        state.attestation?.let { a ->
+            SectionCard {
+                Text("Key attestation", style = MaterialTheme.typography.titleMedium)
+                if (a.trustworthy) {
+                    VerdictChip("Seal key attested by Google · ${a.keyLevel.name}", Verdict.Good)
+                } else {
+                    VerdictChip("Seal key not attested", Verdict.Warn)
+                }
+                MutedText(
+                    when (a.verifiedBoot) {
+                        VerifiedBoot.VERIFIED -> "The phone booted its maker's signed software" + if (a.bootloaderLocked == true) " with a locked bootloader." else "."
+                        VerifiedBoot.SELF_SIGNED, VerifiedBoot.UNVERIFIED -> "The phone runs modified system software, so a reviewer may trust its readings less."
+                        VerifiedBoot.FAILED -> "The phone's boot check failed."
+                        VerifiedBoot.UNKNOWN -> "The phone did not report how it booted."
+                    },
+                )
+                for (p in a.problems) MutedText("• $p")
+                if (state.attestationPem.isNotEmpty()) {
+                    OutlinedButton(onClick = {
+                        val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, state.attestationPem)
+                        context.startActivity(Intent.createChooser(send, "Share attestation certificates"))
+                    }) { Text("Share certificates") }
                 }
             }
         }
