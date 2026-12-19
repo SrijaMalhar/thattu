@@ -8,7 +8,7 @@
 [![On-device](https://img.shields.io/badge/runs-100%25%20on%20device-2BB5A3)](#11-privacy-and-limits)
 [![Evidence](https://img.shields.io/badge/evidence-SHA--256%20chain%20%2B%20ECDSA%20P--256-F5B700)](#7-evidence-you-can-verify)
 [![Build](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml/badge.svg)](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml)
-[![Tests](https://img.shields.io/badge/tests-131%20across%203%20languages-6E56CF)](#9-verification)
+[![Tests](https://img.shields.io/badge/tests-137%20across%203%20languages-6E56CF)](#9-verification)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ### Your phone becomes a home inspector that hears what's behind your walls.
@@ -32,7 +32,7 @@ Don't take this README's word for anything. Three checks; the first two need onl
 |---|---|---|---|
 | 1 | Find the two hollow tiles on a blind 3×3 board | [Live demo](https://srijamalhar.github.io/thattu/) → **Tap test** | The heat-map marks the two tiles over voids |
 | 2 | Edit one evidence record after it has been sealed | Live demo → **Evidence** | The QR seal stops verifying, and the broken link is named |
-| 3 | Run every rule that makes a decision | `./gradlew :core:test` · `pytest` · `node --test` | 131 tests across Kotlin, Python and JavaScript |
+| 3 | Run every rule that makes a decision | `./gradlew :core:test` · `pytest` · `node --test` | 137 tests across Kotlin, Python and JavaScript |
 
 <img src="docs/assets/demo-preview.png" alt="Thattu live demo: blind tile board, floor slope and signed evidence vault" width="100%">
 
@@ -270,7 +270,8 @@ flowchart LR
 3. **Chain.** Each record carries the hash of the one before it. Records are never edited: a re-scan or repair check
    appends a new record that points back.
 4. **Seal.** The chain head is signed with an EC P-256 key generated inside StrongBox (or the TEE where StrongBox is
-   absent). The private key never leaves secure hardware.
+   absent). The private key never leaves secure hardware, and the hardware's attestation certificates, checked against
+   Google's roots, prove it.
 5. **QR.** Anyone holding the report scans the QR, recomputes the head from the records and checks the signature.
 
 ### Threat model
@@ -280,9 +281,10 @@ flowchart LR
 | Edit a measurement after sealing | Yes | Hash no longer matches; the first broken link is reported |
 | Delete or reorder records | Yes | The `previous_hash` links break |
 | Re-sign altered records with another key | Visible | The QR carries the public key; a different key is a different device |
+| Claim the seal key lives in secure hardware when it doesn't | Yes | The key is generated with an attestation challenge; its certificate chain must link to a Google attestation root and attest the seal key, and it reports the TEE or StrongBox level and the boot state |
 | Fake a defect (stage a hollow sound, tilt the phone) | No | A seal proves integrity, not truth. Confidences, re-scans and an engineer's review carry that |
 | Change the phone's clock mid-inspection | Yes | The chain fixes the order of records, so a time earlier than a record before it, or later than now, is flagged at that record |
-| Set the clock wrong before the first record | Not yet | Planned: device key attestation and a trusted time source |
+| Set the clock wrong before the first record | Not yet | Planned: a trusted time source |
 
 ---
 
@@ -306,7 +308,7 @@ flowchart LR
 | Module | What is tested | Tests |
 |---|---|---|
 | `core/acoustic` | FFT, spectrum, onset detection, streaming windows at any chunk size, features, scorer | 22 |
-| `core/evidence` | Canonical JSON, chain breaks on edit, delete and reorder, seal and QR round trip, clock wound back or set ahead | 19 |
+| `core/evidence` | Canonical JSON, chain breaks on edit, delete and reorder, seal and QR round trip, clock wound back or set ahead, key attestation chains | 25 |
 | `core/slope` | Tilt, 180° reversal, drain verdicts | 10 |
 | `core/rera` | Liability window, 30-day clock, stages, letters list only real defects (tiles, drains, cracks, ponding), Kannada notice | 13 |
 | `core/model` | **Python–Kotlin parity:** the exported tap model gives the same probability to 1e-12; JSON reader | 4 |
@@ -316,9 +318,9 @@ flowchart LR
 | `app` | Evidence rows round-trip through Room without changing the hash | 2 |
 | `ml` | Feature physics, onsets, dataset loader, training pipeline, reads a recording saved by the app | 15 |
 | `docs/demo` | **Parity with Kotlin:** identical tap features, byte-identical canonical JSON, same RERA deadlines, crack and ponding results to 1e-12; slope; tamper detection | 18 |
-| | | **131** |
+| | | **137** |
 
-Every push runs all 131 tests and builds the debug APK on GitHub Actions; the APK from the latest
+Every push runs all 137 tests and builds the debug APK on GitHub Actions; the APK from the latest
 [build](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml) can be installed on any Android 10+ phone.
 
 **What the numbers do not show yet.** The training pipeline reaches 99.8% grouped-CV accuracy on **synthetic** taps,
@@ -333,9 +335,9 @@ held-out building.
 | Phase | Scope | Status |
 |---|---|---|
 | **Idea round** (Dec 15) | Core algorithms, Android app (tap, slope, vault, RERA), live web demo | Done |
-| **Prototype round** (Dec 16–20) | Done: trained-model loading with Python–Kotlin parity, crack width, ponding test, health timeline, move-in vs move-out screen, crack and ponding in the live demo, RERA notice in Kannada, clock-change detection, in-app tap recorder for the dataset, 131 tests. Next: record the real tap dataset with it, APK on a real phone, demo video | In progress |
+| **Prototype round** (Dec 16–20) | Done: trained-model loading with Python–Kotlin parity, crack width, ponding test, health timeline, move-in vs move-out screen, crack and ponding in the live demo, RERA notice in Kannada, clock-change detection, in-app tap recorder for the dataset, hardware key attestation, 137 tests. Next: record the real tap dataset with it, APK on a real phone, demo video | In progress |
 | **Finale** (30 h on the iQOO 16) | Model on the NPU via LiteRT, ARCore heat-map, on-device LLM agent with voice in 3 languages, learned crack and damp vision, C2PA, Kannada voice and complaint | Planned: [finale plan](docs/finale-plan.md) |
-| **After** | Society dashboard, key attestation, trusted time | Planned |
+| **After** | Society dashboard, trusted time | Planned |
 
 ### Finale demo: the jury runs every test
 
