@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thattu · Printable inspection report</title>
+  <meta name="description" content="Open a sealed Thattu report (.thattu.json) and print or save a clean copy to hand to the builder or K-RERA.">
+  <meta name="theme-color" content="#0F2C35">
+  <link rel="icon" href="assets/tikki.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo/style.css">
+  <style>
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .paper {
+      background: #ffffff;
+      color: #0b232b;
+      border-radius: 12px;
+      padding: 32px 36px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+      margin-top: 16px;
+    }
+    .paper h2 { margin: 24px 0 10px; font-size: 18px; border-bottom: 1px solid #e5eef0; padding-bottom: 4px; }
+    .paper h2:first-child { margin-top: 0; }
+    .paper section { margin-top: 20px; }
+    .paper .banner { padding: 10px 14px; border-radius: 8px; font-weight: 700; margin-bottom: 14px; }
+    .paper .banner.ok { background: #e6f5ea; color: #0f5132; }
+    .paper .banner.bad { background: #fce7e9; color: #7a1020; }
+    .paper .muted { color: #566b72; font-size: 13px; }
+    .paper dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; font-size: 14px; }
+    .paper dt { color: #566b72; font-weight: 600; }
+    .paper dd { margin: 0; }
+    .paper table.findings { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+    .paper table.findings th { text-align: left; border-bottom: 1px solid #c7d3d6; padding: 6px 8px; color: #566b72; font-weight: 600; }
+    .paper table.findings td { border-bottom: 1px solid #ecf0f1; padding: 8px; vertical-align: top; }
+    .paper table.findings td.n { color: #7a8c91; font-variant-numeric: tabular-nums; width: 28px; }
+    .paper ol.notes { margin: 8px 0 0 18px; padding: 0; font-size: 13px; color: #566b72; }
+    .paper code { background: #eef4f5; color: #0f2c35; padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+    @media print {
+      body { background: #ffffff; }
+      .hero, .controls, footer, .status, .btn { display: none !important; }
+      .panel, .paper { background: #ffffff !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; }
+      main { padding: 0 !important; }
+      .paper h2 { page-break-after: avoid; }
+      .paper section { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <img class="hero-mascot" src="assets/tikki.svg" alt="Tikki the gecko" width="96" height="96">
+    <div>
+      <h1>Printable report <span class="pill">Thattu</span></h1>
+      <p class="tagline">One page the builder cannot argue with.</p>
+      <p class="sub">Open a sealed <code>.thattu.json</code> from the evidence vault, then <b>print</b> or <b>Save as PDF</b> from the browser's print dialog. A one-page document the buyer hands to the builder or K-RERA, with the seal head on it so anyone can verify the original.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="card">
+        <div class="controls">
+          <label class="btn" for="file">Open report file</label>
+          <input id="file" type="file" accept=".json,application/json" hidden>
+          <button id="sample" class="btn ghost">Load the sample</button>
+          <button id="print-btn" class="btn" disabled>Print or save as PDF</button>
+          <a class="btn ghost" href="verify.html">Verify a report</a>
+        </div>
+        <p id="report-status" class="status" hidden></p>
+        <div id="report-body" class="paper">Loading the sample report…</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="./">Live demo</a> · <a href="verify.html">Full verifier</a> · <a href="https://github.com/SrijaMalhar/thattu">Source on GitHub</a></p>
+  </footer>
+
+  <script type="module" src="demo/report-page.js"></script>
+</body>
+</html>
