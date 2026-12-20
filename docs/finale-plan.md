@@ -4,6 +4,8 @@ The grand finale is a 30-hour build on the iQOO 16, ending in live pitches. Hack
 heat, memory, CPU and GPU load, frame rate, phone features used and AI agent behaviour during the build.
 This plan keeps the build honest, measurable and calm.
 
+For the exact build, sign and install commands, see the [finale runbook](finale-runbook.md).
+
 ## What arrives built vs what we build on site
 
 | Arrives from the prototype round (Dec 16–20) | Built on the iQOO 16 during the finale |
