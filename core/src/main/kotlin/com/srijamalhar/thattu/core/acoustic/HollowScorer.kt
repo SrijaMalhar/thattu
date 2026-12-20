@@ -11,6 +11,23 @@ enum class TapVerdict { SOLID, UNCERTAIN, HOLLOW, RETAKE }
  * [measurementConfidence] says whether the phone captured a clean tap at all,
  * [hollowProbability] says how strongly that tap sounds like a tile over a void.
  */
+/** The three cues the baseline listens for. */
+enum class TapCue { RING_TIME, LOW_BAND, CENTROID }
+
+/**
+ * Why a tap got its verdict, one cue at a time: the tap's value, the solid tile's value from
+ * calibration, how many spreads apart they are ([z]), and how hard that cue [push]es the verdict.
+ * A positive push leans towards hollow, a negative one towards solid. The pushes add up to the
+ * score the verdict comes from, so the bars on screen are the decision, not a decoration.
+ */
+data class TapReason(
+    val cue: TapCue,
+    val value: Double,
+    val reference: Double,
+    val z: Double,
+    val push: Double,
+)
+
 data class TapAssessment(
     val verdict: TapVerdict,
     val hollowProbability: Double,
@@ -57,12 +74,20 @@ class HollowScorer(
     private val solidBelow: Double = 0.3,
     private val minMeasurementConfidence: Double = 0.4,
 ) {
-    fun assess(tap: TapFeatures): TapAssessment {
+    /** Each cue's contribution to the verdict, largest push first. */
+    fun explain(tap: TapFeatures): List<TapReason> {
         val zDecay = reference.logDecay.z(ln(tap.decayMs.coerceAtLeast(0.5)))
         val zLow = reference.lowRatio.z(tap.lowBandRatio)
         val zCentroid = reference.logCentroid.z(ln(tap.centroidHz.coerceAtLeast(50.0)))
+        return listOf(
+            TapReason(TapCue.RING_TIME, tap.decayMs, exp(reference.logDecay.mean), zDecay, W_DECAY * zDecay),
+            TapReason(TapCue.LOW_BAND, tap.lowBandRatio, reference.lowRatio.mean, zLow, W_LOW * zLow),
+            TapReason(TapCue.CENTROID, tap.centroidHz, exp(reference.logCentroid.mean), zCentroid, -W_CENTROID * zCentroid),
+        ).sortedByDescending { kotlin.math.abs(it.push) }
+    }
 
-        val evidence = 0.9 * zDecay + 0.7 * zLow - 0.6 * zCentroid
+    fun assess(tap: TapFeatures): TapAssessment {
+        val evidence = explain(tap).sumOf { it.push }
         val probability = sigmoid(0.8 * (evidence - 3.0))
         val measurement = measurementConfidence(tap)
 
@@ -76,6 +101,10 @@ class HollowScorer(
     }
 
     companion object {
+        private const val W_DECAY = 0.9
+        private const val W_LOW = 0.7
+        private const val W_CENTROID = 0.6
+
         /** 1.0 for a loud, unclipped tap; falls with background noise and clipping. */
         fun measurementConfidence(tap: TapFeatures): Double {
             val snr = ((tap.snrDb - 10.0) / 20.0).coerceIn(0.0, 1.0)
