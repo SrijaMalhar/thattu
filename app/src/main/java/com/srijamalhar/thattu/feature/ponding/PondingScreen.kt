@@ -21,12 +21,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.core.vision.PondingVerdict
 import com.srijamalhar.thattu.platform.camera.CameraFrames
 import com.srijamalhar.thattu.ui.appContainer
+import com.srijamalhar.thattu.ui.asString
 import com.srijamalhar.thattu.ui.components.MutedText
 import com.srijamalhar.thattu.ui.components.ScreenFrame
 import com.srijamalhar.thattu.ui.components.SectionCard
@@ -41,13 +44,13 @@ fun PondingScreen(onBack: () -> Unit) {
     val vm: PondingViewModel = viewModel(factory = PondingViewModel.factory(appContainer()))
     val state by vm.state.collectAsStateWithLifecycle()
 
-    ScreenFrame("Ponding test", onBack) {
-        MutedText("Hold the phone above the floor with the crosshair on the drain. Record the dry floor, then pour a mug of water and keep still.")
+    ScreenFrame(stringResource(R.string.title_ponding), onBack) {
+        MutedText(stringResource(R.string.ponding_intro))
         WithCameraPermission {
             Box(Modifier.fillMaxWidth().aspectRatio(3f / 4f).clip(RoundedCornerShape(16.dp))) {
                 CameraFrames(Modifier.fillMaxSize(), maxWidth = 200, onFrame = vm::onFrame)
                 val overlay = remember(state.wet) { state.wet?.toOverlay(0x803B82F6.toInt()) }
-                overlay?.let { Image(it, "Wet area", Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
+                overlay?.let { Image(it, stringResource(R.string.ponding_wet_area), Modifier.fillMaxSize(), contentScale = ContentScale.Crop) }
                 Canvas(Modifier.fillMaxSize()) {
                     val c = Offset(size.width / 2, size.height / 2)
                     drawCircle(Brand.Yellow, size.minDimension * 0.06f, c, style = Stroke(4f))
@@ -58,25 +61,25 @@ fun PondingScreen(onBack: () -> Unit) {
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             when (state.phase) {
-                PondingPhase.AIM -> Button(onClick = vm::recordDryFloor) { Text("Record dry floor") }
-                PondingPhase.TRACKING -> OutlinedButton(onClick = vm::stop) { Text("Stop") }
-                PondingPhase.DONE -> OutlinedButton(onClick = vm::restart) { Text("Test again") }
+                PondingPhase.AIM -> Button(onClick = vm::recordDryFloor) { Text(stringResource(R.string.ponding_record_dry)) }
+                PondingPhase.TRACKING -> OutlinedButton(onClick = vm::stop) { Text(stringResource(R.string.stop)) }
+                PondingPhase.DONE -> OutlinedButton(onClick = vm::restart) { Text(stringResource(R.string.ponding_test_again)) }
             }
         }
-        state.message?.takeIf { state.phase == PondingPhase.TRACKING }?.let { Text(it, color = Brand.Muted) }
+        state.message?.takeIf { state.phase == PondingPhase.TRACKING }?.let { Text(it.asString(), color = Brand.Muted) }
 
         state.reading?.let { r ->
             SectionCard {
                 when (r.verdict) {
-                    PondingVerdict.SPREADING -> VerdictChip("Water still spreading…", Verdict.Warn)
-                    PondingVerdict.REACHES_DRAIN -> VerdictChip("Water reaches the drain", Verdict.Good)
-                    PondingVerdict.PONDS_AWAY -> VerdictChip("Water pools away from the drain", Verdict.Bad, onColor = Brand.Ink)
+                    PondingVerdict.SPREADING -> VerdictChip(stringResource(R.string.ponding_spreading), Verdict.Warn)
+                    PondingVerdict.REACHES_DRAIN -> VerdictChip(stringResource(R.string.ponding_reaches), Verdict.Good)
+                    PondingVerdict.PONDS_AWAY -> VerdictChip(stringResource(R.string.ponding_pools), Verdict.Bad, onColor = Brand.Ink)
                 }
-                Text("${(r.wetFraction * 100).toInt()}% of the view is wet", style = MaterialTheme.typography.bodyLarge)
-                r.flowDeg?.let { MutedText("Water moved toward ${it.toInt()}° from the top of the frame") }
-                MutedText("Measurement ${(r.measurementConfidence * 100).toInt()}% confident · ${r.frames} frames")
+                Text(stringResource(R.string.ponding_wet_fraction, (r.wetFraction * 100).toInt()), style = MaterialTheme.typography.bodyLarge)
+                r.flowDeg?.let { MutedText(stringResource(R.string.ponding_flow, it.toInt())) }
+                MutedText(stringResource(R.string.ponding_confidence, (r.measurementConfidence * 100).toInt(), r.frames))
                 if (state.phase == PondingPhase.DONE) {
-                    Button(onClick = vm::save, enabled = !state.saved) { Text(if (state.saved) "Saved to evidence" else "Save to evidence") }
+                    Button(onClick = vm::save, enabled = !state.saved) { Text(stringResource(if (state.saved) R.string.saved_to_evidence else R.string.save_to_evidence)) }
                 }
             }
         }

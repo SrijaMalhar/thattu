@@ -1,5 +1,6 @@
 package com.srijamalhar.thattu.feature.tiletest
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -18,12 +19,22 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.core.acoustic.TapVerdict
 import com.srijamalhar.thattu.ui.theme.Brand
 import com.srijamalhar.thattu.ui.theme.Verdict
+
+@StringRes
+fun verdictLabel(v: TapVerdict): Int = when (v) {
+    TapVerdict.SOLID -> R.string.verdict_solid
+    TapVerdict.UNCERTAIN -> R.string.verdict_uncertain
+    TapVerdict.HOLLOW -> R.string.verdict_hollow
+    TapVerdict.RETAKE -> R.string.verdict_retake
+}
 
 fun verdictColor(v: TapVerdict): Color = when (v) {
     TapVerdict.SOLID -> Verdict.Good
@@ -64,7 +75,7 @@ fun TileBoard(results: Map<String, TileResult>, selected: String, onSelect: (Str
                             Text(label, color = ink, fontWeight = FontWeight.Bold)
                             if (result != null) {
                                 Text(
-                                    "${(result.assessment.hollowProbability * 100).toInt()}% hollow",
+                                    stringResource(R.string.percent_hollow, (result.assessment.hollowProbability * 100).toInt()),
                                     color = ink,
                                     fontSize = 11.sp,
                                 )

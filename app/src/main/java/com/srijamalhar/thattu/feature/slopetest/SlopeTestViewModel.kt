@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.core.evidence.Measurement
 import com.srijamalhar.thattu.core.evidence.TestKind
 import com.srijamalhar.thattu.core.slope.DrainCheck
@@ -16,6 +17,7 @@ import com.srijamalhar.thattu.data.repository.EvidenceDraft
 import com.srijamalhar.thattu.data.repository.EvidenceRepository
 import com.srijamalhar.thattu.di.AppContainer
 import com.srijamalhar.thattu.platform.sensors.GravitySensor
+import com.srijamalhar.thattu.ui.UiText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,7 +37,7 @@ data class SlopeState(
     val naiveFallMmPerM: Double? = null,
     val drain: DrainCheck? = null,
     val sensorAvailable: Boolean = true,
-    val message: String? = null,
+    val message: UiText? = null,
 )
 
 class SlopeTestViewModel(
@@ -58,7 +60,7 @@ class SlopeTestViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _state.update { it.copy(message = "Sensor stopped: ${e.message}") }
+                _state.update { it.copy(message = UiText.res(R.string.slope_sensor_stopped, e.message ?: e.javaClass.simpleName)) }
             }
         }
     }
@@ -82,7 +84,7 @@ class SlopeTestViewModel(
                 emptyList()
             }
             if (samples.isEmpty()) {
-                _state.update { it.copy(measuring = false, message = "No sensor readings came in. Keep the phone still and try again.") }
+                _state.update { it.copy(measuring = false, message = UiText.res(R.string.slope_no_readings)) }
                 return@launch
             }
             when (_state.value.step) {

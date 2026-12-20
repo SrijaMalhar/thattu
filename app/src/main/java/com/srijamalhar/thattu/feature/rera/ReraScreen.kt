@@ -18,14 +18,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.core.rera.ClaimStage
 import com.srijamalhar.thattu.core.rera.LetterLanguage
 import com.srijamalhar.thattu.ui.appContainer
+import com.srijamalhar.thattu.ui.asString
 import com.srijamalhar.thattu.ui.components.MutedText
 import com.srijamalhar.thattu.ui.components.ScreenFrame
 import com.srijamalhar.thattu.ui.components.SectionCard
@@ -34,11 +38,11 @@ import com.srijamalhar.thattu.ui.theme.Brand
 import com.srijamalhar.thattu.ui.theme.Verdict
 
 private fun stageChip(stage: ClaimStage) = when (stage) {
-    ClaimStage.OUTSIDE_LIABILITY -> "Outside the 5-year window" to Verdict.Neutral
-    ClaimStage.AWAITING_REPAIR -> "Builder still has time" to Verdict.Warn
-    ClaimStage.RESCAN_DUE -> "Re-scan due" to Verdict.Warn
-    ClaimStage.FIXED -> "Repair verified" to Verdict.Good
-    ClaimStage.ESCALATE -> "Escalate to K-RERA" to Verdict.Bad
+    ClaimStage.OUTSIDE_LIABILITY -> R.string.stage_outside to Verdict.Neutral
+    ClaimStage.AWAITING_REPAIR -> R.string.stage_awaiting to Verdict.Warn
+    ClaimStage.RESCAN_DUE -> R.string.stage_rescan_due to Verdict.Warn
+    ClaimStage.FIXED -> R.string.change_fixed to Verdict.Good
+    ClaimStage.ESCALATE -> R.string.stage_escalate to Verdict.Bad
 }
 
 @Composable
@@ -48,28 +52,28 @@ fun ReraScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val askNotify = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { vm.serveNotice() }
 
-    ScreenFrame("RERA clock", onBack) {
-        MutedText("Section 14(3): defects reported within five years of possession must be fixed by the builder free of charge within 30 days.")
+    ScreenFrame(stringResource(R.string.title_rera), onBack) {
+        MutedText(stringResource(R.string.rera_intro))
 
         SectionCard {
-            Text("Your flat", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.rera_your_flat), style = MaterialTheme.typography.titleMedium)
             val d = state.details
-            OutlinedTextField(d.ownerName, { vm.editDetails(d.copy(ownerName = it)) }, label = { Text("Your name") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(d.flat, { vm.editDetails(d.copy(flat = it)) }, label = { Text("Flat number") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(d.project, { vm.editDetails(d.copy(project = it)) }, label = { Text("Project") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(d.reraRegistration, { vm.editDetails(d.copy(reraRegistration = it)) }, label = { Text("RERA registration") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(d.builder, { vm.editDetails(d.copy(builder = it)) }, label = { Text("Builder") }, modifier = Modifier.fillMaxWidth())
-            OutlinedButton(onClick = vm::saveDetails) { Text("Save details") }
+            OutlinedTextField(d.ownerName, { vm.editDetails(d.copy(ownerName = it)) }, label = { Text(stringResource(R.string.rera_your_name)) }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(d.flat, { vm.editDetails(d.copy(flat = it)) }, label = { Text(stringResource(R.string.rera_flat_number)) }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(d.project, { vm.editDetails(d.copy(project = it)) }, label = { Text(stringResource(R.string.rera_project)) }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(d.reraRegistration, { vm.editDetails(d.copy(reraRegistration = it)) }, label = { Text(stringResource(R.string.rera_registration)) }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(d.builder, { vm.editDetails(d.copy(builder = it)) }, label = { Text(stringResource(R.string.rera_builder)) }, modifier = Modifier.fillMaxWidth())
+            OutlinedButton(onClick = vm::saveDetails) { Text(stringResource(R.string.rera_save_details)) }
         }
 
         SectionCard {
-            Text("Serve the notice", style = MaterialTheme.typography.titleMedium)
-            OutlinedTextField(state.possessionInput, vm::editPossession, label = { Text("Possession date (yyyy-mm-dd)") }, modifier = Modifier.fillMaxWidth())
-            OutlinedTextField(state.servedInput, vm::editServed, label = { Text("Notice date (yyyy-mm-dd)") }, modifier = Modifier.fillMaxWidth())
-            state.error?.let { Text(it, color = Verdict.Bad) }
+            Text(stringResource(R.string.rera_serve_heading), style = MaterialTheme.typography.titleMedium)
+            OutlinedTextField(state.possessionInput, vm::editPossession, label = { Text(stringResource(R.string.rera_possession_date)) }, modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(state.servedInput, vm::editServed, label = { Text(stringResource(R.string.rera_notice_date)) }, modifier = Modifier.fillMaxWidth())
+            state.error?.let { Text(it.asString(), color = Verdict.Bad) }
             Button(onClick = {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) askNotify.launch(Manifest.permission.POST_NOTIFICATIONS) else vm.serveNotice()
-            }) { Text("Start the 30-day clock") }
+            }) { Text(stringResource(R.string.rera_start_clock)) }
         }
 
         val claim = state.claim
@@ -78,26 +82,28 @@ fun ReraScreen(onBack: () -> Unit) {
             SectionCard {
                 val days = state.daysLeft ?: 0
                 Text(
-                    if (days >= 0) "$days days left for the builder" else "${-days} days past the deadline",
+                    if (days >= 0) pluralStringResource(R.plurals.rera_days_left, days.toInt(), days.toInt()) else pluralStringResource(R.plurals.rera_days_past, (-days).toInt(), (-days).toInt()),
                     style = MaterialTheme.typography.headlineSmall,
                 )
-                MutedText("Repair due ${claim.claim.repairDueOn}")
-                val (label, colour) = stageChip(stage)
+                MutedText(stringResource(R.string.rera_repair_due, claim.claim.repairDueOn.toString()))
+                val (labelRes, colour) = stageChip(stage)
+                val label = stringResource(labelRes)
                 if (colour == Verdict.Bad || colour == Verdict.Neutral) {
                     VerdictChip(label, colour, onColor = Brand.Ink)
                 } else {
                     VerdictChip(label, colour)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = { vm.rescan(fixed = true) }) { Text("Re-scan: fixed") }
-                    OutlinedButton(onClick = { vm.rescan(fixed = false) }) { Text("Re-scan: still there") }
+                    OutlinedButton(onClick = { vm.rescan(fixed = true) }) { Text(stringResource(R.string.rera_rescan_fixed)) }
+                    OutlinedButton(onClick = { vm.rescan(fixed = false) }) { Text(stringResource(R.string.rera_rescan_still_there)) }
                 }
             }
+            val letterTitle = stringResource(state.letterTitle)
             SectionCard {
-                Text(state.letterTitle, style = MaterialTheme.typography.titleMedium)
+                Text(letterTitle, style = MaterialTheme.typography.titleMedium)
                 if (state.canChooseLanguage) {
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        for ((lang, label) in listOf(LetterLanguage.ENGLISH to "English", LetterLanguage.KANNADA to "ಕನ್ನಡ")) {
+                        for ((lang, label) in listOf(LetterLanguage.ENGLISH to stringResource(R.string.language_english), LetterLanguage.KANNADA to stringResource(R.string.language_kannada))) {
                             if (state.language == lang) {
                                 Button(onClick = { vm.chooseLanguage(lang) }) { Text(label) }
                             } else {
@@ -109,8 +115,8 @@ fun ReraScreen(onBack: () -> Unit) {
                 SelectionContainer { Text(state.letter, fontFamily = FontFamily.Monospace, fontSize = 12.sp) }
                 Button(onClick = {
                     val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, state.letter)
-                    context.startActivity(Intent.createChooser(send, state.letterTitle))
-                }) { Text("Share") }
+                    context.startActivity(Intent.createChooser(send, letterTitle))
+                }) { Text(stringResource(R.string.share)) }
             }
         }
     }

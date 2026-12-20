@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.core.vision.GrayImage
 import java.util.concurrent.Executors
 
@@ -82,7 +83,7 @@ fun CameraFrames(modifier: Modifier = Modifier, maxWidth: Int = 480, onFrame: (G
                             else -> null
                         }
                         if (selector == null) {
-                            error = "No camera found on this device."
+                            error = ctx.getString(R.string.camera_none)
                             return@addListener
                         }
                         val preview = Preview.Builder().build()
@@ -100,7 +101,7 @@ fun CameraFrames(modifier: Modifier = Modifier, maxWidth: Int = 480, onFrame: (G
                         provider.unbindAll()
                         provider.bindToLifecycle(lifecycleOwner, selector, preview, analysis)
                     } catch (e: Exception) {
-                        error = "Camera unavailable: ${e.message ?: e.javaClass.simpleName}"
+                        error = ctx.getString(R.string.camera_unavailable, e.message ?: e.javaClass.simpleName)
                     }
                 }, ContextCompat.getMainExecutor(ctx))
                 view

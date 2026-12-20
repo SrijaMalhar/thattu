@@ -19,12 +19,15 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.core.slope.DrainVerdict
 import com.srijamalhar.thattu.ui.appContainer
+import com.srijamalhar.thattu.ui.asString
 import com.srijamalhar.thattu.ui.components.MutedText
 import com.srijamalhar.thattu.ui.components.ScreenFrame
 import com.srijamalhar.thattu.ui.components.SectionCard
@@ -42,23 +45,23 @@ fun SlopeTestScreen(onBack: () -> Unit) {
         onDispose { vm.stopLive() }
     }
 
-    ScreenFrame("Floor slope", onBack) {
-        MutedText("Lay the phone flat with its top edge pointing at the drain. Take a reading, turn the phone 180° on the same spot, and take another. The turn cancels the sensor's own error.")
-        if (!state.sensorAvailable) Text("This phone has no gravity sensor.", color = Verdict.Bad)
-        state.message?.let { Text(it, color = Verdict.Bad) }
+    ScreenFrame(stringResource(R.string.title_slope), onBack) {
+        MutedText(stringResource(R.string.slope_intro))
+        if (!state.sensorAvailable) Text(stringResource(R.string.slope_no_sensor), color = Verdict.Bad)
+        state.message?.let { Text(it.asString(), color = Verdict.Bad) }
 
         SectionCard {
-            state.liveTiltDeg?.let { Text("Live: %.2f° from level".format(Locale.ROOT, it), color = Brand.Muted) }
+            state.liveTiltDeg?.let { Text(stringResource(R.string.slope_live, "%.2f".format(Locale.ROOT, it)), color = Brand.Muted) }
             val label = when (state.step) {
-                SlopeStep.FIRST -> "Reading 1"
-                SlopeStep.TURN -> "Turn 180° · Reading 2"
-                SlopeStep.DONE -> "Done"
+                SlopeStep.FIRST -> R.string.slope_reading_1
+                SlopeStep.TURN -> R.string.slope_reading_2
+                SlopeStep.DONE -> R.string.slope_done
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(onClick = vm::measure, enabled = !state.measuring && state.step != SlopeStep.DONE && state.sensorAvailable) {
-                    Text(if (state.measuring) "Hold still…" else label)
+                    Text(stringResource(if (state.measuring) R.string.slope_hold_still else label))
                 }
-                OutlinedButton(onClick = vm::restart) { Text("Start over") }
+                OutlinedButton(onClick = vm::restart) { Text(stringResource(R.string.slope_start_over)) }
             }
         }
 
@@ -69,18 +72,18 @@ fun SlopeTestScreen(onBack: () -> Unit) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     DrainArrow(result.downhillDeg)
                     Column(Modifier.padding(start = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text("%.1f mm per metre".format(Locale.ROOT, result.fallMmPerM), style = MaterialTheme.typography.headlineSmall)
-                        MutedText("Tilt %.2f° · toward drain %.1f mm/m".format(Locale.ROOT, result.tiltDeg, drain.fallTowardDrainMmPerM))
+                        Text(stringResource(R.string.slope_fall, "%.1f".format(Locale.ROOT, result.fallMmPerM)), style = MaterialTheme.typography.headlineSmall)
+                        MutedText(stringResource(R.string.slope_detail, "%.2f".format(Locale.ROOT, result.tiltDeg), "%.1f".format(Locale.ROOT, drain.fallTowardDrainMmPerM)))
                         when (drain.verdict) {
-                            DrainVerdict.DRAINS -> VerdictChip("Drains", Verdict.Good)
-                            DrainVerdict.TOO_FLAT -> VerdictChip("Too flat to drain", Verdict.Warn)
-                            DrainVerdict.FALLS_AWAY -> VerdictChip("Falls away from the drain", Verdict.Bad)
+                            DrainVerdict.DRAINS -> VerdictChip(stringResource(R.string.slope_drains), Verdict.Good)
+                            DrainVerdict.TOO_FLAT -> VerdictChip(stringResource(R.string.slope_too_flat), Verdict.Warn)
+                            DrainVerdict.FALLS_AWAY -> VerdictChip(stringResource(R.string.slope_falls_away), Verdict.Bad)
                         }
                     }
                 }
                 state.naiveFallMmPerM?.let {
                     Text(
-                        "Without the 180° turn the phone would have read %.1f mm/m.".format(Locale.ROOT, it),
+                        stringResource(R.string.slope_naive, "%.1f".format(Locale.ROOT, it)),
                         color = Brand.Muted,
                         fontWeight = FontWeight.Normal,
                     )
