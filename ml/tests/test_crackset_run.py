@@ -212,3 +212,11 @@ def test_a_broken_source_is_skipped_and_reported(tmp_path):
     text = (tmp_path / "out" / "SUMMARY.md").read_text()
     assert code == 0 and "Source `sdnet2018` could not be read" in text and "4 photos" in text
     assert not (tmp_path / "cache" / "SDNET2018.zip").exists()
+
+
+def test_workflow_reads_the_secrets_the_script_expects():
+    wf = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "crack-dataset.yml").read_text()
+    assert "RESKILL_API_KEY: ${{ secrets.RESKILL_API_KEY }}" in wf
+    assert "RESKILL_BASE_URL: ${{ secrets.RESKILL_BASE_URL }}" in wf
+    assert "workflow_dispatch" in wf and "pull_request" not in wf and "push:" not in wf  # never runs by itself
+    assert "echo $RESKILL" not in wf and "set -x" not in wf

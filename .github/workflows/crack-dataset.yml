@@ -1,0 +1,115 @@
+name: Crack dataset (spends AI credits)
+
+# Manual only. Labels openly licensed crack photos with several vision models through the
+# reskill-console gateway, within a hard budget cap, and uploads the dataset and its spend log.
+#
+# Needs two repository secrets (Settings > Secrets and variables > Actions):
+#   RESKILL_API_KEY   the reskill-console API key
+#   RESKILL_BASE_URL  the OpenAI-compatible base URL, e.g. https://<console host>/v1
+#
+# Start with mode "list-models" (free) to see the exact model names, then "dry-run" (free) to
+# price the run, then "probe" (a few cents), then "label".
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "list-models and dry-run are free; probe labels 4 photos; label is the full run"
+        type: choice
+        options: [list-models, dry-run, probe, label]
+        default: dry-run
+      models:
+        description: "Two or more labeller models, comma-separated, exactly as list-models shows them"
+        default: "gemini-2.0-flash,claude-3-5-sonnet"
+      judge_model:
+        description: "Optional stronger model that settles split votes (leave empty for human review)"
+        default: ""
+      sources:
+        description: "Any of sdnet2018, commons"
+        default: "sdnet2018,commons"
+      max_images:
+        description: "Photos in this run, split across the sources"
+        default: "200"
+      budget_usd:
+        description: "Hard spend cap for this run, in USD (at most 50)"
+        default: "5"
+      concurrency:
+        description: "Photos labelled in parallel"
+        default: "4"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crack-dataset
+  cancel-in-progress: false
+
+jobs:
+  label:
+    name: ${{ inputs.mode }} (${{ inputs.max_images }} photos, cap $${{ inputs.budget_usd }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        working-directory: ml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check inputs
+        env:
+          MODE: ${{ inputs.mode }}
+          BUDGET: ${{ inputs.budget_usd }}
+          MAX_IMAGES: ${{ inputs.max_images }}
+          CONCURRENCY: ${{ inputs.concurrency }}
+          HAS_KEY: ${{ secrets.RESKILL_API_KEY != '' }}
+          HAS_URL: ${{ secrets.RESKILL_BASE_URL != '' }}
+        run: |
+          python - <<'PY'
+          import os, sys
+          b, n, c = float(os.environ["BUDGET"]), int(os.environ["MAX_IMAGES"]), int(os.environ["CONCURRENCY"])
+          errors = []
+          if not 0 < b <= 50: errors.append("budget_usd must be above 0 and at most 50")
+          if not 1 <= n <= 60000: errors.append("max_images must be 1 to 60000")
+          if not 1 <= c <= 16: errors.append("concurrency must be 1 to 16")
+          if os.environ["MODE"] != "dry-run":
+              if os.environ["HAS_KEY"] != "true": errors.append("add the RESKILL_API_KEY repository secret")
+              if os.environ["HAS_URL"] != "true": errors.append("add the RESKILL_BASE_URL repository secret")
+          for e in errors: print(f"::error::{e}")
+          sys.exit(1 if errors else 0)
+          PY
+
+      - name: Cache SDNET2018 download
+        if: inputs.mode != 'list-models' && contains(inputs.sources, 'sdnet2018')
+        uses: actions/cache@v4
+        with:
+          path: ml/data/cache
+          key: crack-sources-sdnet2018-v1
+
+      - name: Run
+        env:
+          RESKILL_API_KEY: ${{ secrets.RESKILL_API_KEY }}
+          RESKILL_BASE_URL: ${{ secrets.RESKILL_BASE_URL }}
+          MODE: ${{ inputs.mode }}
+          MODELS: ${{ inputs.models }}
+          JUDGE: ${{ inputs.judge_model }}
+          SOURCES: ${{ inputs.sources }}
+          MAX_IMAGES: ${{ inputs.max_images }}
+          BUDGET: ${{ inputs.budget_usd }}
+          CONCURRENCY: ${{ inputs.concurrency }}
+        run: |
+          python -m thattu_ml.crackset.run \
+            --mode "$MODE" --models "$MODELS" --judge-model "$JUDGE" --sources "$SOURCES" \
+            --max-images "$MAX_IMAGES" --budget-usd "$BUDGET" --concurrency "$CONCURRENCY" \
+            --out "runs/crack-run-${{ github.run_number }}"
+
+      - name: Upload dataset and spend log
+        if: always() && inputs.mode != 'list-models'
+        uses: actions/upload-artifact@v4
+        with:
+          name: crack-dataset-run-${{ github.run_number }}-${{ inputs.mode }}
+          path: ml/runs/crack-run-${{ github.run_number }}
+          if-no-files-found: ignore
+          retention-days: 90
