@@ -4,11 +4,12 @@
 
 <br/>
 
+[![Track](https://img.shields.io/badge/iQOO%20Builders%20Cup-Smart%20Living-F5B700)](#2-who-its-for)
 [![Android](https://img.shields.io/badge/Android-Kotlin%20%2B%20Compose-3DDC84?logo=android&logoColor=white)](#5-system-design)
-[![On-device](https://img.shields.io/badge/runs-100%25%20on%20device-2BB5A3)](#11-privacy-and-limits)
+[![On-device](https://img.shields.io/badge/measurements%20%2B%20evidence-100%25%20on%20device-2BB5A3)](#11-privacy-and-limits)
 [![Evidence](https://img.shields.io/badge/evidence-SHA--256%20chain%20%2B%20ECDSA%20P--256-F5B700)](#7-evidence-you-can-verify)
 [![Build](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml/badge.svg)](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml)
-[![Tests](https://img.shields.io/badge/tests-184%20across%203%20languages-6E56CF)](#9-verification)
+[![Tests](https://img.shields.io/badge/tests-206%20across%203%20languages-6E56CF)](#9-verification)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ### Your phone becomes a home inspector that hears what's behind your walls.
@@ -16,9 +17,22 @@
 **Thattu** (ತಟ್ಟು, "tap" in Kannada) turns the sensors in an ordinary Android phone into measuring instruments.<br/>
 It finds defects in a new flat, turns each finding into signed evidence, and runs the RERA repair process until the builder fixes it.
 
-**Detect** → **Prove** → **Enforce**
+**Detect** → **Prove** → **Enforce** · in English, ಕನ್ನಡ and हिन्दी
 
-[Try it in 60 seconds](#0-verify-it-in-60-seconds) · [System design](#5-system-design) · [The instruments](#6-the-instruments) · [Evidence](#7-evidence-you-can-verify) · [Decisions](#8-engineering-decisions) · [Roadmap](#10-roadmap)
+| | |
+|---|---|
+| **Install in 30 seconds** | [Download the APK](https://github.com/SrijaMalhar/thattu/releases/latest) (Android 10+) · or open the [live web demo](https://srijamalhar.github.io/thattu/), no install |
+| **Why it matters** | Karnataka RERA issued 2,338 recovery orders; only 291 buyers ever got relief. Thattu gets defects fixed on handover day, before RERA. [Business model](https://srijamalhar.github.io/thattu/business.html) |
+
+<table><tr>
+<td align="center"><b>206</b><br/><sub>tests in Kotlin, Python, JS</sub></td>
+<td align="center"><b>3,000 / 3,000</b><br/><sub>random forgeries caught</sub></td>
+<td align="center"><b>1e-12</b><br/><sub>Kotlin–Python–JS parity</sub></td>
+<td align="center"><b>100 · 100 · 100 · 100</b><br/><sub>Lighthouse, live demo</sub></td>
+<td align="center"><b>Being measured</b><br/><sub>real-floor tap accuracy (<a href="#9-verification">why</a>)</sub></td>
+</tr></table>
+
+[Try it in 60 seconds](#0-verify-it-in-60-seconds) · [System design](#5-system-design) · [The instruments](#6-the-instruments) · [Evidence](#7-evidence-you-can-verify) · [Decisions](#8-engineering-decisions) · [Business](#2-who-its-for) · [Roadmap](#10-roadmap)
 
 </div>
 
@@ -32,7 +46,7 @@ Don't take this README's word for anything. Three checks; the first two need onl
 |---|---|---|---|
 | 1 | Find the two hollow tiles on a blind 3×3 board | [Live demo](https://srijamalhar.github.io/thattu/) → **Tap test** | The heat-map marks the two tiles over voids |
 | 2 | Edit one evidence record after it has been sealed | Live demo → **Evidence**, or the [report verifier](https://srijamalhar.github.io/thattu/verify.html) → **Try a sample report** → **Edit a record** | The seal stops verifying, and the broken link is named |
-| 3 | Run every rule that makes a decision | `./gradlew :core:test` · `pytest` · `node --test` | 184 tests across Kotlin, Python and JavaScript |
+| 3 | Run every rule that makes a decision | `./gradlew :core:test` · `pytest` · `node --test` | 206 tests across Kotlin, Python and JavaScript |
 
 <img src="docs/assets/demo-preview.png" alt="Thattu live demo: blind tile board, floor slope and signed evidence vault" width="100%">
 
@@ -60,7 +74,19 @@ A right is only as strong as the proof behind it. Thattu supplies the proof, and
 | Housing society | Common areas, many flats | One evidence format across the whole building, and a [dashboard](https://srijamalhar.github.io/thattu/society.html) that finds defects repeated across flats |
 | Builder's QA team | Before handover | Catch defects before buyers do |
 
-**Who pays:** a per-flat inspection for buyers and tenants, and a licence for builders' QA teams and housing societies, who inspect hundreds of units.
+### Business model
+
+India's seven biggest cities sold [1,00,220 new homes in Q3 2026 alone](https://www.businesstoday.in/real-estate/story/housing-sales-in-top-seven-cities-rise-3-percent-on-year-in-q3-mumbai-records-highest-sales-558274-2026-09-29) (Anarock). Karnataka RERA has issued 2,338 recovery orders, and [only 291 buyers got relief](https://www.deccanherald.com/india/karnataka/bengaluru/rera-orders-rarely-translate-into-relief-homebuyers-left-in-limbo-in-bengaluru-3898170). A human snagging visit costs [Rs 8,000 to Rs 18,000](https://www.snagmash360.in/blogs/home-inspection-cost-guide/). Thattu sells measured, signed proof at handover, when fixing is still cheap.
+
+| Who pays | Price to test | How we reach them |
+|---|---|---|
+| Homebuyer, one sealed report | Rs 499 | Play Store, home-loan lenders, builder handover kits |
+| Tenant, move-in and move-out pair | Rs 199 | Rental platforms, co-living operators |
+| Housing society, yearly licence | Rs 4,999 | Society-management apps |
+| Builder QA, per unit | Rs 99 | Direct to mid-size builders |
+| Lender or insurer, snag-free certificate | Rs 299 | Partnership; free for the buyer |
+
+Everything runs on the phone and the verifier is a static page, so an extra report has **no server cost**: about 70% contribution margin after GST and the store fee. Prices are hypotheses we are testing, not validated. Full page with sources, unit economics and a market-size slider: **[business model](https://srijamalhar.github.io/thattu/business.html)**.
 
 ## 3. What already exists, and what is new
 
@@ -86,6 +112,10 @@ in the language you speak at home. When the builder's 30 days run out, she has t
 ---
 
 ## 5. System design
+
+<img src="docs/assets/architecture.svg" alt="Thattu architecture: phone sensors feed a pure-Kotlin core; findings are hash-chained and sealed by a hardware key; the RERA loop and a browser verifier enforce them. Each model is tagged CPU today or NPU at the finale." width="100%">
+
+The same flow as a diagram you can edit:
 
 ```mermaid
 flowchart LR
@@ -327,12 +357,12 @@ flowchart LR
 | `core/dataset` | WAV round trip within one step, recording names, dataset progress, a shared fixture | 5 |
 | `core/society` | Worst flats first, repairs drop out, building-wide patterns, tampered reports not counted | 4 |
 | `core/timeline` | Repairs, crack growth, new defects; move-in vs move-out, cracks that widened during a tenancy | 6 |
-| `app` | Evidence rows round-trip through Room without changing the hash | 2 |
+| `app` | Evidence rows round-trip through Room without changing the hash; every string translated into Kannada and Hindi, no hard-coded on-screen text, language switch and next-step messages | 19 |
 | `ml` | Feature physics, onsets, dataset loader, training pipeline, reads a recording saved by the app | 15 |
-| `docs/demo` | **Parity with Kotlin:** identical tap features, byte-identical canonical JSON, same RERA deadlines, crack and ponding results to 1e-12, report files and key attestation, clock rules, society summary; slope; tamper detection; random-forgery sweep; cost-of-handover calculator; Tikki report explanation and the AI notice polisher with its date-and-head guardrail, and a two-model side-by-side compare (prompt shape, gateway request, fact preservation, per-model error isolation) | 47 |
-| | | **184** |
+| `docs/demo` | **Parity with Kotlin:** identical tap features, byte-identical canonical JSON, same RERA deadlines, crack and ponding results to 1e-12, report files and key attestation, clock rules, society summary; slope; tamper detection; random-forgery sweep; cost-of-handover calculator; Tikki report explanation and the AI notice polisher with its date-and-head guardrail, and a two-model side-by-side compare (prompt shape, gateway request, fact preservation, per-model error isolation); business model and unit economics | 52 |
+| | | **206** |
 
-Every push runs all 184 tests and builds the debug APK on GitHub Actions; the APK from the latest
+Every push runs all 206 tests and builds the debug APK on GitHub Actions; the APK from the latest
 [build](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml) can be installed on any Android 10+ phone.
 
 **What the numbers do not show yet.** The training pipeline reaches 99.8% grouped-CV accuracy on **synthetic** taps,
@@ -346,10 +376,9 @@ held-out building.
 
 | Phase | Scope | Status |
 |---|---|---|
-| **Idea round** (Dec 15) | Core algorithms, Android app (tap, slope, vault, RERA), live web demo | Done |
-| **Prototype round** (Dec 16–20) | Done: trained-model loading with Python–Kotlin parity, crack width, ponding test, health timeline, move-in vs move-out screen, crack and ponding in the live demo, RERA notice in Kannada, clock-change detection, in-app tap recorder for the dataset, hardware key attestation, report verifier and society dashboard on the web, trusted time, crack width accuracy test and printable test card, adversarial forgery tests, a cost-of-a-bad-handover calculator, a plain-language report explainer, an AI notice polisher and a two-model compare through the hackathon AI gateway, 184 tests. Next: record the real tap dataset with it, APK on a real phone, demo video | In progress |
-| **Finale** (30 h on the iQOO 16) | Model on the NPU via LiteRT, ARCore heat-map, on-device LLM agent with voice in 3 languages, learned crack and damp vision, C2PA, Kannada voice and complaint | Planned: [finale plan](docs/finale-plan.md) |
-| **After** | Society dashboard inside the app | Planned |
+| **Done** (Dec 9 to 20) | Tap, slope, crack, ponding and tenancy instruments; hash-chained evidence sealed by a hardware key with attestation; RERA 30-day clock and notice in Kannada; trusted time; report verifier and society dashboard on the web; the whole app in English, Kannada and Hindi; 206 tests | Shipped |
+| **Next** (Dec 21 to 25) | Real tap dataset and a bundled model, guided "Inspect a room" flow, battery and thermal ledger, demo video | In progress |
+| **Finale** (30 h on the iQOO 16) | Tap model on the NPU via LiteRT, on-device LLM with a fact firewall, voice in 3 languages, ARCore heat map | Planned: [finale plan](docs/finale-plan.md) |
 
 ### Finale demo: the jury runs every test
 
@@ -370,8 +399,8 @@ held-out building.
 
 ## 12. Run it
 
-**On a phone:** open the latest [Build run](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml),
-download `thattu-debug-apk`, unzip it and install the APK (allow installs from your browser or file manager).
+**On a phone:** download the APK from the [latest release](https://github.com/SrijaMalhar/thattu/releases/latest) and open it (allow installs from your browser or file manager). Every
+[Build run](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml) also keeps a debug APK for 30 days.
 
 **From source:**
 
