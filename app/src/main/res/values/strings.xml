@@ -87,6 +87,17 @@
     <string name="onb_3_body">Every floor rings differently. Tikki first asks you to tap a tile you know is solid three times, so it learns your floor before it judges the others.</string>
     <string name="onb_start">Inspect my first room</string>
     <string name="onb_home">Go to home</string>
+    <string name="title_hammer">Haptic Hammer spike</string>
+    <string name="hammer_intro">Lay the phone face-down on a tile. The vibration motor strikes it with identical pulses and the microphone listens. Record one tile you know is solid and one you know is hollow.</string>
+    <string name="hammer_fire">Fire %1$d pulses</string>
+    <string name="hammer_firing">Firing %1$d pulses…</string>
+    <string name="hammer_result">Can the motor replace a coin tap?</string>
+    <string name="hammer_counts">Responses heard: %1$d solid, %2$d hollow</string>
+    <string name="hammer_need_more">Need at least %1$d responses on each tile</string>
+    <string name="hammer_separable">Separable: the motor can tap for you</string>
+    <string name="hammer_not_separable">Not separable on this phone yet</string>
+    <string name="hammer_gate">Ships only if Cohen\'s d is above 1 on ring time or centroid. If not, we drop it and say so.</string>
+    <string name="taps_open_hammer">Haptic Hammer spike</string>
     <string name="title_tile">Tap test</string>
     <string name="line_tile">Find hollow tiles by sound and paint them on a map</string>
     <string name="title_slope">Floor slope</string>

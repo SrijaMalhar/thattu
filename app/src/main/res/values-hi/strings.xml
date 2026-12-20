@@ -77,6 +77,17 @@
     <string name="onb_3_body">हर फ़र्श अलग तरह से गूँजता है। टिक्की पहले आपसे एक ठोस टाइल को तीन बार ठोकने को कहता है, ताकि बाकी टाइलों को परखने से पहले वह आपका फ़र्श समझ ले।</string>
     <string name="onb_start">मेरे पहले कमरे की जाँच करें</string>
     <string name="onb_home">होम पर जाएँ</string>
+    <string name="title_hammer">हैप्टिक हैमर प्रयोग</string>
+    <string name="hammer_intro">फ़ोन को टाइल पर उल्टा रखें। वाइब्रेशन मोटर एक जैसी चोटों से ठोकती है और माइक्रोफ़ोन सुनता है। एक टाइल जिसके ठोस होने का पता हो और एक जिसके खोखले होने का पता हो, दोनों रिकॉर्ड करें।</string>
+    <string name="hammer_fire">%1$d चोटें चलाएँ</string>
+    <string name="hammer_firing">%1$d चोटें चल रही हैं…</string>
+    <string name="hammer_result">क्या मोटर सिक्के की ठोक की जगह ले सकती है?</string>
+    <string name="hammer_counts">सुनी गई प्रतिक्रियाएँ: ठोस %1$d, खोखली %2$d</string>
+    <string name="hammer_need_more">हर टाइल पर कम से कम %1$d प्रतिक्रियाएँ चाहिए</string>
+    <string name="hammer_separable">अलग पहचाने जा सकते हैं: मोटर आपके लिए ठोक सकती है</string>
+    <string name="hammer_not_separable">इस फ़ोन पर अभी अलग नहीं पहचाने जा रहे</string>
+    <string name="hammer_gate">गूँज के समय या सेंट्रॉइड पर कोहेन d 1 से ऊपर हो तभी शामिल करेंगे। नहीं तो हटा देंगे और साफ़ बताएँगे।</string>
+    <string name="taps_open_hammer">हैप्टिक हैमर प्रयोग</string>
     <string name="title_tile">ठोक जाँच</string>
     <string name="line_tile">आवाज़ से खोखली टाइलें ढूँढें और उन्हें नक्शे पर रंगें</string>
     <string name="title_slope">फ़र्श की ढलान</string>

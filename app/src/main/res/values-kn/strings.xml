@@ -77,6 +77,17 @@
     <string name="onb_3_body">ಪ್ರತಿ ನೆಲವೂ ಬೇರೆ ಬೇರೆ ರೀತಿ ಗುನುಗುತ್ತದೆ. ಗಟ್ಟಿ ಎಂದು ಗೊತ್ತಿರುವ ಟೈಲ್ ಅನ್ನು ಮೂರು ಬಾರಿ ತಟ್ಟಲು ಟಿಕ್ಕಿ ಮೊದಲು ಕೇಳುತ್ತದೆ, ಉಳಿದವನ್ನು ನಿರ್ಣಯಿಸುವ ಮೊದಲು ನಿಮ್ಮ ನೆಲವನ್ನು ಕಲಿಯಲು.</string>
     <string name="onb_start">ನನ್ನ ಮೊದಲ ಕೋಣೆಯನ್ನು ಪರಿಶೀಲಿಸಿ</string>
     <string name="onb_home">ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ</string>
+    <string name="title_hammer">ಹ್ಯಾಪ್ಟಿಕ್ ಹ್ಯಾಮರ್ ಪ್ರಯೋಗ</string>
+    <string name="hammer_intro">ಫೋನ್ ಅನ್ನು ಟೈಲ್ ಮೇಲೆ ಮುಖ ಕೆಳಗೆ ಮಾಡಿ ಇಡಿ. ಕಂಪನ ಮೋಟಾರ್ ಒಂದೇ ರೀತಿಯ ಹೊಡೆತಗಳಿಂದ ತಟ್ಟುತ್ತದೆ, ಮೈಕ್ರೊಫೋನ್ ಕೇಳಿಸಿಕೊಳ್ಳುತ್ತದೆ. ಗಟ್ಟಿ ಎಂದು ಗೊತ್ತಿರುವ ಒಂದು ಟೈಲ್ ಮತ್ತು ಟೊಳ್ಳು ಎಂದು ಗೊತ್ತಿರುವ ಒಂದು ಟೈಲ್ ಅನ್ನು ದಾಖಲಿಸಿ.</string>
+    <string name="hammer_fire">%1$d ಹೊಡೆತಗಳನ್ನು ಹಾರಿಸಿ</string>
+    <string name="hammer_firing">%1$d ಹೊಡೆತಗಳು ನಡೆಯುತ್ತಿವೆ…</string>
+    <string name="hammer_result">ಮೋಟಾರ್ ನಾಣ್ಯದ ತಟ್ಟನ್ನು ಬದಲಿಸಬಹುದೇ?</string>
+    <string name="hammer_counts">ಕೇಳಿದ ಪ್ರತಿಕ್ರಿಯೆಗಳು: ಗಟ್ಟಿ %1$d, ಟೊಳ್ಳು %2$d</string>
+    <string name="hammer_need_more">ಪ್ರತಿ ಟೈಲ್ ಮೇಲೆ ಕನಿಷ್ಠ %1$d ಪ್ರತಿಕ್ರಿಯೆಗಳು ಬೇಕು</string>
+    <string name="hammer_separable">ಬೇರ್ಪಡಿಸಬಹುದು: ಮೋಟಾರ್ ನಿಮ್ಮ ಪರವಾಗಿ ತಟ್ಟಬಲ್ಲದು</string>
+    <string name="hammer_not_separable">ಈ ಫೋನ್‌ನಲ್ಲಿ ಇನ್ನೂ ಬೇರ್ಪಡಿಸಲಾಗುತ್ತಿಲ್ಲ</string>
+    <string name="hammer_gate">ಗುನುಗುವ ಸಮಯ ಅಥವಾ ಸೆಂಟ್ರಾಯ್ಡ್ ಮೇಲೆ ಕೋಹೆನ್ d 1 ಕ್ಕಿಂತ ಹೆಚ್ಚಿದ್ದರೆ ಮಾತ್ರ ಸೇರಿಸುತ್ತೇವೆ. ಇಲ್ಲದಿದ್ದರೆ ಕೈಬಿಟ್ಟು ಹಾಗೆಂದೇ ಹೇಳುತ್ತೇವೆ.</string>
+    <string name="taps_open_hammer">ಹ್ಯಾಪ್ಟಿಕ್ ಹ್ಯಾಮರ್ ಪ್ರಯೋಗ</string>
     <string name="title_tile">ತಟ್ಟುವ ಪರೀಕ್ಷೆ</string>
     <string name="line_tile">ಶಬ್ದದಿಂದ ಟೊಳ್ಳು ಟೈಲ್‌ಗಳನ್ನು ಹುಡುಕಿ, ನಕ್ಷೆಯಲ್ಲಿ ಗುರುತಿಸಿ</string>
     <string name="title_slope">ನೆಲದ ಇಳಿಜಾರು</string>

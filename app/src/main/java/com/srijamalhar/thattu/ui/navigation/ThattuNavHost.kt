@@ -8,6 +8,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.srijamalhar.thattu.feature.crackcapture.CrackScreen
+import com.srijamalhar.thattu.feature.datacollection.HammerSpikeScreen
 import com.srijamalhar.thattu.feature.datacollection.RecordTapsScreen
 import com.srijamalhar.thattu.feature.evidencevault.EvidenceVaultScreen
 import com.srijamalhar.thattu.feature.inspection.HomeScreen
@@ -34,6 +35,7 @@ object Routes {
     const val RECORD_TAPS = "record_taps"
     const val INSPECT = "inspect"
     const val ONBOARDING = "onboarding"
+    const val HAMMER = "hammer"
 }
 
 @Composable
@@ -60,6 +62,9 @@ fun ThattuNavHost(navController: NavHostController = rememberNavController()) {
         composable(Routes.INSPECT) {
             InspectRoomScreen(onBack = { navController.popBackStack() }, onOpen = { navController.navigate(it) })
         }
-        composable(Routes.RECORD_TAPS) { RecordTapsScreen(onBack = { navController.popBackStack() }) }
+        composable(Routes.RECORD_TAPS) {
+            RecordTapsScreen(onBack = { navController.popBackStack() }, onHammer = { navController.navigate(Routes.HAMMER) })
+        }
+        composable(Routes.HAMMER) { HammerSpikeScreen(onBack = { navController.popBackStack() }) }
     }
 }
