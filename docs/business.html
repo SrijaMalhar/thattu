@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Thattu · Business model</title>
+  <meta name="description" content="Who pays for Thattu, what they pay, how it reaches them and why each extra report costs almost nothing to serve. Every market number is sourced.">
+  <meta name="theme-color" content="#0F2C35">
+  <link rel="icon" href="assets/tikki.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo/style.css">
+</head>
+<body>
+  <header class="hero">
+    <img class="hero-mascot" src="assets/tikki.svg" alt="Tikki the gecko" width="96" height="96">
+    <div>
+      <h1>Business model <span class="pill">Smart Living track</span></h1>
+      <p class="tagline">Fix it before RERA, not after.</p>
+      <p class="sub">India sells about a lakh new homes a quarter in its seven biggest cities. Almost none are measured at handover, and buyers who go to RERA later rarely see relief. Thattu sells the proof at the one moment it is cheap to act on: the day of handover.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>The problem, in sourced numbers</h2>
+      <div class="stats" id="facts"></div>
+      <p class="muted" style="font-size:13px">Sources:
+        <a href="https://www.businesstoday.in/real-estate/story/housing-sales-in-top-seven-cities-rise-3-percent-on-year-in-q3-mumbai-records-highest-sales-558274-2026-09-29">Anarock Q3 2026 via Business Today</a> ·
+        <a href="https://www.deccanherald.com/india/karnataka/bengaluru/rera-orders-rarely-translate-into-relief-homebuyers-left-in-limbo-in-bengaluru-3898170">Deccan Herald, 14 Feb 2026</a> ·
+        <a href="https://www.techsciresearch.com/report/india-building-inspection-services-market/28858.html">TechSci Research</a> ·
+        <a href="https://www.snagmash360.in/blogs/home-inspection-cost-guide/">snagmash360 cost guide</a>
+      </p>
+      <p class="note">The RERA figure is the business case in one line. Of 2,338 recovery orders Karnataka RERA has issued since 2017, only 291 turned into relief. A ruling is slow and often unpaid. A measured, signed snag list on handover day gets defects fixed while you still hold the final instalment and the keys are not yet signed for.</p>
+    </section>
+
+    <section class="card">
+      <h2>Who pays, for what</h2>
+      <p class="muted">Five segments, one evidence format. Prices are <strong>hypotheses we will test</strong>, not validated numbers.</p>
+      <div style="overflow-x:auto">
+        <table class="flats" id="segments">
+          <thead><tr><th>Who pays</th><th>What they buy</th><th>Price to test</th><th>Keeps per sale</th><th>How we reach them</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="muted" style="font-size:13px">"Keeps per sale" removes 18% GST (included in the price) and Google Play's 15% service fee. Lender and builder sales are invoiced directly and keep more.</p>
+    </section>
+
+    <section class="card">
+      <h2>Unit economics: why every extra report costs almost nothing</h2>
+      <div class="stats" id="unit"></div>
+      <p class="muted">Every measurement, every model and every signature runs on the buyer's phone. The verifier is a static web page. There is no server inference, no cloud storage of photos and no per-report backend. A report sold for Rs 499 leaves a contribution margin above 65% after tax, store fee and a support allowance, and that margin does not shrink as volume grows.</p>
+    </section>
+
+    <section class="card">
+      <h2>How big the first wedge is</h2>
+      <div class="form">
+        <label>Share of new top-7-city homes that buy one report
+          <input id="attach" type="range" min="0.1" max="10" step="0.1" value="1">
+          <span class="muted" id="attach-v" style="font-size:12px"></span>
+        </label>
+        <label>Price per buyer report (Rs)
+          <input id="price" type="number" min="99" max="2999" step="50" value="499">
+        </label>
+      </div>
+      <div class="stats" id="wedge"></div>
+      <p class="muted" style="font-size:13px">Base: 3,95,625 homes sold in the top 7 cities in 2025 (Anarock). This counts buyer reports only; societies, builders and lenders come on top. India's building inspection market is USD 1.11 bn today, growing to USD 1.68 bn by 2031 (TechSci). Thattu enters at the bottom of that market, where today the tool is a coin.</p>
+    </section>
+
+    <section class="card">
+      <h2>Channels: B2B2C, so the buyer does not have to find us</h2>
+      <ol>
+        <li><strong>Home-loan lenders.</strong> A lender holds the final disbursal until possession. A sealed, verifiable snag-free certificate is a cheap condition to add, and the buyer gets it free.</li>
+        <li><strong>Insurers.</strong> Home insurance underwriting wants a baseline condition record. Ours is signed by a hardware key and cannot be edited after the fact.</li>
+        <li><strong>Rental platforms and co-living operators.</strong> Deposit disputes are their biggest support cost. A move-in and move-out pair settles them.</li>
+        <li><strong>Society-management apps.</strong> Distribution to every flat in a society in one integration. The society dashboard already finds defects repeated across flats.</li>
+        <li><strong>Builders' QA teams.</strong> Catching defects before the buyer does is cheaper than a RERA complaint. The same instruments run as a per-unit QA pass, with a CSV snag list per tower.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Why a competitor cannot copy this in a weekend</h2>
+      <ul>
+        <li><strong>The evidence is the product.</strong> Each finding is hash-chained and sealed by a key in the phone's secure hardware, with Android key attestation verified against Google's roots. A PDF from a snagging firm can be disputed; this cannot be quietly edited.</li>
+        <li><strong>The legal workflow is built in.</strong> The RERA Section 14(3) 30-day clock, the notice in English and Kannada, and the re-scan that proves whether the fix happened.</li>
+        <li><strong>On-device by design.</strong> No server means no per-report cost and nothing to leak. Photos and audio never leave the phone.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>What is not proven yet</h2>
+      <ul>
+        <li>Prices are untested. Next step: quotes from three Bengaluru snagging firms as the price anchor, and ten buyer interviews at a handover.</li>
+        <li>No lender, insurer or society has signed anything. Next step: one pilot society in Bengaluru.</li>
+        <li>Tap accuracy on real floors is still being measured; the published figure today is on synthetic taps.</li>
+      </ul>
+      <p class="muted">Want the per-flat version? <a href="value.html">The cost of a bad handover</a>. Got a report? <a href="verify.html">Verify it</a>. Running a society? <a href="society.html">Combine every flat</a>.</p>
+    </section>
+
+    <footer>
+      <p>Thattu · <a href="https://github.com/SrijaMalhar/thattu">Source on GitHub</a> · <a href="index.html">Live demo</a></p>
+    </footer>
+  </main>
+
+  <script type="module">
+    import { SEGMENTS, SOURCED, buyerSaving, buyerWedge, contributionMargin, crore, marginalCost, netPerSale, reraReliefShare, rupees } from "./demo/business.js";
+    const $ = (id) => document.getElementById(id);
+    const stat = ([k, v, s]) => `<div class="stat"><span class="muted" style="font-size:12px">${k}</span><strong style="font-size:22px">${v}</strong><span class="muted" style="font-size:12px">${s}</span></div>`;
+    const n = (x) => Math.round(x).toLocaleString("en-IN");
+
+    $("facts").innerHTML = [
+      ["New homes sold, Q3 2026", n(SOURCED.top7SalesQ3_2026), `top 7 cities; Bengaluru ${n(SOURCED.bengaluruSalesQ3_2026)}`],
+      ["K-RERA orders that became relief", (reraReliefShare() * 100).toFixed(2) + "%", `${n(SOURCED.kreraBuyersRelieved)} of ${n(SOURCED.kreraRecoveryOrders)} since 2017`],
+      ["Human snagging", `${rupees(SOURCED.humanSnagLow)} to ${n(SOURCED.humanSnagHigh)}`, "per flat, one visit"],
+      ["Inspection market", `USD ${SOURCED.inspectionMarketUsdBn2025} bn`, `to ${SOURCED.inspectionMarketUsdBn2031} bn by 2031, ${(SOURCED.inspectionMarketCagr * 100).toFixed(2)}% CAGR`],
+    ].map(stat).join("");
+
+    const body = $("segments").querySelector("tbody");
+    for (const s of SEGMENTS) {
+      const tr = document.createElement("tr");
+      for (const v of [s.who, s.buys, `${rupees(s.price)} / ${s.unit}`, rupees(netPerSale(s.price)), s.channel]) {
+        const td = document.createElement("td");
+        td.textContent = v;
+        tr.appendChild(td);
+      }
+      body.appendChild(tr);
+    }
+
+    const cm = contributionMargin(499);
+    const save = buyerSaving(499);
+    $("unit").innerHTML = [
+      ["Server cost per report", rupees(marginalCost().inference + marginalCost().storage + marginalCost().verification), "no inference, storage or backend"],
+      ["Kept per Rs 499 report", rupees(netPerSale(499)), "after GST and store fee"],
+      ["Contribution margin", Math.round(cm.share * 100) + "%", "after a Rs 10 support allowance"],
+      ["Buyer saves", `${rupees(save.low)} to ${n(save.high)}`, `at least ${save.cheaperBy}x cheaper than a snagging visit`],
+    ].map(stat).join("");
+
+    function wedge() {
+      const attach = Number($("attach").value) / 100;
+      const price = Math.max(1, Number($("price").value) || 499);
+      $("attach-v").textContent = `${(attach * 100).toFixed(1)}% of new homes`;
+      const w = buyerWedge({ attachRate: attach, price });
+      $("wedge").innerHTML = [
+        ["Reports a year", n(w.reports), "buyer segment only"],
+        ["Gross a year", crore(w.gross), "before tax and fees"],
+        ["Kept a year", crore(w.net), "after GST and store fee"],
+      ].map(stat).join("");
+    }
+    $("attach").addEventListener("input", wedge);
+    $("price").addEventListener("input", wedge);
+    wedge();
+  </script>
+</body>
+</html>
