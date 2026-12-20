@@ -197,6 +197,9 @@ def zip_items(zip_path: Path, source: str, citation: dict, truth_of, limit: int,
 def sdnet_items(limit: int, cache_dir: Path, seed: int = 7, fetch: Fetch = default_fetch,
                 url: str = SDNET_URL) -> Iterator[ImageItem]:
     path = ensure_download(url, Path(cache_dir) / "SDNET2018.zip", fetch)
+    if not zipfile.is_zipfile(path):
+        path.unlink()  # a login page or a cut-off download: never cache it
+        raise zipfile.BadZipFile(f"{url} did not return the SDNET2018 zip")
     yield from zip_items(path, "sdnet2018", SDNET_CITATION, sdnet_truth, limit, seed)
 
 

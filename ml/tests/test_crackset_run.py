@@ -198,3 +198,17 @@ def test_reservations_learn_from_calls_dearer_than_the_estimate(tmp_path):
                       "--prices", str(write_prices(tmp_path))), env=ENV, transport=fake)
     spend = json.loads((tmp_path / "out" / "spend.json").read_text())
     assert spend["spent_usd"] <= 0.2 + 1e-9 and spend["stopped_early"]
+
+
+def test_a_broken_source_is_skipped_and_reported(tmp_path):
+    folder = make_folder(tmp_path)
+
+    def fetch(url):
+        return b"<html>please sign in</html>"
+
+    code = run.main(["--mode", "dry-run", "--sources", "sdnet2018,folder", "--folder", str(folder),
+                     "--cache", str(tmp_path / "cache"), "--out", str(tmp_path / "out"), "--max-images", "8"],
+                    env={}, fetch=fetch)
+    text = (tmp_path / "out" / "SUMMARY.md").read_text()
+    assert code == 0 and "Source `sdnet2018` could not be read" in text and "4 photos" in text
+    assert not (tmp_path / "cache" / "SDNET2018.zip").exists()

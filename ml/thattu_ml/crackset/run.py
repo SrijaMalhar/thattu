@@ -31,6 +31,7 @@ import os
 import shutil
 import sys
 import threading
+import zipfile
 import zlib
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -83,7 +84,8 @@ def parse_args(argv=None):
 
 # ---------- photos ----------
 
-def load_items(args, fetch=src.default_fetch):
+def load_items(args, fetch=src.default_fetch, failures: dict | None = None):
+    failures = {} if failures is None else failures
     names = [s for s in args.sources if s in ("sdnet2018", "commons", "folder")]
     unknown = set(args.sources) - set(names)
     if unknown:
@@ -104,10 +106,15 @@ def load_items(args, fetch=src.default_fetch):
             if not args.folder:
                 raise SystemExit("The folder source needs --folder")
             gen = src.folder_items(Path(args.folder), want, args.seed)
-        for item in islice(gen, want):
-            if item.id not in seen:
-                seen.add(item.id)
-                items.append(item)
+        try:
+            for item in islice(gen, want):
+                if item.id not in seen:
+                    seen.add(item.id)
+                    items.append(item)
+        except (OSError, ValueError, zipfile.BadZipFile, json.JSONDecodeError) as e:
+            # One unreachable source should not waste a run: carry on with the others and say so.
+            failures[name] = f"{type(e).__name__}: {e}"[:300]
+            print(f"Source {name} failed, continuing without it: {failures[name]}", file=sys.stderr)
     return items
 
 
@@ -432,14 +439,16 @@ def main(argv=None, env=None, transport=None, fetch=None) -> int:
 
     out = Path(args.out or f"runs/crack-{started:%Y%m%dT%H%M%SZ}")
     out.mkdir(parents=True, exist_ok=True)
-    items = load_items(args, fetch or src.default_fetch)
+    failures: dict[str, str] = {}
+    items = load_items(args, fetch or src.default_fetch, failures)
     write_manifest(out, items, keep_images=not args.no_images)
+    failed_note = "".join(f"\nSource `{k}` could not be read: {v}\n" for k, v in failures.items())
     if not items:
-        emit_summary("# Crack dataset run\n\nNo photos were found, so nothing was spent.\n", out, env)
+        emit_summary("# Crack dataset run\n\nNo photos were found, so nothing was spent.\n" + failed_note, out, env)
         return 1
 
     if args.mode == "dry-run":
-        emit_summary(dry_run(args, items, prices), out, env)
+        emit_summary(dry_run(args, items, prices) + failed_note, out, env)
         return 0
 
     gw = Gateway(env.get("RESKILL_BASE_URL", ""), env.get("RESKILL_API_KEY", ""), transport)
@@ -458,7 +467,7 @@ def main(argv=None, env=None, transport=None, fetch=None) -> int:
     (out / "summary.json").write_text(json.dumps({**meta, "spend": spend, "statuses": dict(statuses),
                                                   "accuracy": scores, "export": dict(exported)}, indent=2),
                                       encoding="utf-8")
-    emit_summary(render_summary(meta, spend, statuses, scores, exported), out, env)
+    emit_summary(render_summary(meta, spend, statuses, scores, exported) + failed_note, out, env)
     return 0 if run.budget.calls else 2
 
 
