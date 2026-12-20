@@ -11,6 +11,15 @@ mkdir -p "$OUT"
 
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk
 adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+
+# Suppress system crash/ANR dialogs so a slow launcher under the software renderer cannot pop
+# an "isn't responding" dialog over the app mid-test, and zero out animations that race
+# UiAutomator into stale nodes. These are the two causes of this job's historic flake.
+adb shell settings put global hide_error_dialogs 1
+adb shell settings put global window_animation_scale 0
+adb shell settings put global transition_animation_scale 0
+adb shell settings put global animator_duration_scale 0
+
 adb logcat -c
 
 adb shell am instrument -w "$PKG.test/androidx.test.runner.AndroidJUnitRunner" | tee "$OUT/instrument.txt"
