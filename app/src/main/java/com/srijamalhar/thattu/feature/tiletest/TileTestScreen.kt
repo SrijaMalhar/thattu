@@ -5,23 +5,25 @@ import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.Button
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.srijamalhar.thattu.core.acoustic.TapVerdict
+import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.ui.appContainer
+import com.srijamalhar.thattu.ui.asString
 import com.srijamalhar.thattu.ui.components.MeterRow
 import com.srijamalhar.thattu.ui.components.MutedText
 import com.srijamalhar.thattu.ui.components.ScreenFrame
@@ -32,7 +34,14 @@ import com.srijamalhar.thattu.ui.components.Waveform
 import com.srijamalhar.thattu.ui.theme.Brand
 import com.srijamalhar.thattu.ui.theme.Verdict
 
-private val ROOMS = listOf("Living room", "Kitchen", "Bedroom", "Bathroom", "Balcony")
+/** Room names as stored in the signed record (English), with the words shown on the button. */
+private val ROOMS = listOf(
+    "Living room" to R.string.room_living,
+    "Kitchen" to R.string.room_kitchen,
+    "Bedroom" to R.string.room_bedroom,
+    "Bathroom" to R.string.room_bathroom,
+    "Balcony" to R.string.room_balcony,
+)
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -55,67 +64,63 @@ fun TileTestScreen(onBack: () -> Unit) {
     // The microphone stays on only while this screen is visible.
     DisposableEffect(Unit) { onDispose { vm.stopListening() } }
 
-    ScreenFrame("Tap test", onBack) {
-        MutedText("Tap each tile with a coin. A solid tile clicks; a tile over a void rings like a small drum.")
+    ScreenFrame(stringResource(R.string.title_tile), onBack) {
+        MutedText(stringResource(R.string.tile_intro))
 
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            for (room in ROOMS) {
+            for ((room, name) in ROOMS) {
                 val on = room == state.room
-                if (on) Button(onClick = {}) { Text(room) } else OutlinedButton(onClick = { vm.setRoom(room) }) { Text(room) }
+                if (on) Button(onClick = {}) { Text(stringResource(name)) } else OutlinedButton(onClick = { vm.setRoom(room) }) { Text(stringResource(name)) }
             }
         }
 
         SectionCard {
-            Text("1 · Calibrate", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.tile_calibrate_heading), style = MaterialTheme.typography.titleMedium)
             MutedText(
-                if (state.usingModel) {
-                    "A trained model is scoring taps. Calibrating on a solid tile switches to this floor's own baseline."
-                } else {
-                    "Tap a tile you know is solid three times. Every floor rings differently."
-                },
+                stringResource(if (state.usingModel) R.string.tile_calibrate_model else R.string.tile_calibrate_hint),
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = { vm.startCalibration(); listen() }) { Text(if (state.calibrated) "Recalibrate" else "Calibrate") }
+                Button(onClick = { vm.startCalibration(); listen() }) { Text(stringResource(if (state.calibrated) R.string.tile_recalibrate else R.string.tile_calibrate)) }
                 when {
-                    state.calibrating -> VerdictChip("heard ${state.referenceTaps} of 3", Verdict.Warn)
-                    state.calibrated -> VerdictChip("calibrated", Verdict.Good)
+                    state.calibrating -> VerdictChip(stringResource(R.string.tile_heard_of, state.referenceTaps), Verdict.Warn)
+                    state.calibrated -> VerdictChip(stringResource(R.string.tile_calibrated), Verdict.Good)
                 }
             }
         }
 
         SectionCard {
-            Text("2 · Tap the floor", style = MaterialTheme.typography.titleMedium)
-            MutedText("Select a tile, then tap it. The selection moves on by itself.")
+            Text(stringResource(R.string.tile_tap_heading), style = MaterialTheme.typography.titleMedium)
+            MutedText(stringResource(R.string.tile_tap_hint))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (state.listening) {
-                    OutlinedButton(onClick = vm::stopListening) { Text("Stop listening") }
-                    VerdictChip("listening", Brand.Teal)
+                    OutlinedButton(onClick = vm::stopListening) { Text(stringResource(R.string.tile_stop_listening)) }
+                    VerdictChip(stringResource(R.string.tile_listening), Brand.Teal)
                 } else {
-                    Button(onClick = listen) { Text("Start listening") }
+                    Button(onClick = listen) { Text(stringResource(R.string.tile_start_listening)) }
                 }
-                OutlinedButton(onClick = vm::clearBoard) { Text("Clear") }
+                OutlinedButton(onClick = vm::clearBoard) { Text(stringResource(R.string.clear)) }
             }
             TileBoard(state.results, state.selected, vm::select)
         }
 
-        state.message?.let { Text(it, color = Verdict.Warn) }
+        state.message?.let { Text(it.asString(), color = Verdict.Warn) }
 
         val label = state.lastLabel
         val result = label?.let { state.results[it] }
         val wave = state.lastWave
         if (result != null && wave != null) {
             SectionCard {
-                Text("Last tap · tile $label", style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.tile_last_tap, label), style = MaterialTheme.typography.titleMedium)
                 val verdict = result.assessment.verdict
-                VerdictChip(if (verdict == TapVerdict.RETAKE) "RETAKE" else verdict.name, verdictColor(verdict))
-                MeterRow("Hollow probability", result.assessment.hollowProbability, Brand.Orange)
-                MeterRow("Measurement confidence", result.assessment.measurementConfidence, Brand.Teal)
+                VerdictChip(stringResource(verdictLabel(verdict)), verdictColor(verdict))
+                MeterRow(stringResource(R.string.tile_hollow_probability), result.assessment.hollowProbability, Brand.Orange)
+                MeterRow(stringResource(R.string.measurement_confidence), result.assessment.measurementConfidence, Brand.Teal)
                 Waveform(wave, state.lastOnset, verdictColor(verdict))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    StatTile("Centroid", "${result.features.centroidHz.toInt()} Hz")
-                    StatTile("Below 1 kHz", "${(result.features.lowBandRatio * 100).toInt()}%")
-                    StatTile("Ring time", "${result.features.decayMs.toInt()} ms")
-                    StatTile("Over the room", "${result.features.snrDb.toInt()} dB")
+                    StatTile(stringResource(R.string.tile_stat_centroid), "${result.features.centroidHz.toInt()} Hz")
+                    StatTile(stringResource(R.string.tile_stat_low_band), "${(result.features.lowBandRatio * 100).toInt()}%")
+                    StatTile(stringResource(R.string.tile_stat_ring), "${result.features.decayMs.toInt()} ms")
+                    StatTile(stringResource(R.string.tile_stat_snr), "${result.features.snrDb.toInt()} dB")
                 }
             }
         }

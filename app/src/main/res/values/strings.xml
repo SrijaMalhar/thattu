@@ -1,6 +1,301 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+    Every word the app shows lives here, with Kannada in values-kn and Hindi in values-hi.
+    StringResourcesTest keeps the three files in step: same keys, same placeholders, no
+    em dashes, and no key referenced from code that is missing here.
+    Text that goes into a signed evidence record (method, room, location) stays in English on
+    purpose, so a report verifies the same in every language.
+-->
 <resources>
     <string name="app_name">Thattu</string>
     <string name="tagline">Tap. Prove. Fix.</string>
     <string name="reminder_channel">RERA repair deadlines</string>
+
+    <!-- Language switch. Each language is written in its own script so anyone can find theirs. -->
+    <string name="language_label">Language</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="language_kannada" translatable="false">ಕನ್ನಡ</string>
+    <string name="language_hindi" translatable="false">हिन्दी</string>
+
+    <!-- Shared -->
+    <string name="back">← Back</string>
+    <string name="clear">Clear</string>
+    <string name="share">Share</string>
+    <string name="stop">Stop</string>
+    <string name="save_to_evidence">Save to evidence</string>
+    <string name="saved_to_evidence">Saved to evidence</string>
+    <string name="measurement_confidence">Measurement confidence</string>
+    <string name="percent_confident">%1$d%% confident</string>
+    <string name="percent_hollow">%1$d%% hollow</string>
+    <string name="camera_rationale">Thattu needs the camera for this test. Photos stay on this phone.</string>
+    <string name="camera_allow">Allow camera</string>
+    <string name="camera_none">No camera found on this device.</string>
+    <string name="camera_unavailable">Camera unavailable: %1$s</string>
+    <string name="camera_no_frame">The camera hasn\'t delivered a frame yet.</string>
+    <string name="mic_unavailable">Microphone unavailable: %1$s</string>
+
+    <!-- Rooms. The English name is what goes into the record. -->
+    <string name="room_living">Living room</string>
+    <string name="room_kitchen">Kitchen</string>
+    <string name="room_bedroom">Bedroom</string>
+    <string name="room_bathroom">Bathroom</string>
+    <string name="room_balcony">Balcony</string>
+
+    <!-- Home -->
+    <string name="home_mascot">Tikki the gecko</string>
+    <string name="home_intro">Your phone becomes a home inspector that hears what\'s behind your walls. Everything runs on this phone.</string>
+    <string name="title_tile">Tap test</string>
+    <string name="line_tile">Find hollow tiles by sound and paint them on a map</string>
+    <string name="title_slope">Floor slope</string>
+    <string name="line_slope">Check that bathroom and balcony floors fall to the drain</string>
+    <string name="title_ponding">Ponding test</string>
+    <string name="line_ponding">Pour water and see whether it reaches the drain</string>
+    <string name="title_crack">Crack width</string>
+    <string name="line_crack">Measure a crack in millimetres against a coin or ruler</string>
+    <string name="title_timeline">Property health</string>
+    <string name="line_timeline">Re-scans over time: repairs, growing cracks, new defects</string>
+    <string name="title_tenancy">Move-in vs move-out</string>
+    <string name="line_tenancy">Prove which damage was already there, to protect your deposit</string>
+    <string name="title_vault">Evidence vault</string>
+    <string name="line_vault">Every finding, hash-chained and sealed with a QR code</string>
+    <string name="title_rera">RERA clock</string>
+    <string name="line_rera">Track the builder\'s 30 days and draft the notice</string>
+    <string name="title_record_taps">Record taps</string>
+    <string name="line_record_taps">Collect labelled solid and hollow taps to train the tap model</string>
+
+    <!-- Tap test -->
+    <string name="tile_intro">Tap each tile with a coin. A solid tile clicks; a tile over a void rings like a small drum.</string>
+    <string name="tile_calibrate_heading">1 · Calibrate</string>
+    <string name="tile_calibrate_model">A trained model is scoring taps. Calibrating on a solid tile switches to this floor\'s own baseline.</string>
+    <string name="tile_calibrate_hint">Tap a tile you know is solid three times. Every floor rings differently.</string>
+    <string name="tile_calibrate">Calibrate</string>
+    <string name="tile_recalibrate">Recalibrate</string>
+    <string name="tile_heard_of">heard %1$d of 3</string>
+    <string name="tile_calibrated">calibrated</string>
+    <string name="tile_tap_heading">2 · Tap the floor</string>
+    <string name="tile_tap_hint">Select a tile, then tap it. The selection moves on by itself.</string>
+    <string name="tile_start_listening">Start listening</string>
+    <string name="tile_stop_listening">Stop listening</string>
+    <string name="tile_listening">listening</string>
+    <string name="tile_last_tap">Last tap · tile %1$s</string>
+    <string name="tile_hollow_probability">Hollow probability</string>
+    <string name="tile_stat_centroid">Centroid</string>
+    <string name="tile_stat_low_band">Below 1 kHz</string>
+    <string name="tile_stat_ring">Ring time</string>
+    <string name="tile_stat_snr">Over the room</string>
+    <string name="tile_calibrate_first">Calibrate first: tap a tile you know is solid three times.</string>
+    <string name="tile_retake_message">That tap was too quiet or clipped. Tap tile %1$s again.</string>
+    <string name="verdict_solid">SOLID</string>
+    <string name="verdict_uncertain">UNCERTAIN</string>
+    <string name="verdict_hollow">HOLLOW</string>
+    <string name="verdict_retake">RETAKE</string>
+
+    <!-- Floor slope -->
+    <string name="slope_intro">Lay the phone flat with its top edge pointing at the drain. Take a reading, turn the phone 180° on the same spot, and take another. The turn cancels the sensor\'s own error.</string>
+    <string name="slope_no_sensor">This phone has no gravity sensor.</string>
+    <string name="slope_live">Live: %1$s° from level</string>
+    <string name="slope_reading_1">Reading 1</string>
+    <string name="slope_reading_2">Turn 180° · Reading 2</string>
+    <string name="slope_done">Done</string>
+    <string name="slope_hold_still">Hold still…</string>
+    <string name="slope_start_over">Start over</string>
+    <string name="slope_fall">%1$s mm per metre</string>
+    <string name="slope_detail">Tilt %1$s° · toward drain %2$s mm/m</string>
+    <string name="slope_drains">Drains</string>
+    <string name="slope_too_flat">Too flat to drain</string>
+    <string name="slope_falls_away">Falls away from the drain</string>
+    <string name="slope_naive">Without the 180° turn the phone would have read %1$s mm/m.</string>
+    <string name="slope_no_readings">No sensor readings came in. Keep the phone still and try again.</string>
+    <string name="slope_sensor_stopped">Sensor stopped: %1$s</string>
+
+    <!-- Ponding test -->
+    <string name="ponding_intro">Hold the phone above the floor with the crosshair on the drain. Record the dry floor, then pour a mug of water and keep still.</string>
+    <string name="ponding_wet_area">Wet area</string>
+    <string name="ponding_record_dry">Record dry floor</string>
+    <string name="ponding_test_again">Test again</string>
+    <string name="ponding_pour_now">Pour a mug of water now and hold the phone still.</string>
+    <string name="ponding_spreading">Water still spreading…</string>
+    <string name="ponding_reaches">Water reaches the drain</string>
+    <string name="ponding_pools">Water pools away from the drain</string>
+    <string name="ponding_wet_fraction">%1$d%% of the view is wet</string>
+    <string name="ponding_flow">Water moved toward %1$d° from the top of the frame</string>
+    <string name="ponding_confidence">Measurement %1$d%% confident · %2$d frames</string>
+
+    <!-- Crack width -->
+    <string name="crack_intro">Put a coin or ruler beside the crack, fill the frame with both, and capture. Then tap the two ends of the reference.</string>
+    <string name="crack_capture">Capture</string>
+    <string name="crack_captured_wall">Captured wall</string>
+    <string name="crack_detected">Detected crack</string>
+    <string name="crack_reference_length">Reference length (mm)</string>
+    <string name="crack_measure">Measure</string>
+    <string name="crack_measuring">Measuring…</string>
+    <string name="crack_retake">Retake</string>
+    <string name="crack_widest">%1$s mm at its widest</string>
+    <string name="crack_show_engineer">%1$s: show a structural engineer</string>
+    <string name="crack_typical_width">Typical width</string>
+    <string name="crack_length">Length</string>
+    <string name="crack_measurement">Measurement</string>
+    <string name="crack_where">Where is it?</string>
+    <string name="crack_tap_reference">Tap both ends of the reference and enter its length in millimetres.</string>
+    <string name="crack_reference_too_close">The two reference points are too close together.</string>
+    <string name="crack_not_found">No crack found. Move closer, or light the wall from the side.</string>
+    <string name="crack_hairline">Hairline</string>
+    <string name="crack_fine">Fine</string>
+    <string name="crack_slight">Slight</string>
+    <string name="crack_moderate">Moderate</string>
+    <string name="crack_severe">Severe</string>
+    <string name="crack_very_severe">Very severe</string>
+
+    <!-- Property health -->
+    <string name="timeline_intro">Every spot you have tested, oldest reading first. Re-scan a spot to see whether a repair held or a crack is growing.</string>
+    <string name="timeline_empty">Nothing recorded yet.</string>
+    <string name="change_new_defect">New defect</string>
+    <string name="change_worsened">Getting worse</string>
+    <string name="change_still_defective">Still defective</string>
+    <string name="change_fixed">Repair verified</string>
+    <string name="change_ok">OK</string>
+    <string name="reading_pools">pools</string>
+    <string name="reading_drains">drains</string>
+    <string name="reading_not_recorded">not recorded</string>
+
+    <!-- Move-in vs move-out -->
+    <string name="tenancy_intro">Scan the flat when you move in and again when you move out. Damage that was already in the move-in scan is not yours to pay for, and the signed records prove it.</string>
+    <string name="tenancy_move_in_heading">Move-in scan</string>
+    <plurals name="tenancy_move_in_count">
+        <item quantity="one">%1$d record so far. Run the tests in every room, then come back here on the day you move out.</item>
+        <item quantity="other">%1$d records so far. Run the tests in every room, then come back here on the day you move out.</item>
+    </plurals>
+    <string name="tenancy_start_move_out">Start move-out scan</string>
+    <string name="tenancy_move_out_since">Move-out scan since %1$s</string>
+    <string name="tenancy_counts">Move-in records: %1$d · move-out records: %2$d. Re-test the same spots with the same room and location names.</string>
+    <string name="tenancy_back_to_move_in">Back to move-in scan</string>
+    <string name="tenancy_no_defects">No defects at move-out</string>
+    <string name="tenancy_no_defects_detail">Nothing in the move-out scan is above the defect threshold.</string>
+    <string name="tenancy_chargeable">Appeared or grew during the tenancy</string>
+    <string name="tenancy_pre_existing_heading">Already there at move-in</string>
+    <string name="tenancy_new">New during tenancy</string>
+    <string name="tenancy_worsened">Worse than at move-in</string>
+    <string name="tenancy_pre_existing">Pre-existing</string>
+    <string name="tenancy_move_in_value">Move-in: %1$s</string>
+    <string name="tenancy_move_out_value">Move-out: %1$s on %2$s</string>
+
+    <!-- Evidence vault -->
+    <string name="vault_intro">Each finding carries the SHA-256 hash of the one before it. Sealing signs the last hash with a key locked in this phone\'s secure hardware.</string>
+    <string name="vault_seal">Seal report</string>
+    <plurals name="vault_chain_intact">
+        <item quantity="one">Chain intact · %1$d record</item>
+        <item quantity="other">Chain intact · %1$d records</item>
+    </plurals>
+    <string name="vault_chain_broken">Chain broken</string>
+    <string name="vault_clock_changed">Clock changed during inspection</string>
+    <string name="duration_days">%1$d days</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="vault_steps_back">Record %1$d (%2$s) is %3$s earlier than a record before it.</string>
+    <string name="vault_in_future">Record %1$d (%2$s) is %3$s in the future.</string>
+    <string name="vault_wrong_at_anchor">Record %1$d (%2$s) shows the phone\'s clock was %3$s off trusted time.</string>
+    <string name="vault_check_clock">Check the clock</string>
+    <string name="vault_clock_within">Phone clock within %1$s s of trusted time at the last check.</string>
+    <string name="vault_clock_ahead">Phone clock was %1$s s ahead of trusted time at the last check.</string>
+    <string name="vault_clock_behind">Phone clock was %1$s s behind trusted time at the last check.</string>
+    <string name="vault_no_trusted_time">No network or satellite time on this phone right now. Connect to the internet and try again.</string>
+    <string name="vault_clock_checked">Clock checked against %1$s.</string>
+    <string name="time_source_network">network time</string>
+    <string name="time_source_satellite">satellite time</string>
+    <string name="vault_could_not_seal">Could not seal: %1$s</string>
+    <string name="vault_signature_verified">Signature verified · key in %1$s</string>
+    <string name="vault_signature_mismatch">Signature does not match</string>
+    <string name="vault_share_report_file">Share report file</string>
+    <string name="vault_share_report">Share report</string>
+    <string name="vault_verify_hint">Anyone can check it at srijamalhar.github.io/thattu/verify.html, in their browser.</string>
+    <string name="vault_attestation_heading">Key attestation</string>
+    <string name="vault_attested">Seal key attested by Google · %1$s</string>
+    <string name="vault_not_attested">Seal key not attested</string>
+    <string name="boot_verified_locked">The phone booted its maker\'s signed software with a locked bootloader.</string>
+    <string name="boot_verified">The phone booted its maker\'s signed software.</string>
+    <string name="boot_modified">The phone runs modified system software, so a reviewer may trust its readings less.</string>
+    <string name="boot_failed">The phone\'s boot check failed.</string>
+    <string name="boot_unknown">The phone did not report how it booted.</string>
+    <string name="vault_share_certificates">Share certificates</string>
+    <string name="vault_share_attestation">Share attestation certificates</string>
+    <string name="vault_empty">No findings yet. Run a tap test or a slope check.</string>
+
+    <!-- RERA clock -->
+    <string name="rera_intro">Section 14(3): defects reported within five years of possession must be fixed by the builder free of charge within 30 days.</string>
+    <string name="rera_your_flat">Your flat</string>
+    <string name="rera_your_name">Your name</string>
+    <string name="rera_flat_number">Flat number</string>
+    <string name="rera_project">Project</string>
+    <string name="rera_registration">RERA registration</string>
+    <string name="rera_builder">Builder</string>
+    <string name="rera_save_details">Save details</string>
+    <string name="rera_serve_heading">Serve the notice</string>
+    <string name="rera_possession_date">Possession date (yyyy-mm-dd)</string>
+    <string name="rera_notice_date">Notice date (yyyy-mm-dd)</string>
+    <string name="rera_start_clock">Start the 30-day clock</string>
+    <plurals name="rera_days_left">
+        <item quantity="one">%1$d day left for the builder</item>
+        <item quantity="other">%1$d days left for the builder</item>
+    </plurals>
+    <plurals name="rera_days_past">
+        <item quantity="one">%1$d day past the deadline</item>
+        <item quantity="other">%1$d days past the deadline</item>
+    </plurals>
+    <string name="rera_repair_due">Repair due %1$s</string>
+    <string name="stage_outside">Outside the 5-year window</string>
+    <string name="stage_awaiting">Builder still has time</string>
+    <string name="stage_rescan_due">Re-scan due</string>
+    <string name="stage_escalate">Escalate to K-RERA</string>
+    <string name="rera_rescan_fixed">Re-scan: fixed</string>
+    <string name="rera_rescan_still_there">Re-scan: still there</string>
+    <string name="rera_letter_notice">Defect notice</string>
+    <string name="rera_letter_complaint">Draft complaint to K-RERA</string>
+    <string name="rera_error_possession">Enter the possession date as yyyy-mm-dd.</string>
+    <string name="rera_error_notice">Enter the notice date as yyyy-mm-dd.</string>
+    <string name="rera_error_order">The notice can\'t be served before possession.</string>
+    <string name="rera_notify_title">The builder\'s 30 days are up</string>
+    <string name="rera_notify_text">The repair was due on %1$s. Re-scan the defects in Thattu.</string>
+
+    <!-- Record taps -->
+    <string name="taps_intro">Build the real tap dataset. One tile per recording: hold the phone 10 to 20 cm above it, microphone side down, and tap 5 to 10 times with the edge of a ₹5 coin, about a second apart.</string>
+    <string name="taps_no_raw_audio">This phone has no raw audio source, so noise suppression may soften the taps. Note it if you train on these.</string>
+    <string name="taps_this_tile">This tile</string>
+    <string name="label_solid">Solid</string>
+    <string name="label_hollow">Hollow</string>
+    <string name="taps_label_rule">Only label a tile hollow if a coin tap and a second listener agree, or it sits over a void you made.</string>
+    <string name="taps_floor_type">Floor type (vitrified, ceramic, granite…)</string>
+    <string name="taps_room">Room</string>
+    <string name="taps_tile">Tile (e.g. B3)</string>
+    <string name="taps_note">Note (fan on, traffic…)</string>
+    <string name="taps_counter">%1$d taps · %2$d s</string>
+    <string name="taps_stop_and_save">Stop and save</string>
+    <string name="taps_discard">Discard</string>
+    <string name="taps_start">Start recording</string>
+    <string name="taps_dataset">Dataset</string>
+    <string name="taps_solid_progress">Solid · %1$d of %2$d</string>
+    <string name="taps_hollow_progress">Hollow · %1$d of %2$d</string>
+    <string name="taps_floor_types">Floor types: %1$s (need %2$d)</string>
+    <string name="taps_none_yet">none yet</string>
+    <string name="taps_enough">Enough to train</string>
+    <string name="taps_holdout">Keep a few recordings from a building the model has never seen for the final check.</string>
+    <string name="taps_share_dataset">Share dataset</string>
+    <string name="taps_share_chooser">Share tap dataset</string>
+    <string name="taps_delete_last">Delete last</string>
+    <string name="taps_train_command">Unzip into ml/ and run: %1$s</string>
+    <plurals name="taps_next_floor_types">
+        <item quantity="one">Record on %1$d more floor type.</item>
+        <item quantity="other">Record on %1$d more floor types.</item>
+    </plurals>
+    <plurals name="taps_next_solid">
+        <item quantity="one">Record %1$d more solid tile.</item>
+        <item quantity="other">Record %1$d more solid tiles.</item>
+    </plurals>
+    <plurals name="taps_next_hollow">
+        <item quantity="one">Record %1$d more hollow tile.</item>
+        <item quantity="other">Record %1$d more hollow tiles.</item>
+    </plurals>
+    <string name="taps_discarded">Recording discarded.</string>
+    <string name="taps_deleted">Deleted %1$s.</string>
+    <string name="taps_too_few">Heard only %1$d tap(s). Tap %2$d to 10 times, about a second apart, and record again.</string>
+    <string name="taps_saved">Saved %1$s with %2$d taps.</string>
 </resources>

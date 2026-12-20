@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.core.evidence.Measurement
 import com.srijamalhar.thattu.core.evidence.TestKind
 import com.srijamalhar.thattu.core.vision.GrayImage
@@ -14,12 +15,13 @@ import com.srijamalhar.thattu.core.vision.PondingVerdict
 import com.srijamalhar.thattu.data.repository.EvidenceDraft
 import com.srijamalhar.thattu.data.repository.EvidenceRepository
 import com.srijamalhar.thattu.di.AppContainer
+import com.srijamalhar.thattu.ui.UiText
+import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.util.concurrent.atomic.AtomicReference
 
 enum class PondingPhase { AIM, TRACKING, DONE }
 
@@ -30,7 +32,7 @@ data class PondingUiState(
     val reading: PondingState? = null,
     val wet: Mask? = null,
     val saved: Boolean = false,
-    val message: String? = null,
+    val message: UiText? = null,
 )
 
 class PondingViewModel(private val evidence: EvidenceRepository) : ViewModel() {
@@ -54,9 +56,9 @@ class PondingViewModel(private val evidence: EvidenceRepository) : ViewModel() {
 
     /** The drain sits under the crosshair, which is the centre of the frame. */
     fun recordDryFloor() {
-        val dry = latest.get() ?: return _state.update { it.copy(message = "The camera hasn't delivered a frame yet.") }
+        val dry = latest.get() ?: return _state.update { it.copy(message = UiText.res(R.string.camera_no_frame)) }
         tracker = PondingTracker(dry, dry.width / 2, dry.height / 2, drainRadiusPx = dry.width * 0.06)
-        _state.update { it.copy(phase = PondingPhase.TRACKING, reading = null, wet = null, saved = false, message = "Pour a mug of water now and hold the phone still.") }
+        _state.update { it.copy(phase = PondingPhase.TRACKING, reading = null, wet = null, saved = false, message = UiText.res(R.string.ponding_pour_now)) }
     }
 
     fun stop() {

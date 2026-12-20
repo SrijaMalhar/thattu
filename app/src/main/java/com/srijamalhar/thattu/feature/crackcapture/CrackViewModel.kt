@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.core.evidence.EvidenceHash
 import com.srijamalhar.thattu.core.evidence.Measurement
 import com.srijamalhar.thattu.core.evidence.TestKind
@@ -16,6 +17,9 @@ import com.srijamalhar.thattu.core.vision.ScaleReference
 import com.srijamalhar.thattu.data.repository.EvidenceDraft
 import com.srijamalhar.thattu.data.repository.EvidenceRepository
 import com.srijamalhar.thattu.di.AppContainer
+import com.srijamalhar.thattu.ui.UiText
+import java.util.concurrent.atomic.AtomicReference
+import kotlin.math.hypot
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -23,8 +27,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.concurrent.atomic.AtomicReference
-import kotlin.math.hypot
 
 data class CrackState(
     val room: String = "Living room",
@@ -37,7 +39,7 @@ data class CrackState(
     val result: CrackMeasurement? = null,
     val busy: Boolean = false,
     val saved: Boolean = false,
-    val message: String? = null,
+    val message: UiText? = null,
 )
 
 class CrackViewModel(private val evidence: EvidenceRepository) : ViewModel() {
@@ -50,7 +52,7 @@ class CrackViewModel(private val evidence: EvidenceRepository) : ViewModel() {
     fun onFrame(frame: GrayImage) = latest.set(frame)
 
     fun capture() {
-        val frame = latest.get() ?: return _state.update { it.copy(message = "The camera hasn't delivered a frame yet.") }
+        val frame = latest.get() ?: return _state.update { it.copy(message = UiText.res(R.string.camera_no_frame)) }
         _state.update { CrackState(room = it.room, location = it.location, refMm = it.refMm, captured = frame) }
     }
 
@@ -71,11 +73,11 @@ class CrackViewModel(private val evidence: EvidenceRepository) : ViewModel() {
         val image = s.captured ?: return
         val mm = s.refMm.toDoubleOrNull()
         if (s.refPoints.size < 2 || mm == null || mm <= 0) {
-            return _state.update { it.copy(message = "Tap both ends of the reference and enter its length in millimetres.") }
+            return _state.update { it.copy(message = UiText.res(R.string.crack_tap_reference)) }
         }
         val (a, b) = s.refPoints
         val px = hypot((a.first - b.first).toDouble(), (a.second - b.second).toDouble())
-        if (px < 10) return _state.update { it.copy(message = "The two reference points are too close together.") }
+        if (px < 10) return _state.update { it.copy(message = UiText.res(R.string.crack_reference_too_close)) }
         viewModelScope.launch {
             _state.update { it.copy(busy = true, message = null) }
             val (mask, result) = withContext(Dispatchers.Default) {
@@ -87,7 +89,7 @@ class CrackViewModel(private val evidence: EvidenceRepository) : ViewModel() {
                     busy = false,
                     mask = mask,
                     result = result,
-                    message = if (result == null) "No crack found. Move closer, or light the wall from the side." else null,
+                    message = if (result == null) UiText.res(R.string.crack_not_found) else null,
                 )
             }
         }

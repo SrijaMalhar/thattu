@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.core.evidence.AttestationReport
 import com.srijamalhar.thattu.core.evidence.ClockCheck
 import com.srijamalhar.thattu.core.evidence.ClockIssue
@@ -14,11 +15,14 @@ import com.srijamalhar.thattu.core.evidence.KeyAttestation
 import com.srijamalhar.thattu.core.evidence.ReportBundle
 import com.srijamalhar.thattu.core.evidence.ReportSeal
 import com.srijamalhar.thattu.core.evidence.TimeAnchor
-import com.srijamalhar.thattu.platform.time.TrustedClock
-import java.time.Duration
 import com.srijamalhar.thattu.data.repository.EvidenceRepository
 import com.srijamalhar.thattu.di.AppContainer
 import com.srijamalhar.thattu.platform.security.KeystoreSigner
+import com.srijamalhar.thattu.platform.time.TrustedClock
+import com.srijamalhar.thattu.ui.UiText
+import java.time.Duration
+import java.time.Instant
+import java.util.Base64
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,8 +31,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.time.Instant
-import java.util.Base64
 
 data class RecordRow(val record: EvidenceRecord, val hash: String, val linkHolds: Boolean)
 
@@ -40,12 +42,12 @@ data class VaultState(
     val sealPayload: String? = null,
     val sealValid: Boolean? = null,
     val keyLevel: String? = null,
-    val sealError: String? = null,
+    val sealError: UiText? = null,
     /** The sealed report as a thattu-report-1 file, ready to share; null until sealed. */
     val bundle: String? = null,
     /** The latest time anchor's offset (phone minus trusted time), if the evidence has one. */
     val clockOffset: Duration? = null,
-    val clockMessage: String? = null,
+    val clockMessage: UiText? = null,
     /** What the phone's secure hardware says about the seal key; null until checked. */
     val attestation: AttestationReport? = null,
     /** The attestation chain as PEM, for anyone who wants to check it themselves. */
@@ -97,7 +99,7 @@ class EvidenceVaultViewModel(
                 _state.update { it.copy(sealPayload = r.payload, sealValid = r.valid, keyLevel = r.level, bundle = r.bundle, sealError = null) }
             }.onFailure { e ->
                 if (e is CancellationException) throw e
-                _state.update { it.copy(sealError = "Could not seal: ${e.message ?: e.javaClass.simpleName}") }
+                _state.update { it.copy(sealError = UiText.res(R.string.vault_could_not_seal, e.message ?: e.javaClass.simpleName)) }
             }
         }
     }
@@ -107,10 +109,11 @@ class EvidenceVaultViewModel(
         viewModelScope.launch {
             val reading = withContext(Dispatchers.Default) { TrustedClock.read() }
             if (reading == null) {
-                _state.update { it.copy(clockMessage = "No network or satellite time on this phone right now. Connect to the internet and try again.") }
+                _state.update { it.copy(clockMessage = UiText.res(R.string.vault_no_trusted_time)) }
             } else {
                 evidence.anchorTime(reading.trusted, reading.phone, reading.source)
-                _state.update { it.copy(clockMessage = "Clock checked against ${reading.source}.") }
+                val source = if (reading.source == "satellite time") R.string.time_source_satellite else R.string.time_source_network
+                _state.update { it.copy(clockMessage = UiText.res(R.string.vault_clock_checked, UiText.res(source))) }
             }
         }
     }

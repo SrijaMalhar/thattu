@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lets Android 13+ list Thattu under Settings, App languages, with these three choices. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+    <locale android:name="kn" />
+    <locale android:name="hi" />
+</locale-config>

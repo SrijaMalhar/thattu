@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.core.acoustic.HollowScorer
 import com.srijamalhar.thattu.core.acoustic.SolidReference
 import com.srijamalhar.thattu.core.acoustic.TapAssessment
@@ -22,6 +23,9 @@ import com.srijamalhar.thattu.data.repository.EvidenceDraft
 import com.srijamalhar.thattu.data.repository.EvidenceRepository
 import com.srijamalhar.thattu.di.AppContainer
 import com.srijamalhar.thattu.platform.audio.MicSource
+import com.srijamalhar.thattu.ui.UiText
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -31,8 +35,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.nio.ByteBuffer
-import java.nio.ByteOrder
 
 val TILE_LABELS = listOf("A", "B", "C").flatMap { row -> (1..3).map { "$row$it" } }
 
@@ -49,7 +51,7 @@ data class TileTestState(
     val lastLabel: String? = null,
     val lastWave: FloatArray? = null,
     val lastOnset: Int = 0,
-    val message: String? = null,
+    val message: UiText? = null,
     /** True when a trained model scores the taps; false when the calibrated baseline does. */
     val usingModel: Boolean = false,
 )
@@ -80,7 +82,7 @@ class TileTestViewModel(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _state.update { it.copy(message = "Microphone unavailable: ${e.message}") }
+                _state.update { it.copy(message = UiText.res(R.string.mic_unavailable, e.message ?: e.javaClass.simpleName)) }
             } finally {
                 _state.update { it.copy(listening = false) }
                 listenJob = null
@@ -122,7 +124,7 @@ class TileTestViewModel(
         }
 
         val assessment = scorer?.assess(features) ?: modelScorer?.assess(features) ?: run {
-            _state.update { it.copy(message = "Calibrate first: tap a tile you know is solid three times.") }
+            _state.update { it.copy(message = UiText.res(R.string.tile_calibrate_first)) }
             return
         }
         val label = current.selected
@@ -136,7 +138,7 @@ class TileTestViewModel(
                 lastLabel = label,
                 lastWave = window.samples,
                 lastOnset = window.onsetIndex,
-                message = if (retake) "That tap was too quiet or clipped. Tap tile $label again." else null,
+                message = if (retake) UiText.res(R.string.tile_retake_message, label) else null,
             )
         }
         if (!retake) {

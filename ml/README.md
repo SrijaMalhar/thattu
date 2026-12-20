@@ -46,3 +46,10 @@ probabilities (`core/.../model/LinearTapModelTest`).
 
 `--synthetic N` trains on generated taps. It only checks that the pipeline runs: synthetic accuracy
 says nothing about real floors.
+
+## Crack dataset (reskill-console credits)
+
+`thattu_ml.crackset` labels openly licensed crack photos with several vision models through the
+reskill-console gateway, reconciles their votes, logs every call's cost and stops at a hard budget cap.
+It runs from the manually triggered **Crack dataset** GitHub Actions workflow, with the key in the
+`RESKILL_API_KEY` and `RESKILL_BASE_URL` repository secrets. See [`docs/crack-dataset.md`](../docs/crack-dataset.md).

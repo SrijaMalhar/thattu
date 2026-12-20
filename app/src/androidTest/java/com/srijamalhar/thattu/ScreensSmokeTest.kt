@@ -1,5 +1,7 @@
 package com.srijamalhar.thattu
 
+import android.content.Context
+import android.content.res.Configuration
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
@@ -8,13 +10,14 @@ import androidx.test.uiautomator.StaleObjectException
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
 import androidx.test.uiautomator.Until
+import java.io.File
+import java.util.Locale
+import java.util.regex.Pattern
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.io.File
-import java.util.regex.Pattern
 
 /**
  * Opens every screen from the home list, presses its main button, and goes back, the way a
@@ -28,6 +31,9 @@ import java.util.regex.Pattern
  * (a StaleObjectException). Both used to turn into false failures. The job now suppresses system
  * error dialogs at the OS level (hide_error_dialogs) so the ANR never appears; this test adds a
  * watcher as a backstop and re-tries any node action that hits a stale node.
+ *
+ * Screens are found by their English string resources, so renaming a title cannot silently break
+ * the test, and at the end the home screen is switched to Kannada and Hindi and back.
  */
 @RunWith(AndroidJUnit4::class)
 class ScreensSmokeTest {
@@ -36,6 +42,7 @@ class ScreensSmokeTest {
     private val device = UiDevice.getInstance(instrumentation)
     private val context = instrumentation.targetContext
     private val pkg = context.packageName
+    private val english = inLanguage("en")
     private val out = File(context.filesDir, "smoke").apply {
         deleteRecursively()
         mkdirs()
@@ -47,7 +54,9 @@ class ScreensSmokeTest {
         launchHome()
         capture("00-home")
 
-        SCREENS.forEachIndexed { i, (title, button) ->
+        SCREENS.forEachIndexed { i, (titleRes, buttonRes) ->
+            val title = english.getString(titleRes)
+            val button = buttonRes?.let { english.getString(it) }
             launchHome()
             assertNotNull("'$title' is missing from the home screen", findOnHome(title))
             val opened = retryStale { findOnHome(title)?.takeIf { it.isEnabled }?.let { it.click(); true } }
@@ -66,6 +75,30 @@ class ScreensSmokeTest {
             settle()
             assertInApp("leaving '$title'")
         }
+
+        switchLanguages()
+    }
+
+    /** Taps ಕನ್ನಡ, then हिन्दी, checks the home screen really changed language each time, then goes back to English. */
+    private fun switchLanguages() {
+        launchHome()
+        for ((tag, button) in listOf("kn" to "ಕನ್ನಡ", "hi" to "हिन्दी", "en" to "English")) {
+            val expected = inLanguage(tag).getString(R.string.title_tile)
+            assertNotNull("language button '$button' is missing from the home screen", device.findObject(By.text(button)))
+            val tapped = retryStale { device.findObject(By.text(button))?.let { it.click(); true } }
+            assertTrue("could not tap '$button'", tapped == true)
+            val title = device.wait(Until.findObject(By.text(expected)), 15_000)
+            settle()
+            assertInApp("switching to $tag")
+            capture("lang-$tag")
+            assertNotNull("after tapping '$button' the home screen did not show '$expected'", title)
+        }
+    }
+
+    private fun inLanguage(tag: String): Context {
+        val config = Configuration(context.resources.configuration)
+        config.setLocale(Locale.forLanguageTag(tag))
+        return context.createConfigurationContext(config)
     }
 
     private fun launchHome() {
@@ -77,7 +110,7 @@ class ScreensSmokeTest {
             device.executeShellCommand("wm dismiss-keyguard")
             dismissSystemDialogs()
             device.executeShellCommand("am start -W --activity-clear-task -n $pkg/.MainActivity")
-            home = device.wait(Until.findObject(By.text(SCREENS.first().first)), 20_000)
+            home = device.wait(Until.findObject(By.text(english.getString(SCREENS.first().first))), 20_000)
             if (home != null) break
             capture("launch-failed-$attempt")
         }
@@ -91,22 +124,31 @@ class ScreensSmokeTest {
      */
     private fun registerAnrWatcher() {
         device.registerWatcher("anr") {
-            val button = device.findObject(By.res("android", "aerr_wait"))
-                ?: device.findObject(By.res("android", "aerr_close"))
-            button?.click()
-            button != null
+            retryStale {
+                val button = device.findObject(By.res("android", "aerr_wait"))
+                    ?: device.findObject(By.res("android", "aerr_close"))
+                button?.click()
+                button != null
+            } == true
         }
         device.runWatchers()
     }
 
-    /** Answers "Wait" or "Close app" on a system ANR dialog that belongs to another app, so it can't cover ours. */
+    /**
+     * Answers "Wait" or "Close app" on a system ANR dialog that belongs to another app, so it can't
+     * cover ours. The dialog can vanish between finding the button and pressing it, which is fine.
+     */
     private fun dismissSystemDialogs() {
         repeat(3) {
-            val button = device.findObject(By.res("android", "aerr_wait"))
-                ?: device.findObject(By.res("android", "aerr_close"))
-                ?: device.findObject(By.text("Wait"))?.takeIf { it.applicationPackage == "android" }
-                ?: return
-            button.click()
+            try {
+                val button = device.findObject(By.res("android", "aerr_wait"))
+                    ?: device.findObject(By.res("android", "aerr_close"))
+                    ?: device.findObject(By.text("Wait"))?.takeIf { it.applicationPackage == "android" }
+                    ?: return
+                button.click()
+            } catch (e: StaleObjectException) {
+                // The dialog went away by itself.
+            }
             device.waitForIdle(1_000)
         }
     }
@@ -177,16 +219,16 @@ class ScreensSmokeTest {
 
     private companion object {
         /** Home entry, and the button a first-time user would press on that screen. */
-        val SCREENS = listOf(
-            "Tap test" to null,
-            "Floor slope" to "Reading 1",
-            "Ponding test" to "Record dry floor",
-            "Crack width" to "Capture",
-            "Property health" to null,
-            "Move-in vs move-out" to "Start move-out scan",
-            "Evidence vault" to "Seal report",
-            "RERA clock" to "Save details",
-            "Record taps" to null,
+        val SCREENS: List<Pair<Int, Int?>> = listOf(
+            R.string.title_tile to null,
+            R.string.title_slope to R.string.slope_reading_1,
+            R.string.title_ponding to R.string.ponding_record_dry,
+            R.string.title_crack to R.string.crack_capture,
+            R.string.title_timeline to null,
+            R.string.title_tenancy to R.string.tenancy_start_move_out,
+            R.string.title_vault to R.string.vault_seal,
+            R.string.title_rera to R.string.rera_save_details,
+            R.string.title_record_taps to null,
         )
     }
 }
