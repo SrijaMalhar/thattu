@@ -53,7 +53,6 @@
     <string name="title_rera">RERA घड़ी</string>
     <string name="line_rera">बिल्डर के 30 दिनों पर नज़र रखें और नोटिस का मसौदा बनाएँ</string>
     <string name="title_record_taps">ठोक रिकॉर्ड करें</string>
-    <string name="line_record_taps">ठोक मॉडल को सिखाने के लिए ठोस और खोखली ठोक इकट्ठा करें</string>
 
     <string name="tile_intro">हर टाइल को सिक्के से ठोकें। ठोस टाइल खट की आवाज़ करती है; नीचे खाली जगह वाली टाइल छोटे ढोल की तरह गूँजती है।</string>
     <string name="tile_calibrate_heading">1 · कैलिब्रेट करें</string>
@@ -73,6 +72,11 @@
     <string name="tile_stat_centroid">सेंट्रॉइड</string>
     <string name="tile_stat_low_band">1 kHz से नीचे</string>
     <string name="tile_stat_ring">गूँज का समय</string>
+    <string name="why_heading">यह नतीजा क्यों</string>
+    <string name="why_towards_solid">← ठोस की ओर</string>
+    <string name="why_towards_hollow">खोखले की ओर →</string>
+    <string name="why_vs_reference">%1$s, ठोस टाइल %2$s</string>
+    <string name="why_model_note">प्रशिक्षित मॉडल ने स्कोर दिया है। हर संकेत की तुलना देखने के लिए किसी ठोस टाइल पर कैलिब्रेट करें।</string>
     <string name="tile_stat_snr">कमरे के शोर से ऊपर</string>
     <string name="tile_calibrate_first">पहले कैलिब्रेट करें: जिस टाइल के ठोस होने का पक्का पता है, उसे तीन बार ठोकें।</string>
     <string name="tile_retake_message">वह ठोक बहुत धीमी या बहुत तेज़ थी। टाइल %1$s को फिर से ठोकें।</string>

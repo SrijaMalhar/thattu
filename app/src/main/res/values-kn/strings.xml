@@ -53,7 +53,6 @@
     <string name="title_rera">RERA ಗಡಿಯಾರ</string>
     <string name="line_rera">ಬಿಲ್ಡರ್‌ನ 30 ದಿನಗಳನ್ನು ಗಮನಿಸಿ, ನೋಟಿಸ್ ಕರಡು ಮಾಡಿ</string>
     <string name="title_record_taps">ತಟ್ಟುಗಳನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿ</string>
-    <string name="line_record_taps">ತಟ್ಟುವ ಮಾದರಿಗೆ ತರಬೇತಿ ನೀಡಲು ಗಟ್ಟಿ ಮತ್ತು ಟೊಳ್ಳು ತಟ್ಟುಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ</string>
 
     <string name="tile_intro">ಪ್ರತಿ ಟೈಲ್ ಅನ್ನು ನಾಣ್ಯದಿಂದ ತಟ್ಟಿ. ಗಟ್ಟಿ ಟೈಲ್ ಟಕ್ ಎನ್ನುತ್ತದೆ; ಕೆಳಗೆ ಖಾಲಿ ಇರುವ ಟೈಲ್ ಚಿಕ್ಕ ಡೋಲಿನಂತೆ ಗುನುಗುತ್ತದೆ.</string>
     <string name="tile_calibrate_heading">1 · ಕ್ಯಾಲಿಬ್ರೇಟ್ ಮಾಡಿ</string>
@@ -73,6 +72,11 @@
     <string name="tile_stat_centroid">ಸೆಂಟ್ರಾಯ್ಡ್</string>
     <string name="tile_stat_low_band">1 kHz ಗಿಂತ ಕಡಿಮೆ</string>
     <string name="tile_stat_ring">ಗುನುಗುವ ಸಮಯ</string>
+    <string name="why_heading">ಈ ತೀರ್ಪು ಯಾಕೆ</string>
+    <string name="why_towards_solid">← ಗಟ್ಟಿಯ ಕಡೆಗೆ</string>
+    <string name="why_towards_hollow">ಟೊಳ್ಳಿನ ಕಡೆಗೆ →</string>
+    <string name="why_vs_reference">%1$s, ಗಟ್ಟಿ ಟೈಲ್ %2$s</string>
+    <string name="why_model_note">ತರಬೇತಿ ಪಡೆದ ಮಾದರಿ ಅಂಕ ನೀಡಿದೆ. ಪ್ರತಿ ಸೂಚನೆಯನ್ನು ಹೋಲಿಸಿ ನೋಡಲು ಗಟ್ಟಿ ಟೈಲ್ ಮೇಲೆ ಕ್ಯಾಲಿಬ್ರೇಟ್ ಮಾಡಿ.</string>
     <string name="tile_stat_snr">ಕೋಣೆಯ ಶಬ್ದಕ್ಕಿಂತ</string>
     <string name="tile_calibrate_first">ಮೊದಲು ಕ್ಯಾಲಿಬ್ರೇಟ್ ಮಾಡಿ: ಗಟ್ಟಿ ಎಂದು ಖಚಿತವಿರುವ ಟೈಲ್ ಅನ್ನು ಮೂರು ಬಾರಿ ತಟ್ಟಿ.</string>
     <string name="tile_retake_message">ಆ ತಟ್ಟು ತುಂಬಾ ಮೆಲ್ಲಗಿತ್ತು ಅಥವಾ ಅತಿ ಜೋರಾಗಿತ್ತು. ಟೈಲ್ %1$s ಅನ್ನು ಮತ್ತೆ ತಟ್ಟಿ.</string>

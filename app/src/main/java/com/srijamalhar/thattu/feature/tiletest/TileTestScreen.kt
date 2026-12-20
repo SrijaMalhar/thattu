@@ -115,6 +115,7 @@ fun TileTestScreen(onBack: () -> Unit) {
                 VerdictChip(stringResource(verdictLabel(verdict)), verdictColor(verdict))
                 MeterRow(stringResource(R.string.tile_hollow_probability), result.assessment.hollowProbability, Brand.Orange)
                 MeterRow(stringResource(R.string.measurement_confidence), result.assessment.measurementConfidence, Brand.Teal)
+                WhyBars(result.reasons)
                 Waveform(wave, state.lastOnset, verdictColor(verdict))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     StatTile(stringResource(R.string.tile_stat_centroid), "${result.features.centroidHz.toInt()} Hz")

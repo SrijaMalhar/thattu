@@ -63,7 +63,6 @@
     <string name="title_rera">RERA clock</string>
     <string name="line_rera">Track the builder\'s 30 days and draft the notice</string>
     <string name="title_record_taps">Record taps</string>
-    <string name="line_record_taps">Collect labelled solid and hollow taps to train the tap model</string>
 
     <!-- Tap test -->
     <string name="tile_intro">Tap each tile with a coin. A solid tile clicks; a tile over a void rings like a small drum.</string>
@@ -84,6 +83,11 @@
     <string name="tile_stat_centroid">Centroid</string>
     <string name="tile_stat_low_band">Below 1 kHz</string>
     <string name="tile_stat_ring">Ring time</string>
+    <string name="why_heading">Why this verdict</string>
+    <string name="why_towards_solid">← towards solid</string>
+    <string name="why_towards_hollow">towards hollow →</string>
+    <string name="why_vs_reference">%1$s, solid tile %2$s</string>
+    <string name="why_model_note">Scored by the trained model. Calibrate on a solid tile to see each cue against it.</string>
     <string name="tile_stat_snr">Over the room</string>
     <string name="tile_calibrate_first">Calibrate first: tap a tile you know is solid three times.</string>
     <string name="tile_retake_message">That tap was too quiet or clipped. Tap tile %1$s again.</string>

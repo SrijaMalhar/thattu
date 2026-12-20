@@ -8,6 +8,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.core.acoustic.HollowScorer
 import com.srijamalhar.thattu.core.acoustic.SolidReference
+import com.srijamalhar.thattu.core.acoustic.TapReason
 import com.srijamalhar.thattu.core.acoustic.TapAssessment
 import com.srijamalhar.thattu.core.acoustic.TapFeatureExtractor
 import com.srijamalhar.thattu.core.acoustic.TapFeatures
@@ -38,7 +39,8 @@ import kotlinx.coroutines.withContext
 
 val TILE_LABELS = listOf("A", "B", "C").flatMap { row -> (1..3).map { "$row$it" } }
 
-data class TileResult(val assessment: TapAssessment, val features: TapFeatures)
+/** [reasons] are empty when the trained model scored the tap, since it has no calibration to compare against. */
+data class TileResult(val assessment: TapAssessment, val features: TapFeatures, val reasons: List<TapReason> = emptyList())
 
 data class TileTestState(
     val room: String = "Living room",
@@ -128,7 +130,8 @@ class TileTestViewModel(
             return
         }
         val label = current.selected
-        val results = current.results + (label to TileResult(assessment, features))
+        val reasons = scorer?.explain(features).orEmpty()
+        val results = current.results + (label to TileResult(assessment, features, reasons))
         val retake = assessment.verdict == TapVerdict.RETAKE
         val next = if (retake) label else TILE_LABELS.firstOrNull { it !in results } ?: label
         _state.update {
