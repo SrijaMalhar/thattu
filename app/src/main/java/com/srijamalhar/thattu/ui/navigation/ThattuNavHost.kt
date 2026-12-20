@@ -1,6 +1,8 @@
 package com.srijamalhar.thattu.ui.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -10,6 +12,8 @@ import com.srijamalhar.thattu.feature.datacollection.RecordTapsScreen
 import com.srijamalhar.thattu.feature.evidencevault.EvidenceVaultScreen
 import com.srijamalhar.thattu.feature.inspection.HomeScreen
 import com.srijamalhar.thattu.feature.inspection.InspectRoomScreen
+import com.srijamalhar.thattu.feature.onboarding.Onboarding
+import com.srijamalhar.thattu.feature.onboarding.OnboardingScreen
 import com.srijamalhar.thattu.feature.ponding.PondingScreen
 import com.srijamalhar.thattu.feature.propertypassport.TimelineScreen
 import com.srijamalhar.thattu.feature.rera.ReraScreen
@@ -29,11 +33,21 @@ object Routes {
     const val TENANCY = "tenancy"
     const val RECORD_TAPS = "record_taps"
     const val INSPECT = "inspect"
+    const val ONBOARDING = "onboarding"
 }
 
 @Composable
 fun ThattuNavHost(navController: NavHostController = rememberNavController()) {
-    NavHost(navController = navController, startDestination = Routes.HOME) {
+    val context = LocalContext.current
+    val start = remember { if (Onboarding.done(context)) Routes.HOME else Routes.ONBOARDING }
+    NavHost(navController = navController, startDestination = start) {
+        composable(Routes.ONBOARDING) {
+            val leave = { route: String ->
+                navController.navigate(Routes.HOME) { popUpTo(Routes.ONBOARDING) { inclusive = true } }
+                if (route != Routes.HOME) navController.navigate(route)
+            }
+            OnboardingScreen(onInspect = { leave(Routes.INSPECT) }, onHome = { leave(Routes.HOME) })
+        }
         composable(Routes.HOME) { HomeScreen(onOpen = { navController.navigate(it) }) }
         composable(Routes.TILE) { TileTestScreen(onBack = { navController.popBackStack() }) }
         composable(Routes.SLOPE) { SlopeTestScreen(onBack = { navController.popBackStack() }) }

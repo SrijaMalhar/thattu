@@ -67,6 +67,16 @@
     <string name="inspect_another">दूसरे कमरे की जाँच करें</string>
     <string name="inspect_cost">इस जाँच की लागत</string>
     <string name="inspect_cost_note">इस फ़ोन ने मापा: खर्च हुई बैटरी, बैटरी का अधिकतम तापमान, हर टैप का औसत समय। थर्मल स्थिति 6 में से %1$d, न्यूनतम हेडरूम %2$s.</string>
+    <string name="onb_skip">छोड़ें</string>
+    <string name="onb_next">आगे</string>
+    <string name="onb_1_title">आपका फ़ोन, एक घर निरीक्षक</string>
+    <string name="onb_1_body">थट्टु आपकी फ़र्श की टाइलें सुनता है, नाली की ओर ढलान मापता है, कैमरे से दरारें मापता है और देखता है कि पानी कहाँ रुकता है। पहले अपनी भाषा चुनें।</string>
+    <string name="onb_2_title">कुछ भी इस फ़ोन से बाहर नहीं जाता</string>
+    <string name="onb_2_body">माप, फ़ोटो, आवाज़ और साइनिंग की यहीं रहते हैं। हर नतीजा फ़ोन के अंदर की एक की से सील होता है, इसलिए बाद में कोई चुपके से उसे बदल नहीं सकता। रिपोर्ट कब साझा करनी है, यह आप तय करते हैं।</string>
+    <string name="onb_3_title">एक ठोस टाइल से शुरू करें</string>
+    <string name="onb_3_body">हर फ़र्श अलग तरह से गूँजता है। टिक्की पहले आपसे एक ठोस टाइल को तीन बार ठोकने को कहता है, ताकि बाकी टाइलों को परखने से पहले वह आपका फ़र्श समझ ले।</string>
+    <string name="onb_start">मेरे पहले कमरे की जाँच करें</string>
+    <string name="onb_home">होम पर जाएँ</string>
     <string name="title_tile">ठोक जाँच</string>
     <string name="line_tile">आवाज़ से खोखली टाइलें ढूँढें और उन्हें नक्शे पर रंगें</string>
     <string name="title_slope">फ़र्श की ढलान</string>

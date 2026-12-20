@@ -51,6 +51,7 @@ class ScreensSmokeTest {
     @Test
     fun everyScreenOpensWithoutCrashing() {
         registerAnrWatcher()
+        walkOnboarding()
         launchHome()
         capture("00-home")
 
@@ -106,6 +107,33 @@ class ScreensSmokeTest {
         device.pressBack()
         settle()
         assertInApp("leaving the tap recorder")
+    }
+
+    /**
+     * A fresh install opens on the three onboarding screens. Walk them with Next, check each page has
+     * its title, and leave through "Go to home", which must not show onboarding again.
+     */
+    private fun walkOnboarding() {
+        context.getSharedPreferences("thattu_onboarding", Context.MODE_PRIVATE).edit().clear().commit()
+        device.wakeUp()
+        device.executeShellCommand("wm dismiss-keyguard")
+        dismissSystemDialogs()
+        device.executeShellCommand("am start -W --activity-clear-task -n $pkg/.MainActivity")
+        for ((i, titleRes) in listOf(R.string.onb_1_title, R.string.onb_2_title, R.string.onb_3_title).withIndex()) {
+            val title = english.getString(titleRes)
+            assertNotNull("onboarding page ${i + 1} ('$title') did not appear", device.wait(Until.findObject(By.text(title)), 20_000))
+            capture("onboarding-${i + 1}")
+            if (i < 2) {
+                val next = retryStale { device.findObject(By.text(english.getString(R.string.onb_next)))?.let { it.click(); true } }
+                assertTrue("could not press Next on onboarding page ${i + 1}", next == true)
+                settle()
+                assertInApp("onboarding page ${i + 1}")
+            }
+        }
+        val home = retryStale { device.findObject(By.text(english.getString(R.string.onb_home)))?.let { it.click(); true } }
+        assertTrue("could not leave onboarding", home == true)
+        settle()
+        assertInApp("leaving onboarding")
     }
 
     /** Taps ಕನ್ನಡ, then हिन्दी, checks the home screen really changed language each time, then goes back to English. */

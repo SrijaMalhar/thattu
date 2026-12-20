@@ -77,6 +77,16 @@
     <string name="inspect_another">Inspect another room</string>
     <string name="inspect_cost">Cost of this inspection</string>
     <string name="inspect_cost_note">Measured by this phone: battery drawn, peak battery temperature, median time per tap. Thermal status %1$d of 6, lowest headroom %2$s.</string>
+    <string name="onb_skip">Skip</string>
+    <string name="onb_next">Next</string>
+    <string name="onb_1_title">Your phone, a home inspector</string>
+    <string name="onb_1_body">Thattu listens to your floor tiles, measures the slope to the drain, sizes cracks with the camera and checks where water ponds. Pick your language first.</string>
+    <string name="onb_2_title">Nothing leaves this phone</string>
+    <string name="onb_2_body">Measurements, photos, sound and the signing key stay here. Every finding is sealed by a key inside the phone, so nobody can quietly change it later. You decide when to share a report.</string>
+    <string name="onb_3_title">Start on a solid tile</string>
+    <string name="onb_3_body">Every floor rings differently. Tikki first asks you to tap a tile you know is solid three times, so it learns your floor before it judges the others.</string>
+    <string name="onb_start">Inspect my first room</string>
+    <string name="onb_home">Go to home</string>
     <string name="title_tile">Tap test</string>
     <string name="line_tile">Find hollow tiles by sound and paint them on a map</string>
     <string name="title_slope">Floor slope</string>
