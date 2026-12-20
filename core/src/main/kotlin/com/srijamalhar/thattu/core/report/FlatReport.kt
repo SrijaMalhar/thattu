@@ -11,6 +11,7 @@ import com.srijamalhar.thattu.core.inspection.Severity
 import com.srijamalhar.thattu.core.rera.FlatDetails
 import java.time.ZoneOffset
 import java.util.Locale
+import kotlin.math.roundToInt
 
 /**
  * One flat report (spec item A2): the whole snag list, worst first, room by room, with the seal and the
@@ -131,7 +132,7 @@ data class FlatReport(
         fun reading(r: EvidenceRecord): String {
             val m = r.measurement ?: return "-"
             return when (m.unit) {
-                "p_hollow" -> "${(m.value * 100).toInt()}% likely hollow"
+                "p_hollow" -> "${(m.value * 100).roundToInt()}% likely hollow"
                 "ponds" -> if (m.value >= 0.5) "water ponds away from the drain" else "water reaches the drain"
                 "mm" -> String.format(Locale.ROOT, "%.1f mm wide", m.value)
                 "mm/m" -> if (m.value >= 0) String.format(Locale.ROOT, "falls %.1f mm/m to the drain", m.value)
