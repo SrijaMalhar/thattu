@@ -173,4 +173,3 @@ private class Pen(private val doc: PdfDocument) {
         typeface = if (bold) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
     }
 }
-}
