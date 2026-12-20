@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    हिन्दी (Hindi). Machine-assisted first draft: a native speaker must proofread before release.
+    Keys and placeholders must match values/strings.xml; StringResourcesTest checks this.
+-->
+<resources>
+    <string name="app_name">Thattu</string>
+    <string name="tagline">ठोकें। साबित करें। ठीक कराएँ।</string>
+    <string name="reminder_channel">RERA मरम्मत की समय-सीमाएँ</string>
+
+    <string name="language_label">भाषा</string>
+
+    <string name="back">← वापस</string>
+    <string name="clear">साफ़ करें</string>
+    <string name="share">शेयर करें</string>
+    <string name="stop">रोकें</string>
+    <string name="save_to_evidence">सबूत में सहेजें</string>
+    <string name="saved_to_evidence">सबूत में सहेजा गया</string>
+    <string name="measurement_confidence">माप पर भरोसा</string>
+    <string name="percent_confident">%1$d%% भरोसा</string>
+    <string name="percent_hollow">%1$d%% खोखला</string>
+    <string name="camera_rationale">इस जाँच के लिए Thattu को कैमरा चाहिए। फ़ोटो इसी फ़ोन में रहती हैं।</string>
+    <string name="camera_allow">कैमरा की अनुमति दें</string>
+    <string name="camera_none">इस डिवाइस में कोई कैमरा नहीं मिला।</string>
+    <string name="camera_unavailable">कैमरा उपलब्ध नहीं: %1$s</string>
+    <string name="camera_no_frame">कैमरे ने अभी तक कोई फ़्रेम नहीं भेजा है।</string>
+    <string name="mic_unavailable">माइक्रोफ़ोन उपलब्ध नहीं: %1$s</string>
+
+    <string name="room_living">बैठक</string>
+    <string name="room_kitchen">रसोई</string>
+    <string name="room_bedroom">शयनकक्ष</string>
+    <string name="room_bathroom">बाथरूम</string>
+    <string name="room_balcony">बालकनी</string>
+
+    <string name="home_mascot">टिक्की छिपकली</string>
+    <string name="home_intro">आपका फ़ोन एक घर निरीक्षक बन जाता है जो सुनता है कि दीवारों के पीछे क्या है। सब कुछ इसी फ़ोन पर चलता है।</string>
+    <string name="title_tile">ठोक जाँच</string>
+    <string name="line_tile">आवाज़ से खोखली टाइलें ढूँढें और उन्हें नक्शे पर रंगें</string>
+    <string name="title_slope">फ़र्श की ढलान</string>
+    <string name="line_slope">जाँचें कि बाथरूम और बालकनी का फ़र्श नाली की ओर ढलता है</string>
+    <string name="title_ponding">पानी जमाव जाँच</string>
+    <string name="line_ponding">पानी डालें और देखें कि वह नाली तक पहुँचता है या नहीं</string>
+    <string name="title_crack">दरार की चौड़ाई</string>
+    <string name="line_crack">सिक्के या स्केल से तुलना करके दरार को मिलीमीटर में नापें</string>
+    <string name="title_timeline">संपत्ति की सेहत</string>
+    <string name="line_timeline">समय के साथ दोबारा स्कैन: मरम्मत, बढ़ती दरारें, नए दोष</string>
+    <string name="title_tenancy">आते समय बनाम जाते समय</string>
+    <string name="line_tenancy">साबित करें कि कौन सा नुकसान पहले से था, और अपनी जमा राशि बचाएँ</string>
+    <string name="title_vault">सबूत तिजोरी</string>
+    <string name="line_vault">हर नतीजा हैश-शृंखला में जुड़ा और QR कोड से मुहरबंद</string>
+    <string name="title_rera">RERA घड़ी</string>
+    <string name="line_rera">बिल्डर के 30 दिनों पर नज़र रखें और नोटिस का मसौदा बनाएँ</string>
+    <string name="title_record_taps">ठोक रिकॉर्ड करें</string>
+    <string name="line_record_taps">ठोक मॉडल को सिखाने के लिए ठोस और खोखली ठोक इकट्ठा करें</string>
+
+    <string name="tile_intro">हर टाइल को सिक्के से ठोकें। ठोस टाइल खट की आवाज़ करती है; नीचे खाली जगह वाली टाइल छोटे ढोल की तरह गूँजती है।</string>
+    <string name="tile_calibrate_heading">1 · कैलिब्रेट करें</string>
+    <string name="tile_calibrate_model">एक प्रशिक्षित मॉडल ठोक को आँक रहा है। ठोस टाइल पर कैलिब्रेट करने से इसी फ़र्श का अपना आधार इस्तेमाल होगा।</string>
+    <string name="tile_calibrate_hint">जिस टाइल के ठोस होने का पक्का पता है, उसे तीन बार ठोकें। हर फ़र्श अलग तरह से गूँजता है।</string>
+    <string name="tile_calibrate">कैलिब्रेट</string>
+    <string name="tile_recalibrate">फिर से कैलिब्रेट</string>
+    <string name="tile_heard_of">3 में से %1$d सुनी गईं</string>
+    <string name="tile_calibrated">कैलिब्रेट हो गया</string>
+    <string name="tile_tap_heading">2 · फ़र्श ठोकें</string>
+    <string name="tile_tap_hint">एक टाइल चुनें, फिर उसे ठोकें। चुनाव अपने आप अगली टाइल पर चला जाता है।</string>
+    <string name="tile_start_listening">सुनना शुरू करें</string>
+    <string name="tile_stop_listening">सुनना बंद करें</string>
+    <string name="tile_listening">सुन रहा है</string>
+    <string name="tile_last_tap">आख़िरी ठोक · टाइल %1$s</string>
+    <string name="tile_hollow_probability">खोखला होने की संभावना</string>
+    <string name="tile_stat_centroid">सेंट्रॉइड</string>
+    <string name="tile_stat_low_band">1 kHz से नीचे</string>
+    <string name="tile_stat_ring">गूँज का समय</string>
+    <string name="tile_stat_snr">कमरे के शोर से ऊपर</string>
+    <string name="tile_calibrate_first">पहले कैलिब्रेट करें: जिस टाइल के ठोस होने का पक्का पता है, उसे तीन बार ठोकें।</string>
+    <string name="tile_retake_message">वह ठोक बहुत धीमी या बहुत तेज़ थी। टाइल %1$s को फिर से ठोकें।</string>
+    <string name="verdict_solid">ठोस</string>
+    <string name="verdict_uncertain">अनिश्चित</string>
+    <string name="verdict_hollow">खोखला</string>
+    <string name="verdict_retake">फिर से ठोकें</string>
+
+    <string name="slope_intro">फ़ोन को सपाट रखें और उसका ऊपरी किनारा नाली की ओर हो। एक रीडिंग लें, फ़ोन को उसी जगह 180° घुमाएँ, और दूसरी रीडिंग लें। घुमाने से सेंसर की अपनी गलती कट जाती है।</string>
+    <string name="slope_no_sensor">इस फ़ोन में गुरुत्व सेंसर नहीं है।</string>
+    <string name="slope_live">अभी: समतल से %1$s°</string>
+    <string name="slope_reading_1">रीडिंग 1</string>
+    <string name="slope_reading_2">180° घुमाएँ · रीडिंग 2</string>
+    <string name="slope_done">हो गया</string>
+    <string name="slope_hold_still">स्थिर रखें…</string>
+    <string name="slope_start_over">फिर से शुरू करें</string>
+    <string name="slope_fall">%1$s मिमी प्रति मीटर</string>
+    <string name="slope_detail">झुकाव %1$s° · नाली की ओर %2$s मिमी/मी</string>
+    <string name="slope_drains">पानी बह जाता है</string>
+    <string name="slope_too_flat">पानी बहने के लिए बहुत सपाट</string>
+    <string name="slope_falls_away">नाली से उलटी ओर ढलता है</string>
+    <string name="slope_naive">180° घुमाए बिना फ़ोन %1$s मिमी/मी दिखाता।</string>
+    <string name="slope_no_readings">सेंसर से कोई रीडिंग नहीं आई। फ़ोन को स्थिर रखें और फिर से कोशिश करें।</string>
+    <string name="slope_sensor_stopped">सेंसर रुक गया: %1$s</string>
+
+    <string name="ponding_intro">फ़ोन को फ़र्श के ऊपर इस तरह पकड़ें कि क्रॉसहेयर नाली पर हो। सूखे फ़र्श को रिकॉर्ड करें, फिर एक मग पानी डालें और स्थिर रहें।</string>
+    <string name="ponding_wet_area">गीला हिस्सा</string>
+    <string name="ponding_record_dry">सूखा फ़र्श रिकॉर्ड करें</string>
+    <string name="ponding_test_again">फिर से जाँचें</string>
+    <string name="ponding_pour_now">अब एक मग पानी डालें और फ़ोन को स्थिर रखें।</string>
+    <string name="ponding_spreading">पानी अभी फैल रहा है…</string>
+    <string name="ponding_reaches">पानी नाली तक पहुँचता है</string>
+    <string name="ponding_pools">पानी नाली से दूर जमा होता है</string>
+    <string name="ponding_wet_fraction">दृश्य का %1$d%% गीला है</string>
+    <string name="ponding_flow">पानी फ़्रेम के ऊपर से %1$d° की ओर बढ़ा</string>
+    <string name="ponding_confidence">माप पर %1$d%% भरोसा · %2$d फ़्रेम</string>
+
+    <string name="crack_intro">दरार के पास सिक्का या स्केल रखें, दोनों से फ़्रेम भरें, और फ़ोटो लें। फिर तुलना वाली चीज़ के दोनों सिरों पर टैप करें।</string>
+    <string name="crack_capture">फ़ोटो लें</string>
+    <string name="crack_captured_wall">ली गई दीवार की फ़ोटो</string>
+    <string name="crack_detected">पहचानी गई दरार</string>
+    <string name="crack_reference_length">तुलना की लंबाई (मिमी)</string>
+    <string name="crack_measure">नापें</string>
+    <string name="crack_measuring">नाप रहा है…</string>
+    <string name="crack_retake">फिर से लें</string>
+    <string name="crack_widest">सबसे चौड़ी जगह पर %1$s मिमी</string>
+    <string name="crack_show_engineer">%1$s: स्ट्रक्चरल इंजीनियर को दिखाएँ</string>
+    <string name="crack_typical_width">आम चौड़ाई</string>
+    <string name="crack_length">लंबाई</string>
+    <string name="crack_measurement">माप</string>
+    <string name="crack_where">यह कहाँ है?</string>
+    <string name="crack_tap_reference">तुलना वाली चीज़ के दोनों सिरों पर टैप करें और उसकी लंबाई मिलीमीटर में डालें।</string>
+    <string name="crack_reference_too_close">तुलना के दोनों बिंदु बहुत पास हैं।</string>
+    <string name="crack_not_found">कोई दरार नहीं मिली। पास जाएँ, या दीवार पर बगल से रोशनी डालें।</string>
+    <string name="crack_hairline">बाल जितनी</string>
+    <string name="crack_fine">महीन</string>
+    <string name="crack_slight">हल्की</string>
+    <string name="crack_moderate">मध्यम</string>
+    <string name="crack_severe">गंभीर</string>
+    <string name="crack_very_severe">बहुत गंभीर</string>
+
+    <string name="timeline_intro">आपकी जाँची हर जगह, सबसे पुरानी रीडिंग पहले। मरम्मत टिकी या दरार बढ़ रही है, यह देखने के लिए उस जगह को दोबारा स्कैन करें।</string>
+    <string name="timeline_empty">अभी तक कुछ दर्ज नहीं हुआ।</string>
+    <string name="change_new_defect">नया दोष</string>
+    <string name="change_worsened">बिगड़ रहा है</string>
+    <string name="change_still_defective">अब भी दोष है</string>
+    <string name="change_fixed">मरम्मत की पुष्टि हुई</string>
+    <string name="change_ok">ठीक है</string>
+    <string name="reading_pools">पानी जमता है</string>
+    <string name="reading_drains">पानी बह जाता है</string>
+    <string name="reading_not_recorded">दर्ज नहीं</string>
+
+    <string name="tenancy_intro">घर में आते समय और जाते समय फ़्लैट को स्कैन करें। जो नुकसान आते समय के स्कैन में पहले से था, उसका पैसा आपको नहीं देना है, और हस्ताक्षरित रिकॉर्ड इसे साबित करते हैं।</string>
+    <string name="tenancy_move_in_heading">आते समय का स्कैन</string>
+    <plurals name="tenancy_move_in_count">
+        <item quantity="one">अब तक %1$d रिकॉर्ड। हर कमरे में जाँच करें, फिर जिस दिन घर छोड़ें उस दिन यहाँ लौटें।</item>
+        <item quantity="other">अब तक %1$d रिकॉर्ड। हर कमरे में जाँच करें, फिर जिस दिन घर छोड़ें उस दिन यहाँ लौटें।</item>
+    </plurals>
+    <string name="tenancy_start_move_out">जाते समय का स्कैन शुरू करें</string>
+    <string name="tenancy_move_out_since">%1$s से जाते समय का स्कैन</string>
+    <string name="tenancy_counts">आते समय के रिकॉर्ड: %1$d · जाते समय के रिकॉर्ड: %2$d। उन्हीं जगहों को उन्हीं कमरे और जगह के नामों से दोबारा जाँचें।</string>
+    <string name="tenancy_back_to_move_in">आते समय के स्कैन पर लौटें</string>
+    <string name="tenancy_no_defects">जाते समय कोई दोष नहीं</string>
+    <string name="tenancy_no_defects_detail">जाते समय के स्कैन में कुछ भी दोष की सीमा से ऊपर नहीं है।</string>
+    <string name="tenancy_chargeable">किराएदारी के दौरान दिखा या बढ़ा</string>
+    <string name="tenancy_pre_existing_heading">आते समय पहले से मौजूद</string>
+    <string name="tenancy_new">किराएदारी के दौरान नया</string>
+    <string name="tenancy_worsened">आते समय से ज़्यादा ख़राब</string>
+    <string name="tenancy_pre_existing">पहले से मौजूद</string>
+    <string name="tenancy_move_in_value">आते समय: %1$s</string>
+    <string name="tenancy_move_out_value">जाते समय: %1$s, %2$s को</string>
+
+    <string name="vault_intro">हर नतीजे में उससे पिछले नतीजे का SHA-256 हैश होता है। मुहर लगाने पर आख़िरी हैश पर इस फ़ोन के सुरक्षित हार्डवेयर में बंद कुंजी से हस्ताक्षर होता है।</string>
+    <string name="vault_seal">रिपोर्ट पर मुहर लगाएँ</string>
+    <plurals name="vault_chain_intact">
+        <item quantity="one">शृंखला सही-सलामत · %1$d रिकॉर्ड</item>
+        <item quantity="other">शृंखला सही-सलामत · %1$d रिकॉर्ड</item>
+    </plurals>
+    <string name="vault_chain_broken">शृंखला टूटी हुई है</string>
+    <string name="vault_clock_changed">जाँच के दौरान घड़ी बदली गई</string>
+    <string name="duration_days">%1$d दिन</string>
+    <string name="duration_hours">%1$d घंटे</string>
+    <string name="duration_minutes">%1$d मिनट</string>
+    <string name="vault_steps_back">रिकॉर्ड %1$d (%2$s) अपने पहले के रिकॉर्ड से %3$s पहले का है।</string>
+    <string name="vault_in_future">रिकॉर्ड %1$d (%2$s) %3$s भविष्य में है।</string>
+    <string name="vault_wrong_at_anchor">रिकॉर्ड %1$d (%2$s) दिखाता है कि फ़ोन की घड़ी भरोसेमंद समय से %3$s अलग थी।</string>
+    <string name="vault_check_clock">घड़ी जाँचें</string>
+    <string name="vault_clock_within">पिछली जाँच में फ़ोन की घड़ी भरोसेमंद समय से %1$s सेकंड के भीतर थी।</string>
+    <string name="vault_clock_ahead">पिछली जाँच में फ़ोन की घड़ी भरोसेमंद समय से %1$s सेकंड आगे थी।</string>
+    <string name="vault_clock_behind">पिछली जाँच में फ़ोन की घड़ी भरोसेमंद समय से %1$s सेकंड पीछे थी।</string>
+    <string name="vault_no_trusted_time">अभी इस फ़ोन पर नेटवर्क या उपग्रह का समय उपलब्ध नहीं है। इंटरनेट से जुड़ें और फिर से कोशिश करें।</string>
+    <string name="vault_clock_checked">घड़ी को %1$s से जाँचा गया।</string>
+    <string name="time_source_network">नेटवर्क समय</string>
+    <string name="time_source_satellite">उपग्रह समय</string>
+    <string name="vault_could_not_seal">मुहर नहीं लग सकी: %1$s</string>
+    <string name="vault_signature_verified">हस्ताक्षर की पुष्टि हुई · कुंजी %1$s में</string>
+    <string name="vault_signature_mismatch">हस्ताक्षर मेल नहीं खाता</string>
+    <string name="vault_share_report_file">रिपोर्ट फ़ाइल शेयर करें</string>
+    <string name="vault_share_report">रिपोर्ट शेयर करें</string>
+    <string name="vault_verify_hint">कोई भी इसे अपने ब्राउज़र में srijamalhar.github.io/thattu/verify.html पर जाँच सकता है।</string>
+    <string name="vault_attestation_heading">कुंजी सत्यापन</string>
+    <string name="vault_attested">मुहर कुंजी को Google ने सत्यापित किया · %1$s</string>
+    <string name="vault_not_attested">मुहर कुंजी सत्यापित नहीं है</string>
+    <string name="boot_verified_locked">फ़ोन निर्माता के हस्ताक्षरित सॉफ़्टवेयर से, लॉक बूटलोडर के साथ चालू हुआ।</string>
+    <string name="boot_verified">फ़ोन निर्माता के हस्ताक्षरित सॉफ़्टवेयर से चालू हुआ।</string>
+    <string name="boot_modified">फ़ोन बदले हुए सिस्टम सॉफ़्टवेयर पर चल रहा है, इसलिए समीक्षक इसकी रीडिंग पर कम भरोसा कर सकते हैं।</string>
+    <string name="boot_failed">फ़ोन की बूट जाँच विफल रही।</string>
+    <string name="boot_unknown">फ़ोन ने नहीं बताया कि वह कैसे चालू हुआ।</string>
+    <string name="vault_share_certificates">प्रमाणपत्र शेयर करें</string>
+    <string name="vault_share_attestation">सत्यापन प्रमाणपत्र शेयर करें</string>
+    <string name="vault_empty">अभी कोई नतीजा नहीं। ठोक जाँच या ढलान जाँच करें।</string>
+
+    <string name="rera_intro">धारा 14(3): कब्ज़े के पाँच साल के भीतर बताए गए दोषों को बिल्डर को 30 दिनों में मुफ़्त ठीक करना होगा।</string>
+    <string name="rera_your_flat">आपका फ़्लैट</string>
+    <string name="rera_your_name">आपका नाम</string>
+    <string name="rera_flat_number">फ़्लैट नंबर</string>
+    <string name="rera_project">प्रोजेक्ट</string>
+    <string name="rera_registration">RERA पंजीकरण</string>
+    <string name="rera_builder">बिल्डर</string>
+    <string name="rera_save_details">विवरण सहेजें</string>
+    <string name="rera_serve_heading">नोटिस भेजें</string>
+    <string name="rera_possession_date">कब्ज़े की तारीख़ (yyyy-mm-dd)</string>
+    <string name="rera_notice_date">नोटिस की तारीख़ (yyyy-mm-dd)</string>
+    <string name="rera_start_clock">30 दिन की घड़ी शुरू करें</string>
+    <plurals name="rera_days_left">
+        <item quantity="one">बिल्डर के पास %1$d दिन बचा है</item>
+        <item quantity="other">बिल्डर के पास %1$d दिन बचे हैं</item>
+    </plurals>
+    <plurals name="rera_days_past">
+        <item quantity="one">समय-सीमा को %1$d दिन बीत गया</item>
+        <item quantity="other">समय-सीमा को %1$d दिन बीत गए</item>
+    </plurals>
+    <string name="rera_repair_due">मरम्मत की अंतिम तारीख़ %1$s</string>
+    <string name="stage_outside">5 साल की अवधि से बाहर</string>
+    <string name="stage_awaiting">बिल्डर के पास अभी समय है</string>
+    <string name="stage_rescan_due">दोबारा स्कैन बाकी</string>
+    <string name="stage_escalate">K-RERA में शिकायत करें</string>
+    <string name="rera_rescan_fixed">दोबारा स्कैन: ठीक हो गया</string>
+    <string name="rera_rescan_still_there">दोबारा स्कैन: अब भी है</string>
+    <string name="rera_letter_notice">दोष नोटिस</string>
+    <string name="rera_letter_complaint">K-RERA को शिकायत का मसौदा</string>
+    <string name="rera_error_possession">कब्ज़े की तारीख़ yyyy-mm-dd रूप में डालें।</string>
+    <string name="rera_error_notice">नोटिस की तारीख़ yyyy-mm-dd रूप में डालें।</string>
+    <string name="rera_error_order">कब्ज़े से पहले नोटिस नहीं भेजा जा सकता।</string>
+    <string name="rera_notify_title">बिल्डर के 30 दिन पूरे हो गए</string>
+    <string name="rera_notify_text">मरम्मत की अंतिम तारीख़ %1$s थी। Thattu में दोषों को दोबारा स्कैन करें।</string>
+
+    <string name="taps_intro">असली ठोक डेटासेट बनाएँ। हर रिकॉर्डिंग में एक टाइल: फ़ोन को उससे 10 से 20 सेमी ऊपर, माइक्रोफ़ोन वाला हिस्सा नीचे रखकर पकड़ें, और ₹5 के सिक्के के किनारे से लगभग एक-एक सेकंड के अंतर पर 5 से 10 बार ठोकें।</string>
+    <string name="taps_no_raw_audio">इस फ़ोन में कच्चा ऑडियो स्रोत नहीं है, इसलिए शोर दबाने की सुविधा ठोक की आवाज़ को नरम कर सकती है। इनसे मॉडल सिखाएँ तो यह बात दर्ज करें।</string>
+    <string name="taps_this_tile">यह टाइल</string>
+    <string name="label_solid">ठोस</string>
+    <string name="label_hollow">खोखली</string>
+    <string name="taps_label_rule">टाइल को खोखला तभी बताएँ जब सिक्के की ठोक और दूसरा सुनने वाला दोनों सहमत हों, या वह आपकी बनाई खाली जगह के ऊपर हो।</string>
+    <string name="taps_floor_type">फ़र्श का प्रकार (विट्रिफ़ाइड, सिरेमिक, ग्रेनाइट…)</string>
+    <string name="taps_room">कमरा</string>
+    <string name="taps_tile">टाइल (जैसे B3)</string>
+    <string name="taps_note">नोट (पंखा चालू, ट्रैफ़िक…)</string>
+    <string name="taps_counter">%1$d ठोक · %2$d सेकंड</string>
+    <string name="taps_stop_and_save">रोकें और सहेजें</string>
+    <string name="taps_discard">हटाएँ</string>
+    <string name="taps_start">रिकॉर्डिंग शुरू करें</string>
+    <string name="taps_dataset">डेटासेट</string>
+    <string name="taps_solid_progress">ठोस · %2$d में से %1$d</string>
+    <string name="taps_hollow_progress">खोखली · %2$d में से %1$d</string>
+    <string name="taps_floor_types">फ़र्श के प्रकार: %1$s (%2$d चाहिए)</string>
+    <string name="taps_none_yet">अभी कोई नहीं</string>
+    <string name="taps_enough">सिखाने के लिए काफ़ी</string>
+    <string name="taps_holdout">अंतिम जाँच के लिए ऐसी इमारत की कुछ रिकॉर्डिंग अलग रखें जिसे मॉडल ने कभी नहीं देखा।</string>
+    <string name="taps_share_dataset">डेटासेट शेयर करें</string>
+    <string name="taps_share_chooser">ठोक डेटासेट शेयर करें</string>
+    <string name="taps_delete_last">आख़िरी हटाएँ</string>
+    <string name="taps_train_command">ml/ में अनज़िप करें और चलाएँ: %1$s</string>
+    <plurals name="taps_next_floor_types">
+        <item quantity="one">%1$d और फ़र्श के प्रकार पर रिकॉर्ड करें।</item>
+        <item quantity="other">%1$d और फ़र्श के प्रकारों पर रिकॉर्ड करें।</item>
+    </plurals>
+    <plurals name="taps_next_solid">
+        <item quantity="one">%1$d और ठोस टाइल रिकॉर्ड करें।</item>
+        <item quantity="other">%1$d और ठोस टाइलें रिकॉर्ड करें।</item>
+    </plurals>
+    <plurals name="taps_next_hollow">
+        <item quantity="one">%1$d और खोखली टाइल रिकॉर्ड करें।</item>
+        <item quantity="other">%1$d और खोखली टाइलें रिकॉर्ड करें।</item>
+    </plurals>
+    <string name="taps_discarded">रिकॉर्डिंग हटा दी गई।</string>
+    <string name="taps_deleted">%1$s हटाया गया।</string>
+    <string name="taps_too_few">सिर्फ़ %1$d ठोक सुनाई दी। लगभग एक-एक सेकंड के अंतर पर %2$d से 10 बार ठोकें, और फिर से रिकॉर्ड करें।</string>
+    <string name="taps_saved">%1$s को %2$d ठोक के साथ सहेजा गया।</string>
+</resources>
