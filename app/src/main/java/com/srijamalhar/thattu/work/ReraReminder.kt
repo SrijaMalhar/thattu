@@ -19,6 +19,7 @@ import androidx.work.WorkerParameters
 import androidx.work.workDataOf
 import com.srijamalhar.thattu.MainActivity
 import com.srijamalhar.thattu.R
+import com.srijamalhar.thattu.ui.locale.AppLocales
 import java.time.Duration
 import java.time.LocalDate
 import java.time.LocalTime
@@ -42,10 +43,12 @@ class ReraReminderWorker(context: Context, params: WorkerParameters) : Coroutine
             Intent(applicationContext, MainActivity::class.java),
             PendingIntent.FLAG_IMMUTABLE,
         )
+        // Older phones keep the in-app language in our own preference, so apply it here too.
+        val words = AppLocales.wrap(applicationContext)
         val notification = NotificationCompat.Builder(applicationContext, ReraReminders.CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_launcher_foreground)
-            .setContentTitle("The builder's 30 days are up")
-            .setContentText("The repair was due on $due. Re-scan the defects in Thattu.")
+            .setContentTitle(words.getString(R.string.rera_notify_title))
+            .setContentText(words.getString(R.string.rera_notify_text, due))
             .setContentIntent(open)
             .setAutoCancel(true)
             .build()
@@ -65,7 +68,7 @@ object ReraReminders {
     fun createChannel(context: Context) {
         val channel = NotificationChannel(
             CHANNEL_ID,
-            context.getString(R.string.reminder_channel),
+            AppLocales.wrap(context).getString(R.string.reminder_channel),
             NotificationManager.IMPORTANCE_DEFAULT,
         )
         context.getSystemService(NotificationManager::class.java)?.createNotificationChannel(channel)

@@ -1,12 +1,13 @@
 package com.srijamalhar.thattu.feature.crackcapture
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -25,11 +26,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.srijamalhar.thattu.R
+import com.srijamalhar.thattu.core.vision.CrackCategory
 import com.srijamalhar.thattu.platform.camera.CameraFrames
 import com.srijamalhar.thattu.ui.appContainer
+import com.srijamalhar.thattu.ui.asString
 import com.srijamalhar.thattu.ui.components.MutedText
 import com.srijamalhar.thattu.ui.components.ScreenFrame
 import com.srijamalhar.thattu.ui.components.SectionCard
@@ -48,8 +53,8 @@ fun CrackScreen(onBack: () -> Unit) {
     val vm: CrackViewModel = viewModel(factory = CrackViewModel.factory(appContainer()))
     val state by vm.state.collectAsStateWithLifecycle()
 
-    ScreenFrame("Crack width", onBack) {
-        MutedText("Put a coin or ruler beside the crack, fill the frame with both, and capture. Then tap the two ends of the reference.")
+    ScreenFrame(stringResource(R.string.title_crack), onBack) {
+        MutedText(stringResource(R.string.crack_intro))
         WithCameraPermission {
             val image = state.captured
             if (image == null) {
@@ -58,7 +63,7 @@ fun CrackScreen(onBack: () -> Unit) {
                     maxWidth = 960,
                     onFrame = vm::onFrame,
                 )
-                Button(onClick = vm::capture) { Text("Capture") }
+                Button(onClick = vm::capture) { Text(stringResource(R.string.crack_capture)) }
             } else {
                 val bitmap = remember(image) { image.toImageBitmap() }
                 val overlay = remember(state.mask) { state.mask?.toOverlay(0xB3EF4444.toInt()) }
@@ -73,8 +78,8 @@ fun CrackScreen(onBack: () -> Unit) {
                             }
                         },
                 ) {
-                    Image(bitmap, "Captured wall", Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
-                    overlay?.let { Image(it, "Detected crack", Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds) }
+                    Image(bitmap, stringResource(R.string.crack_captured_wall), Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds)
+                    overlay?.let { Image(it, stringResource(R.string.crack_detected), Modifier.fillMaxSize(), contentScale = ContentScale.FillBounds) }
                     Canvas(Modifier.fillMaxSize()) {
                         val sx = size.width / image.width
                         val sy = size.height / image.height
@@ -84,32 +89,43 @@ fun CrackScreen(onBack: () -> Unit) {
                     }
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(state.refMm, vm::setRefMm, label = { Text("Reference length (mm)") }, singleLine = true, modifier = Modifier.weight(1f))
+                    OutlinedTextField(state.refMm, vm::setRefMm, label = { Text(stringResource(R.string.crack_reference_length)) }, singleLine = true, modifier = Modifier.weight(1f))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = vm::measure, enabled = !state.busy) { Text(if (state.busy) "Measuring…" else "Measure") }
-                    OutlinedButton(onClick = vm::retake) { Text("Retake") }
+                    Button(onClick = vm::measure, enabled = !state.busy) { Text(stringResource(if (state.busy) R.string.crack_measuring else R.string.crack_measure)) }
+                    OutlinedButton(onClick = vm::retake) { Text(stringResource(R.string.crack_retake)) }
                 }
             }
         }
-        state.message?.let { Text(it, color = Verdict.Warn) }
+        state.message?.let { Text(it.asString(), color = Verdict.Warn) }
 
         state.result?.let { m ->
             SectionCard {
-                Text("%.2f mm at its widest".format(Locale.ROOT, m.maxWidthMm), style = MaterialTheme.typography.headlineSmall)
+                Text(stringResource(R.string.crack_widest, "%.2f".format(Locale.ROOT, m.maxWidthMm)), style = MaterialTheme.typography.headlineSmall)
                 if (m.category.needsEngineer) {
-                    VerdictChip("${m.category.label}: show a structural engineer", Verdict.Bad, onColor = Brand.Ink)
+                    VerdictChip(stringResource(R.string.crack_show_engineer, stringResource(categoryLabel(m.category))), Verdict.Bad, onColor = Brand.Ink)
                 } else {
-                    VerdictChip(m.category.label, if (m.category.ordinal >= 2) Verdict.Warn else Verdict.Good)
+                    VerdictChip(stringResource(categoryLabel(m.category)), if (m.category.ordinal >= 2) Verdict.Warn else Verdict.Good)
                 }
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    StatTile("Typical width", "%.2f mm".format(Locale.ROOT, m.meanWidthMm))
-                    StatTile("Length", "%.0f mm".format(Locale.ROOT, m.lengthMm))
-                    StatTile("Measurement", "${(m.measurementConfidence * 100).toInt()}% confident")
+                    StatTile(stringResource(R.string.crack_typical_width), "%.2f mm".format(Locale.ROOT, m.meanWidthMm))
+                    StatTile(stringResource(R.string.crack_length), "%.0f mm".format(Locale.ROOT, m.lengthMm))
+                    StatTile(stringResource(R.string.crack_measurement), stringResource(R.string.percent_confident, (m.measurementConfidence * 100).toInt()))
                 }
-                OutlinedTextField(state.location, vm::setLocation, label = { Text("Where is it?") }, singleLine = true, modifier = Modifier.fillMaxWidth())
-                Button(onClick = vm::save, enabled = !state.saved) { Text(if (state.saved) "Saved to evidence" else "Save to evidence") }
+                OutlinedTextField(state.location, vm::setLocation, label = { Text(stringResource(R.string.crack_where)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                Button(onClick = vm::save, enabled = !state.saved) { Text(stringResource(if (state.saved) R.string.saved_to_evidence else R.string.save_to_evidence)) }
             }
         }
     }
+}
+
+/** Names for the BRE Digest 251 width bands, in the app's language. */
+@StringRes
+private fun categoryLabel(c: CrackCategory): Int = when (c) {
+    CrackCategory.NEGLIGIBLE -> R.string.crack_hairline
+    CrackCategory.VERY_SLIGHT -> R.string.crack_fine
+    CrackCategory.SLIGHT -> R.string.crack_slight
+    CrackCategory.MODERATE -> R.string.crack_moderate
+    CrackCategory.SEVERE -> R.string.crack_severe
+    CrackCategory.VERY_SEVERE -> R.string.crack_very_severe
 }

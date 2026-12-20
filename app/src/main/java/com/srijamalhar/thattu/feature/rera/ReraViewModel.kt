@@ -1,10 +1,12 @@
 package com.srijamalhar.thattu.feature.rera
 
 import android.content.Context
+import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.core.evidence.EvidenceChain
 import com.srijamalhar.thattu.core.evidence.EvidenceRecord
 import com.srijamalhar.thattu.core.rera.ClaimStage
@@ -17,7 +19,12 @@ import com.srijamalhar.thattu.data.repository.ClaimRepository
 import com.srijamalhar.thattu.data.repository.EvidenceRepository
 import com.srijamalhar.thattu.data.repository.StoredClaim
 import com.srijamalhar.thattu.di.AppContainer
+import com.srijamalhar.thattu.ui.UiText
+import com.srijamalhar.thattu.ui.locale.AppLanguage
+import com.srijamalhar.thattu.ui.locale.AppLocales
 import com.srijamalhar.thattu.work.ReraReminders
+import java.time.LocalDate
+import java.time.format.DateTimeParseException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -25,8 +32,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.time.LocalDate
-import java.time.format.DateTimeParseException
 
 data class ReraState(
     val details: FlatDetails = FlatDetails(),
@@ -35,13 +40,13 @@ data class ReraState(
     val claim: StoredClaim? = null,
     val stage: ClaimStage? = null,
     val daysLeft: Long? = null,
-    val letterTitle: String = "Defect notice",
+    @StringRes val letterTitle: Int = R.string.rera_letter_notice,
     val letter: String = "",
     /** Language of the defect notice; the K-RERA complaint is always drafted in English. */
     val language: LetterLanguage = LetterLanguage.ENGLISH,
     /** False once the claim escalates, because the complaint has no Kannada version. */
     val canChooseLanguage: Boolean = true,
-    val error: String? = null,
+    val error: UiText? = null,
 )
 
 class ReraViewModel(
@@ -49,11 +54,13 @@ class ReraViewModel(
     private val claims: ClaimRepository,
     private val profile: ProfileStore,
     private val evidence: EvidenceRepository,
+    /** Kannada when the app itself is in Kannada, so the notice starts in the reader's language. */
+    initialLanguage: LetterLanguage = LetterLanguage.ENGLISH,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(ReraState())
     val state: StateFlow<ReraState> = _state.asStateFlow()
-    private val language = MutableStateFlow(LetterLanguage.ENGLISH)
+    private val language = MutableStateFlow(initialLanguage)
 
     init {
         viewModelScope.launch {
@@ -75,7 +82,7 @@ class ReraViewModel(
                         claim = claim,
                         stage = stage,
                         daysLeft = claim?.claim?.daysLeft(today),
-                        letterTitle = if (escalate) "Draft complaint to K-RERA" else "Defect notice",
+                        letterTitle = if (escalate) R.string.rera_letter_complaint else R.string.rera_letter_notice,
                         letter = letter,
                         language = lang,
                         canChooseLanguage = !escalate,
@@ -98,9 +105,9 @@ class ReraViewModel(
     }
 
     fun serveNotice() {
-        val possession = parse(_state.value.possessionInput) ?: return fail("Enter the possession date as yyyy-mm-dd.")
-        val served = parse(_state.value.servedInput) ?: return fail("Enter the notice date as yyyy-mm-dd.")
-        if (served.isBefore(possession)) return fail("The notice can't be served before possession.")
+        val possession = parse(_state.value.possessionInput) ?: return fail(R.string.rera_error_possession)
+        val served = parse(_state.value.servedInput) ?: return fail(R.string.rera_error_notice)
+        if (served.isBefore(possession)) return fail(R.string.rera_error_order)
         viewModelScope.launch {
             profile.save(_state.value.details, possession.toString())
             val id = claims.serve(possession, served)
@@ -115,7 +122,7 @@ class ReraViewModel(
         }
     }
 
-    private fun fail(message: String) = _state.update { it.copy(error = message) }
+    private fun fail(@StringRes message: Int) = _state.update { it.copy(error = UiText.res(message)) }
 
     private fun parse(text: String): LocalDate? = try {
         LocalDate.parse(text.trim())
@@ -132,7 +139,11 @@ class ReraViewModel(
 
     companion object {
         fun factory(container: AppContainer) = viewModelFactory {
-            initializer { ReraViewModel(container.context.applicationContext, container.claims, container.profile, container.evidence) }
+            initializer {
+                val context = container.context.applicationContext
+                val letter = if (AppLocales.current(context) == AppLanguage.KANNADA) LetterLanguage.KANNADA else LetterLanguage.ENGLISH
+                ReraViewModel(context, container.claims, container.profile, container.evidence, letter)
+            }
         }
     }
 }

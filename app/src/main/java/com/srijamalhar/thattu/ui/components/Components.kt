@@ -24,8 +24,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.ui.theme.Brand
 
 /** Plain screen frame: back link, title, scrolling content. */
@@ -41,7 +43,7 @@ fun ScreenFrame(title: String, onBack: (() -> Unit)?, content: @Composable Colum
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         if (onBack != null) {
-            TextButton(onClick = onBack) { Text("← Back", color = Brand.Teal) }
+            TextButton(onClick = onBack) { Text(stringResource(R.string.back), color = Brand.Teal) }
         }
         Text(title, style = MaterialTheme.typography.headlineSmall)
         content()

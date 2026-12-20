@@ -19,14 +19,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.core.dataset.DatasetProgress
 import com.srijamalhar.thattu.core.dataset.TapLabel
+import com.srijamalhar.thattu.ui.UiText
 import com.srijamalhar.thattu.ui.appContainer
+import com.srijamalhar.thattu.ui.asString
 import com.srijamalhar.thattu.ui.components.MeterRow
 import com.srijamalhar.thattu.ui.components.MutedText
 import com.srijamalhar.thattu.ui.components.ScreenFrame
@@ -42,6 +46,7 @@ fun RecordTapsScreen(onBack: () -> Unit) {
     val state by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val shareChooser = stringResource(R.string.taps_share_chooser)
 
     val askMic = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) vm.start() }
     val record = {
@@ -54,20 +59,17 @@ fun RecordTapsScreen(onBack: () -> Unit) {
     // The microphone stays on only while this screen is visible.
     DisposableEffect(Unit) { onDispose { vm.discard() } }
 
-    ScreenFrame("Record taps", onBack) {
-        MutedText(
-            "Build the real tap dataset. One tile per recording: hold the phone 10–20 cm above it, microphone side down, " +
-                "and tap 5–10 times with the edge of a ₹5 coin, about a second apart.",
-        )
+    ScreenFrame(stringResource(R.string.title_record_taps), onBack) {
+        MutedText(stringResource(R.string.taps_intro))
         if (!state.unprocessedAudio) {
-            MutedText("This phone has no raw audio source, so noise suppression may soften the taps. Note it if you train on these.")
+            MutedText(stringResource(R.string.taps_no_raw_audio))
         }
 
         SectionCard {
-            Text("This tile", style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.taps_this_tile), style = MaterialTheme.typography.titleMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 for (label in TapLabel.entries) {
-                    val text = if (label == TapLabel.SOLID) "Solid" else "Hollow"
+                    val text = stringResource(if (label == TapLabel.SOLID) R.string.label_solid else R.string.label_hollow)
                     if (state.label == label) {
                         Button(onClick = { vm.setLabel(label) }, enabled = !state.recording) { Text(text) }
                     } else {
@@ -75,35 +77,36 @@ fun RecordTapsScreen(onBack: () -> Unit) {
                     }
                 }
             }
-            MutedText("Only label a tile hollow if a coin tap and a second listener agree, or it sits over a void you made.")
-            OutlinedTextField(state.floor, vm::setFloor, label = { Text("Floor type (vitrified, ceramic, granite…)") }, modifier = Modifier.fillMaxWidth(), enabled = !state.recording)
-            OutlinedTextField(state.room, vm::setRoom, label = { Text("Room") }, modifier = Modifier.fillMaxWidth(), enabled = !state.recording)
-            OutlinedTextField(state.tile, vm::setTile, label = { Text("Tile (e.g. B3)") }, modifier = Modifier.fillMaxWidth(), enabled = !state.recording)
-            OutlinedTextField(state.note, vm::setNote, label = { Text("Note (fan on, traffic…)") }, modifier = Modifier.fillMaxWidth(), enabled = !state.recording)
+            MutedText(stringResource(R.string.taps_label_rule))
+            OutlinedTextField(state.floor, vm::setFloor, label = { Text(stringResource(R.string.taps_floor_type)) }, modifier = Modifier.fillMaxWidth(), enabled = !state.recording)
+            OutlinedTextField(state.room, vm::setRoom, label = { Text(stringResource(R.string.taps_room)) }, modifier = Modifier.fillMaxWidth(), enabled = !state.recording)
+            OutlinedTextField(state.tile, vm::setTile, label = { Text(stringResource(R.string.taps_tile)) }, modifier = Modifier.fillMaxWidth(), enabled = !state.recording)
+            OutlinedTextField(state.note, vm::setNote, label = { Text(stringResource(R.string.taps_note)) }, modifier = Modifier.fillMaxWidth(), enabled = !state.recording)
 
             if (state.recording) {
-                Text("${state.taps} taps · ${state.seconds} s", style = MaterialTheme.typography.headlineSmall)
+                Text(stringResource(R.string.taps_counter, state.taps, state.seconds), style = MaterialTheme.typography.headlineSmall)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(onClick = vm::stopAndSave) { Text("Stop and save") }
-                    OutlinedButton(onClick = vm::discard) { Text("Discard") }
+                    Button(onClick = vm::stopAndSave) { Text(stringResource(R.string.taps_stop_and_save)) }
+                    OutlinedButton(onClick = vm::discard) { Text(stringResource(R.string.taps_discard)) }
                 }
             } else {
-                Button(onClick = record, enabled = state.canRecord) { Text("Start recording") }
+                Button(onClick = record, enabled = state.canRecord) { Text(stringResource(R.string.taps_start)) }
             }
-            state.message?.let { MutedText(it) }
+            state.message?.let { MutedText(it.asString()) }
         }
 
         SectionCard {
             val p = state.progress
-            Text("Dataset", style = MaterialTheme.typography.titleMedium)
-            MeterRow("Solid · ${p.solid} of ${DatasetProgress.MIN_PER_LABEL}", p.solid.toDouble() / DatasetProgress.MIN_PER_LABEL, Verdict.Good)
-            MeterRow("Hollow · ${p.hollow} of ${DatasetProgress.MIN_PER_LABEL}", p.hollow.toDouble() / DatasetProgress.MIN_PER_LABEL, Verdict.Bad)
-            MutedText("Floor types: ${p.floorTypes.sorted().joinToString().ifEmpty { "none yet" }} (need ${DatasetProgress.MIN_FLOOR_TYPES})")
+            Text(stringResource(R.string.taps_dataset), style = MaterialTheme.typography.titleMedium)
+            MeterRow(stringResource(R.string.taps_solid_progress, p.solid, DatasetProgress.MIN_PER_LABEL), p.solid.toDouble() / DatasetProgress.MIN_PER_LABEL, Verdict.Good)
+            MeterRow(stringResource(R.string.taps_hollow_progress, p.hollow, DatasetProgress.MIN_PER_LABEL), p.hollow.toDouble() / DatasetProgress.MIN_PER_LABEL, Verdict.Bad)
+            val noneYet = stringResource(R.string.taps_none_yet)
+            MutedText(stringResource(R.string.taps_floor_types, p.floorTypes.sorted().joinToString().ifEmpty { noneYet }, DatasetProgress.MIN_FLOOR_TYPES))
             if (p.ready) {
-                VerdictChip("Enough to train", Verdict.Good)
-                MutedText("Keep a few recordings from a building the model has never seen for the final check.")
+                VerdictChip(stringResource(R.string.taps_enough), Verdict.Good)
+                MutedText(stringResource(R.string.taps_holdout))
             } else {
-                p.next?.let { MutedText(it) }
+                nextStep(p)?.let { MutedText(it.asString()) }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
@@ -115,17 +118,29 @@ fun RecordTapsScreen(onBack: () -> Unit) {
                                 .setType("application/zip")
                                 .putExtra(Intent.EXTRA_STREAM, uri)
                                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                            context.startActivity(Intent.createChooser(send, "Share tap dataset"))
+                            context.startActivity(Intent.createChooser(send, shareChooser))
                         }
                     },
                     enabled = state.recordings.isNotEmpty() && !state.recording,
-                ) { Text("Share dataset") }
-                OutlinedButton(onClick = vm::deleteLast, enabled = state.recordings.isNotEmpty() && !state.recording) { Text("Delete last") }
+                ) { Text(stringResource(R.string.taps_share_dataset)) }
+                OutlinedButton(onClick = vm::deleteLast, enabled = state.recordings.isNotEmpty() && !state.recording) { Text(stringResource(R.string.taps_delete_last)) }
             }
-            MutedText("Unzip into ml/ and run: python -m thattu_ml.train --data data")
+            MutedText(stringResource(R.string.taps_train_command, "python -m thattu_ml.train --data data"))
             for (r in state.recordings.takeLast(5).reversed()) {
                 Text(r.path, color = Brand.Muted, style = MaterialTheme.typography.bodySmall)
             }
         }
     }
+}
+
+/**
+ * What to record next, in the app's language. Same rule as [DatasetProgress.next] in core,
+ * which stays English for the training scripts' logs.
+ */
+internal fun nextStep(p: DatasetProgress): UiText? = when {
+    p.ready -> null
+    p.floorTypes.size < DatasetProgress.MIN_FLOOR_TYPES ->
+        UiText.plural(R.plurals.taps_next_floor_types, DatasetProgress.MIN_FLOOR_TYPES - p.floorTypes.size)
+    p.solid < p.hollow -> UiText.plural(R.plurals.taps_next_solid, DatasetProgress.MIN_PER_LABEL - p.solid)
+    else -> UiText.plural(R.plurals.taps_next_hollow, DatasetProgress.MIN_PER_LABEL - p.hollow)
 }

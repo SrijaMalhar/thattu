@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
+import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.core.acoustic.TapDetector
 import com.srijamalhar.thattu.core.dataset.DatasetProgress
 import com.srijamalhar.thattu.core.dataset.RecordingInfo
@@ -12,6 +13,9 @@ import com.srijamalhar.thattu.core.dataset.TapLabel
 import com.srijamalhar.thattu.data.dataset.DatasetStore
 import com.srijamalhar.thattu.di.AppContainer
 import com.srijamalhar.thattu.platform.audio.MicSource
+import com.srijamalhar.thattu.ui.UiText
+import java.io.File
+import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,8 +23,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.io.File
-import java.time.LocalDate
 
 data class RecordTapsState(
     val label: TapLabel = TapLabel.SOLID,
@@ -33,7 +35,7 @@ data class RecordTapsState(
     val taps: Int = 0,
     val recordings: List<RecordingInfo> = emptyList(),
     val progress: DatasetProgress = DatasetProgress(0, 0, emptySet()),
-    val message: String? = null,
+    val message: UiText? = null,
     /** True when the phone gives raw audio; noise suppression would blur the taps. */
     val unprocessedAudio: Boolean = false,
 ) {
@@ -88,7 +90,7 @@ class RecordTapsViewModel(private val mic: MicSource, private val store: Dataset
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                _state.update { it.copy(message = "Microphone unavailable: ${e.message}") }
+                _state.update { it.copy(message = UiText.res(R.string.mic_unavailable, e.message ?: e.javaClass.simpleName)) }
             } finally {
                 _state.update { it.copy(recording = false) }
                 job = null
@@ -110,14 +112,14 @@ class RecordTapsViewModel(private val mic: MicSource, private val store: Dataset
         val running = job ?: return
         running.cancel()
         chunks.clear()
-        _state.update { it.copy(taps = 0, seconds = 0, message = "Recording discarded.") }
+        _state.update { it.copy(taps = 0, seconds = 0, message = UiText.res(R.string.taps_discarded)) }
     }
 
     fun deleteLast() {
         val last = _state.value.recordings.lastOrNull() ?: return
         viewModelScope.launch {
             store.delete(last)
-            _state.update { it.copy(message = "Deleted ${last.path}.") }
+            _state.update { it.copy(message = UiText.res(R.string.taps_deleted, last.path)) }
             refresh()
         }
     }
@@ -127,7 +129,7 @@ class RecordTapsViewModel(private val mic: MicSource, private val store: Dataset
     private suspend fun save() {
         val s = _state.value
         if (s.taps < MIN_TAPS) {
-            _state.update { it.copy(message = "Heard only ${s.taps} tap(s). Tap $MIN_TAPS–10 times, about a second apart, and record again.") }
+            _state.update { it.copy(message = UiText.res(R.string.taps_too_few, s.taps, MIN_TAPS)) }
             chunks.clear()
             return
         }
@@ -144,7 +146,7 @@ class RecordTapsViewModel(private val mic: MicSource, private val store: Dataset
             append("taps heard: ${s.taps}; audio source: ${if (s.unprocessedAudio) "unprocessed" else "voice recognition"}")
         }
         val saved = store.save(info, audio, mic.sampleRate, note)
-        _state.update { it.copy(message = "Saved ${saved.path} with ${s.taps} taps.", note = "") }
+        _state.update { it.copy(message = UiText.res(R.string.taps_saved, saved.path, s.taps), note = "") }
         refresh()
     }
 
