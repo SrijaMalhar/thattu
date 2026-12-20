@@ -19,6 +19,9 @@
     <string name="measurement_confidence">माप पर भरोसा</string>
     <string name="percent_confident">%1$d%% भरोसा</string>
     <string name="percent_hollow">%1$d%% खोखला</string>
+    <string name="tile_a11y">टाइल %1$s, %2$s, खोखली होने की संभावना %3$d%%</string>
+    <string name="tile_a11y_untested">टाइल %1$s, अभी जाँची नहीं गई</string>
+    <string name="waveform_a11y">पिछली ठोक की ध्वनि तरंग, जहाँ से शुरू हुई वहाँ निशान के साथ</string>
     <string name="camera_rationale">इस जाँच के लिए Thattu को कैमरा चाहिए। फ़ोटो इसी फ़ोन में रहती हैं।</string>
     <string name="camera_allow">कैमरा की अनुमति दें</string>
     <string name="camera_none">इस डिवाइस में कोई कैमरा नहीं मिला।</string>

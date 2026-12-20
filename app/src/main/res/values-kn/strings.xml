@@ -19,6 +19,9 @@
     <string name="measurement_confidence">ಅಳತೆಯ ವಿಶ್ವಾಸ</string>
     <string name="percent_confident">%1$d%% ವಿಶ್ವಾಸ</string>
     <string name="percent_hollow">%1$d%% ಟೊಳ್ಳು</string>
+    <string name="tile_a11y">ಟೈಲ್ %1$s, %2$s, ಟೊಳ್ಳಾಗಿರುವ ಸಾಧ್ಯತೆ %3$d%%</string>
+    <string name="tile_a11y_untested">ಟೈಲ್ %1$s, ಇನ್ನೂ ಪರೀಕ್ಷಿಸಿಲ್ಲ</string>
+    <string name="waveform_a11y">ಕೊನೆಯ ತಟ್ಟಿನ ಧ್ವನಿ ತರಂಗ, ಅದು ಶುರುವಾದಲ್ಲಿ ಗುರುತು</string>
     <string name="camera_rationale">ಈ ಪರೀಕ್ಷೆಗೆ ತಟ್ಟುಗೆ ಕ್ಯಾಮೆರಾ ಬೇಕು. ಫೋಟೋಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.</string>
     <string name="camera_allow">ಕ್ಯಾಮೆರಾಗೆ ಅನುಮತಿ ನೀಡಿ</string>
     <string name="camera_none">ಈ ಸಾಧನದಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಕಂಡುಬಂದಿಲ್ಲ.</string>

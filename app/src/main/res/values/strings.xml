@@ -27,6 +27,9 @@
     <string name="measurement_confidence">Measurement confidence</string>
     <string name="percent_confident">%1$d%% confident</string>
     <string name="percent_hollow">%1$d%% hollow</string>
+    <string name="tile_a11y">Tile %1$s, %2$s, %3$d%% likely hollow</string>
+    <string name="tile_a11y_untested">Tile %1$s, not tested yet</string>
+    <string name="waveform_a11y">Sound wave of the last tap, with a marker where it starts</string>
     <string name="camera_rationale">Thattu needs the camera for this test. Photos stay on this phone.</string>
     <string name="camera_allow">Allow camera</string>
     <string name="camera_none">No camera found on this device.</string>

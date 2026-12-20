@@ -20,11 +20,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.core.acoustic.TapVerdict
+import com.srijamalhar.thattu.ui.components.verdictMark
 import com.srijamalhar.thattu.ui.theme.Brand
 import com.srijamalhar.thattu.ui.theme.Verdict
 
@@ -61,6 +67,17 @@ fun TileBoard(results: Map<String, TileResult>, selected: String, onSelect: (Str
                     val result = results[label]
                     val fill = result?.let { verdictColor(it.assessment.verdict) } ?: Brand.Tile
                     val ink = if (result == null) Color(0xFF5B4A2C) else Color.White
+                    val isSelected = label == selected
+                    val spoken = if (result == null) {
+                        stringResource(R.string.tile_a11y_untested, label)
+                    } else {
+                        stringResource(
+                            R.string.tile_a11y,
+                            label,
+                            stringResource(verdictLabel(result.assessment.verdict)),
+                            (result.assessment.hollowProbability * 100).toInt(),
+                        )
+                    }
                     Box(
                         Modifier
                             .weight(1f)
@@ -68,11 +85,17 @@ fun TileBoard(results: Map<String, TileResult>, selected: String, onSelect: (Str
                             .clip(RoundedCornerShape(8.dp))
                             .background(fill)
                             .then(if (label == selected) Modifier.border(3.dp, Brand.Teal, RoundedCornerShape(8.dp)) else Modifier)
-                            .clickable { onSelect(label) },
+                            .clickable { onSelect(label) }
+                            .semantics(mergeDescendants = true) {
+                                contentDescription = spoken
+                                role = Role.Button
+                                this.selected = isSelected
+                            },
                         contentAlignment = Alignment.Center,
                     ) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(label, color = ink, fontWeight = FontWeight.Bold)
+                            val mark = result?.let { verdictMark(verdictColor(it.assessment.verdict)) }
+                            Text(mark?.let { "$it $label" } ?: label, color = ink, fontWeight = FontWeight.Bold)
                             if (result != null) {
                                 Text(
                                     stringResource(R.string.percent_hollow, (result.assessment.hollowProbability * 100).toInt()),
