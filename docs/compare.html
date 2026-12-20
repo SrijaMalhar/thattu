@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Thattu · Two models, one report</title>
   <meta name="description" content="Explain the same signed Thattu report with two models at once, Gemini and Claude side by side, through the reskill-console AI gateway.">
@@ -13,9 +14,10 @@
   <header class="hero">
     <img class="hero-mascot" src="assets/tikki.svg" alt="Tikki the gecko" width="96" height="96">
     <div>
-      <h1>Two models, one report <span class="pill">AI</span></h1>
+      <h1>Two models, one report <span class="pill">Cloud preview</span></h1>
       <p class="tagline">The same findings, explained by Gemini and Claude side by side.</p>
       <p class="sub">reskill-console reaches many models behind one key, so Thattu is not tied to any single AI. This asks two of them to explain the same signed report at once, and shows the answers together. One model failing never blanks the other. Only the public findings are sent; the private key, the seal and the photos never leave the phone.</p>
+      <p class="note"><strong>Cloud preview.</strong> Thattu's measurements and evidence run 100% on the phone. This page is the one exception: it sends the public findings to a cloud model with a key you paste, which stays in this tab. The finale build moves this onto the phone with a local model and the same fact checks.</p>
     </div>
   </header>
 
