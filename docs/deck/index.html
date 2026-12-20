@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thattu · Pitch deck · iQOO Builders Cup 2026</title>
+  <meta name="description" content="Thattu in ten slides: the problem, the handover-day moment, the live demo, how the phone measures, measured results, pricing, market, competition, the iQOO 16 finale plan and the team.">
+  <meta name="theme-color" content="#0F2C35">
+  <link rel="icon" href="../assets/tikki.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Kannada:wght@600;800&family=Noto+Sans+Devanagari:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b232b; --panel: #0f2c35; --panel-2: #13404b; --line: #1d4a56;
+      --ink: #f2fbf9; --muted: #a9c9c3; --teal: #2bb5a3; --yellow: #f5b700;
+      --orange: #f97316; --solid: #22c55e; --hollow: #ef4444; --tile: #f6ecd9;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #06171c; }
+    body { font-family: Inter, "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+    .kn { font-family: "Noto Sans Kannada", Inter, sans-serif; }
+    .hi { font-family: "Noto Sans Devanagari", Inter, sans-serif; }
+
+    /* One slide = 1920 x 1080. On screen the deck scales to the window; in print each slide is one page. */
+    .slide {
+      position: relative; width: 1920px; height: 1080px; overflow: hidden;
+      background: radial-gradient(1200px 700px at 85% -10%, #13404b 0%, rgba(19,64,75,0) 60%), var(--bg);
+      padding: 84px 110px 90px; display: flex; flex-direction: column;
+      margin: 0 auto 40px; transform-origin: top left;
+    }
+    .kicker { display: flex; align-items: center; gap: 16px; font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--teal); }
+    .kicker b { color: var(--yellow); font-weight: 800; }
+    h1 { font-size: 78px; line-height: 1.04; letter-spacing: -2px; font-weight: 900; margin: 22px 0 0; max-width: 1600px; }
+    h1 em { font-style: normal; color: var(--yellow); }
+    .lede { font-size: 32px; line-height: 1.4; color: var(--muted); margin: 22px 0 0; max-width: 1450px; }
+    .lede b { color: var(--ink); }
+    .foot { position: absolute; left: 110px; right: 110px; bottom: 34px; display: flex; justify-content: space-between; align-items: center; font-size: 19px; color: var(--muted); }
+    .foot .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); }
+    .foot .brand img { width: 34px; height: 34px; }
+    .src { font-size: 19px; color: #7fa7a0; margin-top: auto; padding-top: 18px; max-width: 1500px; line-height: 1.45; }
+    .src a { color: #7fa7a0; }
+
+    .tiles { display: grid; gap: 28px; margin-top: 54px; }
+    .tile { background: var(--panel); border: 2px solid var(--line); border-radius: 28px; padding: 34px 36px; }
+    .tile .n { font-size: 84px; font-weight: 900; letter-spacing: -3px; line-height: 1; color: var(--yellow); }
+    .tile .n small { font-size: 44px; letter-spacing: -1px; }
+    .tile .n.teal { color: var(--teal); }
+    .tile .n.red { color: var(--hollow); }
+    .tile .n.ink { color: var(--ink); }
+    .tile .l { font-size: 28px; line-height: 1.35; margin-top: 16px; color: var(--ink); font-weight: 600; }
+    .tile .s { font-size: 21px; line-height: 1.4; margin-top: 10px; color: var(--muted); }
+    .tag { display: inline-block; font-size: 18px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; background: var(--panel-2); color: var(--teal); }
+    .tag.y { background: var(--yellow); color: #1b1300; }
+
+    /* Slide 1 */
+    .title-row { display: flex; align-items: center; gap: 34px; }
+    .title-row img { width: 150px; height: 150px; }
+    .title-row .name { font-size: 112px; font-weight: 900; letter-spacing: -4px; line-height: 1; }
+    .title-row .name .kn { font-size: 64px; color: var(--teal); letter-spacing: 0; margin-left: 18px; }
+    .title-row .tl { font-size: 40px; font-weight: 800; color: var(--yellow); margin-top: 8px; }
+
+    /* Slide 2: timeline */
+    .lanes { margin-top: 50px; display: grid; gap: 30px; }
+    .lane { display: grid; grid-template-columns: 260px 1fr; align-items: center; gap: 30px; }
+    .lane .who { font-size: 30px; font-weight: 800; }
+    .lane .who small { display: block; font-size: 21px; color: var(--muted); font-weight: 500; margin-top: 4px; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+    .step { position: relative; padding: 24px 26px; background: var(--panel); border: 2px solid var(--line); margin-right: 22px; border-radius: 22px; min-height: 170px; }
+    .step::after { content: ""; position: absolute; right: -22px; top: 50%; width: 22px; height: 4px; background: var(--line); }
+    .step:last-child { margin-right: 0; } .step:last-child::after { display: none; }
+    .step .t { font-size: 19px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+    .step .d { font-size: 27px; font-weight: 700; margin-top: 10px; line-height: 1.3; }
+    .lane.bad .step:last-child { border-color: var(--hollow); }
+    .lane.bad .step:last-child .d { color: #ff9a9a; }
+    .lane.good .step { border-color: #1f6b62; }
+    .lane.good .step:last-child { border-color: var(--teal); background: #10393b; }
+    .lane.good .step:last-child .d { color: #8ff0e0; }
+
+    /* Slide 3: phones */
+    .phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-top: 36px; }
+    .phone { display: flex; flex-direction: column; align-items: center; }
+    .frame { width: 300px; height: 560px; border-radius: 50px; background: #050e11; padding: 14px; box-shadow: 0 0 0 3px #2a5966, 0 30px 60px rgba(0,0,0,.45); position: relative; }
+        .frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 38px; display: block; }
+    .phone .cap { margin-top: 20px; text-align: center; }
+    .phone .cap b { display: block; font-size: 30px; color: var(--yellow); font-weight: 900; }
+    .phone .cap span { display: block; font-size: 22px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+
+    /* Tables */
+    table { border-collapse: separate; border-spacing: 0; width: 100%; margin-top: 44px; font-size: 26px; }
+    th { text-align: left; font-size: 19px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); font-weight: 800; padding: 0 22px 14px; }
+    td { padding: 17px 22px; background: var(--panel); border-top: 2px solid var(--line); vertical-align: middle; line-height: 1.3; }
+    tr td:first-child { border-left: 2px solid var(--line); border-top-left-radius: 0; }
+    tr td:last-child { border-right: 2px solid var(--line); }
+    tbody tr:first-child td:first-child { border-top-left-radius: 22px; }
+    tbody tr:first-child td:last-child { border-top-right-radius: 22px; }
+    tbody tr:last-child td { border-bottom: 2px solid var(--line); }
+    tbody tr:last-child td:first-child { border-bottom-left-radius: 22px; }
+    tbody tr:last-child td:last-child { border-bottom-right-radius: 22px; }
+    td.part { font-weight: 800; font-size: 28px; white-space: nowrap; }
+    td.part small { display: block; font-weight: 500; font-size: 19px; color: var(--muted); margin-top: 4px; }
+    td .y { color: var(--yellow); font-weight: 800; }
+    td .t { color: var(--teal); font-weight: 800; }
+    tr.us td { background: #10393b; border-color: var(--teal); }
+    .yes { color: var(--solid); font-weight: 900; }
+    .no { color: #7f9a96; }
+    .mid { color: var(--yellow); font-weight: 700; }
+    .proof { margin-top: 26px; display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; font-size: 24px; color: var(--muted); }
+    .proof code { font-family: "DejaVu Sans Mono", ui-monospace, monospace; font-size: 22px; background: #071a20; border: 2px solid var(--line); color: var(--ink); padding: 10px 16px; border-radius: 12px; }
+
+    /* Price slide */
+    .price-wrap { display: grid; grid-template-columns: 720px 1fr; gap: 40px; margin-top: 44px; flex: 1; min-height: 0; }
+    .hero-price { background: linear-gradient(160deg, #1a4a3f 0%, #0f2c35 70%); border: 3px solid var(--yellow); border-radius: 32px; padding: 42px 46px; display: flex; flex-direction: column; }
+    .hero-price .n { font-size: 190px; font-weight: 900; letter-spacing: -8px; line-height: .95; color: var(--yellow); }
+    .hero-price .l { font-size: 36px; font-weight: 800; margin-top: 14px; }
+    .hero-price .s { font-size: 25px; color: var(--muted); margin-top: 14px; line-height: 1.4; }
+    .hero-price .vs { margin-top: auto; padding-top: 24px; border-top: 2px solid var(--line); font-size: 25px; line-height: 1.4; color: var(--muted); }
+    .hero-price .vs b { color: var(--ink); }
+    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-content: start; }
+    .plan { background: var(--panel); border: 2px solid var(--line); border-radius: 24px; padding: 26px 30px; }
+    .plan .n { font-size: 60px; font-weight: 900; letter-spacing: -2px; color: var(--ink); line-height: 1; }
+    .plan .n small { font-size: 26px; color: var(--muted); letter-spacing: 0; font-weight: 700; }
+    .plan .l { font-size: 24px; font-weight: 700; margin-top: 10px; line-height: 1.3; }
+    .plan .s { font-size: 20px; color: var(--muted); margin-top: 6px; }
+    .plan.wide { grid-column: span 2; background: #10393b; border-color: var(--teal); display: flex; align-items: center; gap: 30px; }
+    .plan.wide .n { color: var(--teal); font-size: 72px; }
+
+    /* Market */
+    .bars { display: flex; align-items: flex-end; gap: 60px; height: 420px; margin-top: 10px; padding-left: 10px; }
+    .bar { width: 210px; border-radius: 20px 20px 6px 6px; background: var(--panel-2); position: relative; display: flex; align-items: flex-start; justify-content: center; }
+    .bar.b2 { background: linear-gradient(180deg, var(--yellow), #c99200); }
+    .bar .v { position: absolute; top: -72px; left: 0; right: 0; text-align: center; font-size: 52px; font-weight: 900; letter-spacing: -1px; }
+    .bar .y { position: absolute; bottom: -50px; left: 0; right: 0; text-align: center; font-size: 26px; color: var(--muted); font-weight: 700; }
+    .market { display: grid; grid-template-columns: 640px 1fr; gap: 70px; margin-top: 110px; align-items: end; }
+    .funnel { display: grid; gap: 20px; }
+    .fstep { display: grid; grid-template-columns: 330px 1fr; align-items: center; gap: 26px; background: var(--panel); border: 2px solid var(--line); border-radius: 22px; padding: 22px 28px; }
+    .fstep .n { font-size: 52px; font-weight: 900; letter-spacing: -1.5px; color: var(--yellow); line-height: 1; }
+    .fstep .n.t { color: var(--teal); }
+    .fstep .l { font-size: 24px; line-height: 1.35; font-weight: 600; }
+    .fstep .l small { display: block; color: var(--muted); font-weight: 500; font-size: 19px; margin-top: 4px; }
+
+    /* Finale */
+    .finale { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 44px; }
+    .fcard { background: var(--panel); border: 2px solid var(--line); border-radius: 26px; padding: 28px 30px; }
+    .fcard .h { font-size: 30px; font-weight: 900; line-height: 1.2; }
+    .fcard .chip { display: inline-block; margin-top: 12px; font-size: 18px; font-weight: 800; padding: 5px 12px; border-radius: 10px; background: #071a20; border: 2px solid var(--line); color: var(--teal); letter-spacing: .5px; }
+    .fcard .chip.npu { color: var(--yellow); border-color: #6b5410; }
+    .fcard .d { font-size: 22px; color: var(--muted); margin-top: 14px; line-height: 1.4; }
+    .quote { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    .quote > div { border-left: 6px solid var(--yellow); padding: 6px 0 6px 26px; font-size: 25px; line-height: 1.4; color: var(--muted); }
+    .quote b { color: var(--ink); }
+
+    /* Team */
+    .team { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 54px; }
+    .person { background: var(--panel); border: 2px solid var(--line); border-radius: 30px; padding: 40px 44px; display: grid; grid-template-columns: 150px 1fr; gap: 34px; align-items: center; }
+    .avatar { width: 150px; height: 150px; border-radius: 50%; background: var(--panel-2); border: 4px solid var(--teal); display: flex; align-items: center; justify-content: center; font-size: 62px; font-weight: 900; color: var(--teal); }
+    .avatar.y { border-color: var(--yellow); color: var(--yellow); }
+    .person .nm { font-size: 46px; font-weight: 900; letter-spacing: -1px; }
+    .person .gh { font-size: 26px; color: var(--teal); font-weight: 700; margin-top: 4px; }
+    .person .gh a { color: var(--teal); text-decoration: none; }
+    .person .rl { font-size: 23px; color: var(--muted); margin-top: 14px; line-height: 1.4; }
+    .links { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .lk { background: #10393b; border: 2px solid var(--teal); border-radius: 22px; padding: 24px 28px; }
+    .lk .k { font-size: 19px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); }
+    .lk .v { font-size: 25px; font-weight: 700; margin-top: 8px; word-break: break-all; }
+    .lk .v a { color: var(--ink); text-decoration: none; }
+    .sign-off { margin-top: auto; display: flex; align-items: center; gap: 26px; font-size: 52px; font-weight: 900; color: var(--yellow); letter-spacing: -1px; }
+    .sign-off img { width: 96px; height: 96px; }
+
+    @media screen {
+      body { padding: 30px 0; }
+    }
+    @page { size: 1920px 1080px; margin: 0; }
+    @media print {
+      body { padding: 0; background: var(--bg); }
+      .slide { margin: 0; page-break-after: always; break-after: page; transform: none !important; }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- 1. Problem -->
+<section class="slide" id="s1">
+  <div class="title-row">
+    <img src="../assets/tikki.svg" alt="Tikki the gecko, Thattu's mascot">
+    <div>
+      <div class="name">Thattu<span class="kn">ತಟ್ಟು</span></div>
+      <div class="tl">Tap. Prove. Fix. A phone that finds what a new flat hides.</div>
+    </div>
+  </div>
+  <h1 style="margin-top:56px">Buyers win at RERA on paper. <em>Almost none get paid.</em></h1>
+  <div class="tiles" style="grid-template-columns: 1fr 1.15fr 1fr; margin-top:44px">
+    <div class="tile">
+      <div class="n ink">12,772</div>
+      <div class="l">complaints filed with Karnataka RERA</div>
+      <div class="s">4th highest state in India</div>
+    </div>
+    <div class="tile" style="border-color:var(--hollow)">
+      <div class="n red">291 <small>of 2,338</small></div>
+      <div class="l">K-RERA recovery orders that became real relief</div>
+      <div class="s">12.45%. A ruling is slow; most go unpaid.</div>
+    </div>
+    <div class="tile">
+      <div class="n">$1.11B</div>
+      <div class="l">India building inspection market, 2025</div>
+      <div class="s">to $1.68B by 2031, 7.01% a year</div>
+    </div>
+  </div>
+  <p class="src">Sources: K-RERA complaint count, <a href="https://www.geosquare.in/karnataka-fourth-in-rera-complaints-homebuyer-engagement-and-market-health-38970-news.html">Geosquare / PropNewsTime</a> · recovery orders, <a href="https://www.deccanherald.com/india/karnataka/bengaluru/rera-orders-rarely-translate-into-relief-homebuyers-left-in-limbo-in-bengaluru-3898170">Deccan Herald, 14 Feb 2026</a> · market, TechSci Research</p>
+  <div class="foot"><span>iQOO Builders Cup 2026 · Smart Living</span><span>1 / 10</span></div>
+</section>
+
+<!-- 2. The moment -->
+<section class="slide" id="s2">
+  <div class="kicker"><b>02</b> The moment</div>
+  <h1>Handover day is the <em>one cheap moment</em> to catch a defect.</h1>
+  <p class="lede">The keys are offered, the last instalment is still unpaid, and the builder's crew is on site. Today the buyer has <b>a coin to tap the floor</b> and nothing that holds up later.</p>
+  <div class="lanes">
+    <div class="lane bad">
+      <div class="who">Today<small>coin and eyes</small></div>
+      <div class="steps">
+        <div class="step"><div class="t">Day 0</div><div class="d">Taps tiles with a coin, by ear</div></div>
+        <div class="step"><div class="t">Day 0</div><div class="d">Signs possession. No record.</div></div>
+        <div class="step"><div class="t">Month 6</div><div class="d">Tiles crack, water pools, walls seep</div></div>
+        <div class="step"><div class="t">Years</div><div class="d">RERA case. 12.45% chance of relief.</div></div>
+      </div>
+    </div>
+    <div class="lane good">
+      <div class="who">With Thattu<small>one phone, offline</small></div>
+      <div class="steps">
+        <div class="step"><div class="t">Day 0 · 20 min</div><div class="d">Tap, slope, crack and ponding tests, room by room</div></div>
+        <div class="step"><div class="t">Day 0</div><div class="d">Findings sealed by the phone's hardware key</div></div>
+        <div class="step"><div class="t">Day 0</div><div class="d">Notice in English, ಕನ್ನಡ or हिन्दी, 30-day clock starts</div></div>
+        <div class="step"><div class="t">Day 30</div><div class="d">Re-scan proves the fix, before money changes hands</div></div>
+      </div>
+    </div>
+  </div>
+  <p class="src">RERA Act 2016, Section 14(3): structural and workmanship defects reported within 5 years of possession must be fixed by the builder free of charge within 30 days.</p>
+  <div class="foot"><span class="brand"><img src="../assets/tikki.svg" alt="">Thattu</span><span>2 / 10</span></div>
+</section>
+
+<!-- 3. Demo -->
+<section class="slide" id="s3">
+  <div class="kicker"><b>03</b> The demo <span class="tag">Live in any browser</span></div>
+  <h1>Same maths as the app. <em>Try it now.</em></h1>
+  <div class="phones">
+    <div class="phone">
+      <div class="frame"><img src="shots/tap.png" alt="Tap test: blind 3 by 3 board, the two hollow tiles A2 and B2 marked red at 100 percent"></div>
+      <div class="cap"><b>2 of 2 hollow tiles</b><span>found on a blind board, voids revealed after</span></div>
+    </div>
+    <div class="phone">
+      <div class="frame"><img src="shots/crack.png" alt="Crack test: crack measured at 1.44 mm at its widest, BRE 251 slight"></div>
+      <div class="cap"><b>1.44 mm crack</b><span>scaled by a coin, graded to BRE Digest 251</span></div>
+    </div>
+    <div class="phone">
+      <div class="frame"><img src="shots/slope.png" alt="Slope test: 14.0 mm per metre toward the drain, drains"></div>
+      <div class="cap"><b>14.0 mm/m to drain</b><span>a 180° turn cancels the sensor's own error</span></div>
+    </div>
+    <div class="phone">
+      <div class="frame"><img src="shots/tamper.png" alt="Evidence vault: tampering detected, record 2 no longer links to the one before it"></div>
+      <div class="cap"><b>Edit caught</b><span>change one record and the seal names the break</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>srijamalhar.github.io/thattu · tap test · crack · slope · evidence vault</span><span>3 / 10</span></div>
+</section>
+
+<!-- 4. How it works on the phone -->
+<section class="slide" id="s4">
+  <div class="kicker"><b>04</b> How it works on the phone</div>
+  <h1>Five phone parts become <em>five instruments.</em></h1>
+  <table>
+    <thead><tr><th>Phone part</th><th>Instrument</th><th>What it measures</th></tr></thead>
+    <tbody>
+      <tr><td class="part">Microphone<small>48 kHz, float PCM</small></td><td><span class="y">Tap test</span></td><td>Knuckle tap, then spectral centroid, energy below 1 kHz and ring time give a hollow probability per tile</td></tr>
+      <tr><td class="part">Gravity sensor<small>accelerometer fallback</small></td><td><span class="y">Slope and drain</span></td><td>Fall in mm per metre and the direction water runs; a 180° reversal cancels the sensor offset</td></tr>
+      <tr><td class="part">Camera<small>CameraX frames</small></td><td><span class="y">Crack and ponding</span></td><td>Crack width against a coin or test card, graded to BRE 251; where poured water settles</td></tr>
+      <tr><td class="part">Keystore<small>StrongBox, ECDSA P-256</small></td><td><span class="y">Evidence seal</span></td><td>Every finding hash-chained with SHA-256, signed by a hardware key, attested against Google's roots</td></tr>
+      <tr><td class="part">WorkManager<small>network or GNSS time</small></td><td><span class="y">RERA clock</span></td><td>The 30-day repair deadline, reminders, and a re-scan that proves the fix</td></tr>
+    </tbody>
+  </table>
+  <div class="proof"><span class="tag y">0 bytes uploaded</span><span>Mic, camera and notifications only. No INTERNET permission, so this prints nothing:</span><code>aapt2 dump permissions thattu.apk | grep INTERNET</code></div>
+  <div class="foot"><span class="brand"><img src="../assets/tikki.svg" alt="">Thattu</span><span>4 / 10</span></div>
+</section>
+
+<!-- 5. Measured results -->
+<section class="slide" id="s5">
+  <div class="kicker"><b>05</b> Measured results</div>
+  <h1>Numbers you can <em>re-run yourself.</em></h1>
+  <div class="tiles" style="grid-template-columns: repeat(3, 1fr); margin-top:40px; gap:24px">
+    <div class="tile"><div class="n">2 / 2</div><div class="l">hollow tiles found on the blind board</div><div class="s">live demo, simulated taps through the app's own pipeline</div></div>
+    <div class="tile"><div class="n">≤0.33<small> mm</small></div><div class="l">crack width error from 1.5 mm up</div><div class="s">every printed crack in its BRE 251 band at 3, 5 and 10 px per mm</div></div>
+    <div class="tile"><div class="n">3,000<small> / 3,000</small></div><div class="l">random forgeries caught by the seal</div><div class="s">edits, deletions, reorders and duplicates</div></div>
+    <div class="tile"><div class="n teal">280</div><div class="l">automated tests in Kotlin, Python, JS</div><div class="s">every push, on GitHub Actions</div></div>
+    <div class="tile"><div class="n teal">1e-12</div><div class="l">parity between app, trainer and web demo</div><div class="s">one algorithm, three languages, cannot drift</div></div>
+    <div class="tile"><div class="n teal">0 bytes</div><div class="l">uploaded. Audio and photos never leave the phone</div><div class="s">no INTERNET permission in the manifest</div></div>
+  </div>
+  <p class="src"><span class="tag">Honest status</span>&nbsp; Tap accuracy above is on synthetic taps. Real-floor accuracy is being measured on a phone with the in-app tap recorder and will be published as measured, not estimated.</p>
+  <div class="foot"><span class="brand"><img src="../assets/tikki.svg" alt="">Thattu</span><span>5 / 10</span></div>
+</section>
+
+<!-- 6. Who pays -->
+<section class="slide" id="s6">
+  <div class="kicker"><b>06</b> Who pays and how much</div>
+  <h1>Fix it <em>before</em> RERA, not after.</h1>
+  <div class="price-wrap">
+    <div class="hero-price">
+      <span class="tag y" style="align-self:flex-start">Homebuyer</span>
+      <div class="n" style="margin-top:20px">₹499</div>
+      <div class="l">per flat, one sealed report</div>
+      <div class="s">Sold on handover day through Play, builder handover kits and home-loan lenders.</div>
+      <div class="vs">A human snagging visit costs <b>₹8,000 to ₹18,000</b>. Thattu is <b>16x cheaper</b>, and its report can't be quietly edited.</div>
+    </div>
+    <div class="plans">
+      <div class="plan"><div class="n">₹4,999<small> / year</small></div><div class="l">Housing society licence</div><div class="s">every flat, common areas, repeat-defect dashboard</div></div>
+      <div class="plan"><div class="n">₹99<small> / unit</small></div><div class="l">Builder QA licence</div><div class="s">pre-handover pass, CSV snag list per tower</div></div>
+      <div class="plan"><div class="n">₹199<small> / pair</small></div><div class="l">Tenant move-in and move-out</div><div class="s">settles the deposit, via rental platforms</div></div>
+      <div class="plan"><div class="n">₹299<small> / cert</small></div><div class="l">Lender or insurer certificate</div><div class="s">free for the buyer, the lender pays</div></div>
+      <div class="plan wide"><div class="n">&gt;65%</div><div><div class="l">contribution margin per report, after 18% GST and store fee</div><div class="s">Everything runs on the buyer's phone: no server inference, no storage, no per-report cost.</div></div></div>
+    </div>
+  </div>
+  <p class="src">Prices are hypotheses we are testing with Bengaluru buyers and snagging firms, not validated numbers. Human snagging cost: <a href="https://www.snagmash360.in/blogs/home-inspection-cost-guide/">snagmash360 cost guide</a>.</p>
+  <div class="foot"><span class="brand"><img src="../assets/tikki.svg" alt="">Thattu</span><span>6 / 10</span></div>
+</section>
+
+<!-- 7. Market size -->
+<section class="slide" id="s7">
+  <div class="kicker"><b>07</b> Market size</div>
+  <h1>A <em>$1.68B</em> market. Today's tool is a coin.</h1>
+  <div class="market">
+    <div>
+      <div class="bars">
+        <div class="bar" style="height:66%"><span class="v">$1.11B</span><span class="y">2025</span></div>
+        <div class="bar b2" style="height:100%"><span class="v">$1.68B</span><span class="y">2031</span></div>
+      </div>
+      <p style="font-size:24px;color:var(--muted);margin:76px 0 0">India building inspection services, 7.01% CAGR</p>
+    </div>
+    <div class="funnel">
+      <div class="fstep"><div class="n">3,95,625</div><div class="l">new homes sold in India's top 7 cities in 2025<small>Anarock</small></div></div>
+      <div class="fstep"><div class="n">1,00,220</div><div class="l">sold in Q3 2026 alone, 16,670 in Bengaluru<small>Anarock via Business Today, Sep 2026</small></div></div>
+      <div class="fstep"><div class="n t">₹1 crore</div><div class="l">a year if 5% of those buyers take one ₹499 report<small>buyer reports only; societies, builders and lenders come on top</small></div></div>
+    </div>
+  </div>
+  <p class="src">Sources: market, <a href="https://www.techsciresearch.com/">TechSci Research</a>, India building inspection services 2025 to 2031 · sales, Anarock · snagging prices, <a href="https://www.snagmash360.in/blogs/home-inspection-cost-guide/">snagmash360</a></p>
+  <div class="foot"><span class="brand"><img src="../assets/tikki.svg" alt="">Thattu</span><span>7 / 10</span></div>
+</section>
+
+<!-- 8. Competition -->
+<section class="slide" id="s8">
+  <div class="kicker"><b>08</b> Competition</div>
+  <h1>326 entries. <em>One working hollow-tile tester.</em></h1>
+  <table style="font-size:25px">
+    <thead><tr><th>Who</th><th>Hears hollow tiles</th><th>Signed evidence</th><th>Runs the RERA follow-up</th><th>Offline</th></tr></thead>
+    <tbody>
+      <tr><td class="part">Coin by ear<small>what buyers do today</small></td><td class="mid">Guess</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td class="part">Snagging firm<small>₹8,000 to ₹18,000 a visit</small></td><td class="mid">Expert ear</td><td class="no">PDF, disputable</td><td class="no">No</td><td class="no">One visit</td></tr>
+      <tr><td class="part">TileTap, HomeAudit-AI, GharCheck<small>same idea, Builders Cup</small></td><td class="no">Idea page, no code</td><td class="no">No</td><td class="no">No</td><td class="no">n/a</td></tr>
+      <tr><td class="part">SealWalk, Saakshi, BlinkBack<small>signed proof, other jobs</small></td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td><td class="mid">Partly</td></tr>
+      <tr class="us"><td class="part">Thattu<small>working app + live demo</small></td><td class="yes">Yes, measured</td><td class="yes">Hardware key + attestation</td><td class="yes">30-day clock, notice, re-scan</td><td class="yes">100%</td></tr>
+    </tbody>
+  </table>
+  <p class="src" style="font-size:22px;color:var(--muted)">The top-scored entries (Knot, PaadRaksha, BlinkBack) solve other problems. The closest past placer is <b style="color:var(--ink)">Pune Tree Rakshak</b>, 1st runner-up at iQOO's 2026 Pune City Battle with AI-verified evidence and automated legal reporting. Thattu is that pattern for homes: <b style="color:var(--yellow)">Detect, Prove, Enforce.</b></p>
+  <div class="foot"><span>From a scan of 326 public Builders Cup repositories, 20 Dec 2026</span><span>8 / 10</span></div>
+</section>
+
+<!-- 9. Finale plan -->
+<section class="slide" id="s9">
+  <div class="kicker"><b>09</b> Finale plan · iQOO 16 · 30 hours</div>
+  <h1>Move the brain onto the <em>NPU.</em></h1>
+  <div class="finale">
+    <div class="fcard"><div class="h">Gemma 4 E2B on the phone</div><span class="chip npu">LiteRT-LM · Hexagon NPU (QNN)</span><div class="d">Explains each report and drafts the RERA notice in English, Kannada and Hindi. Every number is checked by our fact firewall before it is shown.</div></div>
+    <div class="fcard"><div class="h">Tiny CNN tap classifier</div><span class="chip">TFLite · GPU, CPU fallback</span><div class="d">Trained on spectra from the in-app tap recorder. The current linear model stays as the parity baseline and fallback.</div></div>
+    <div class="fcard"><div class="h">Offline voice guidance</div><span class="chip">Android TTS · sherpa-onnx</span><div class="d">"Tap the next tile." Spoken steps and a spoken verdict in Kannada and Hindi, hands free on site.</div></div>
+    <div class="fcard"><div class="h">Live per-step ms readout</div><span class="chip">capture · FFT · score · verdict</span><div class="d">Judges see the pipeline run on the iQOO 16 instead of trusting it. Times are sealed into the report.</div></div>
+    <div class="fcard"><div class="h">Heat check</div><span class="chip">PowerManager thermal status</span><div class="d">When the phone runs hot, skip the LLM and use the template notice. Battery and heat logged per inspection.</div></div>
+    <div class="fcard"><div class="h">Lock rule</div><span class="chip">3 independent signs</span><div class="d">"Hollow" only when the acoustic score, repeat taps and contrast with neighbouring tiles all agree. Otherwise "check by hand".</div></div>
+  </div>
+  <div class="quote">
+    <div>Reskilll's NPU guide: NPU inference plus sensor data gives <b>"maximum device engagement"</b>. Thattu is sensors first, NPU second.</div>
+    <div>At iQOO's 2026 Grand Finale, <b>Tokito ran Qwen3 1.7B on the Hexagon NPU</b>. On-device AI on real sensors is the winning pattern.</div>
+  </div>
+  <div class="foot"><span class="brand"><img src="../assets/tikki.svg" alt="">Thattu</span><span>9 / 10</span></div>
+</section>
+
+<!-- 10. Team -->
+<section class="slide" id="s10">
+  <div class="kicker"><b>10</b> The team</div>
+  <h1>Two builders, <em>one phone,</em> every flat in India.</h1>
+  <div class="team">
+    <div class="person">
+      <div class="avatar">Sj</div>
+      <div><div class="nm">Srija Malhar</div><div class="gh"><a href="https://github.com/SrijaMalhar">github.com/SrijaMalhar</a></div><div class="rl">Instruments, evidence chain and on-device AI. Leads the iQOO 16 finale build.</div></div>
+    </div>
+    <div class="person">
+      <div class="avatar y">Sy</div>
+      <div><div class="nm">Sriya Malhar</div><div class="gh"><a href="https://github.com/Sriyamalhar">github.com/Sriyamalhar</a></div><div class="rl">Kannada and Hindi across the whole app, and the buyer-facing report and society features.</div></div>
+    </div>
+  </div>
+  <div class="links">
+    <div class="lk"><div class="k">Live demo</div><div class="v"><a href="https://srijamalhar.github.io/thattu/">srijamalhar.github.io/thattu</a></div></div>
+    <div class="lk"><div class="k">Code</div><div class="v"><a href="https://github.com/SrijaMalhar/thattu">github.com/SrijaMalhar/thattu</a></div></div>
+    <div class="lk"><div class="k">APK</div><div class="v"><a href="https://github.com/SrijaMalhar/thattu/releases/latest">github.com/SrijaMalhar/thattu/releases</a></div></div>
+  </div>
+  <div class="sign-off"><img src="../assets/tikki.svg" alt="">Tap. Prove. Fix.</div>
+  <div class="foot"><span>iQOO Builders Cup 2026 · Smart Living</span><span>10 / 10</span></div>
+</section>
+
+<script>
+  // Fit each 1920 x 1080 slide to the window width on screen. Print uses the real size.
+  function fit() {
+    const s = Math.min(1, (window.innerWidth - 20) / 1920);
+    document.querySelectorAll('.slide').forEach((el) => {
+      el.style.transform = s < 1 ? `scale(${s})` : '';
+      el.style.marginBottom = s < 1 ? `${-1080 * (1 - s) + 24}px` : '40px';
+      el.style.marginLeft = s < 1 ? '10px' : 'auto';
+    });
+  }
+  if (!matchMedia('print').matches) { addEventListener('resize', fit); fit(); }
+</script>
+</body>
+</html>
