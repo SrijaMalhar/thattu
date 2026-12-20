@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Thattu · See it prove itself</title>
+  <meta name="description" content="A one-minute, self-running tour: open a sealed Thattu report, watch every check pass, edit one record, and watch the seal catch it.">
+  <meta name="theme-color" content="#0F2C35">
+  <link rel="icon" href="assets/tikki.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="demo/style.css">
+  <style>
+    .wt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .wt-step { color: var(--muted); font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+    .wt-track { height: 8px; background: var(--panel-2); border-radius: 999px; overflow: hidden; margin: 10px 0 16px; }
+    .wt-bar { height: 100%; width: 0; background: var(--teal); border-radius: 999px; transition: width .6s ease; }
+    .wt-title { margin: 0 0 6px; font-size: 22px; }
+    .wt-caption { margin: 0 0 14px; color: var(--muted); max-width: 60ch; }
+    .status { font-size: 16px; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <img class="hero-mascot" src="assets/tikki.svg" alt="Tikki the gecko" width="96" height="96">
+    <div>
+      <h1>See it prove itself <span class="pill">Thattu</span></h1>
+      <p class="tagline">One minute. No setup. Watch a report defend itself.</p>
+      <p class="sub">This runs the real verifier on a real sealed report. It opens the file, checks it, then edits a single record so you can watch the seal catch the change. Want to drive it yourself? Open the <a href="verify.html">full verifier</a>.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="card" id="stage">
+        <div class="wt-head">
+          <h2 class="wt-title" id="wt-title">Starting the tour…</h2>
+          <span class="wt-step" id="wt-step">Step 1 of 5</span>
+        </div>
+        <div class="wt-track"><div class="wt-bar" id="wt-progress"></div></div>
+        <p class="wt-caption" id="wt-caption">Loading a sealed report from the evidence vault.</p>
+
+        <p class="status" id="wt-verdict" hidden></p>
+        <ul class="checks" id="wt-checks" hidden></ul>
+
+        <h2>Records</h2>
+        <ol class="records" id="wt-records"></ol>
+      </div>
+
+      <div class="card" id="wt-done" hidden>
+        <h2>That is the whole guarantee</h2>
+        <p class="muted">A Thattu report either verifies exactly as the phone sealed it, or it does not verify at all. In the test suite, 3,000 random forgeries are thrown at the chain and every one is caught.</p>
+        <div class="row">
+          <a class="btn" href="verify.html">Verify a real report yourself</a>
+          <button id="wt-replay" class="btn ghost">Play the tour again</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="./">Live demo</a> · <a href="verify.html">Full verifier</a> · <a href="https://github.com/SrijaMalhar/thattu">Source on GitHub</a></p>
+  </footer>
+
+  <script type="module" src="demo/walkthrough.js"></script>
+</body>
+</html>
