@@ -67,6 +67,9 @@ jobs:
           cp app/build/outputs/apk/release/*.apk "dist/thattu-${{ steps.v.outputs.tag }}.apk"
           cp app/build/outputs/apk/debug/*.apk "dist/thattu-${{ steps.v.outputs.tag }}-debug.apk"
           cd dist && sha256sum *.apk > SHA256SUMS.txt && cat SHA256SUMS.txt
+          AAPT2="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2"
+          "$AAPT2" dump permissions "thattu-${{ steps.v.outputs.tag }}.apk" > ../permissions.txt
+          if grep -q "android.permission.INTERNET" ../permissions.txt; then echo "::error::release APK asks for INTERNET"; exit 1; fi
           size=$(du -k "thattu-${{ steps.v.outputs.tag }}.apk" | cut -f1)
           echo "size_mb=$(awk "BEGIN{printf \"%.1f\", ${size}/1024}")" >> "$GITHUB_OUTPUT"
 
@@ -81,6 +84,11 @@ jobs:
           - Release APK: ${{ steps.apk.outputs.size_mb }} MB, shrunk with R8, signed with the ${SIGNED_WITH}.
           - Debug APK: the same app unshrunk, in case a phone refuses the release build.
           - Check the download: \`sha256sum -c SHA256SUMS.txt\`.
+          - No internet permission: \`aapt2 dump permissions thattu-${{ steps.v.outputs.tag }}.apk | grep INTERNET\` prints nothing. The full list:
+
+          \`\`\`
+          $(cat permissions.txt)
+          \`\`\`
 
           No account, no network needed: every measurement and every signature happens on the phone.
           Try the [live web demo](https://srijamalhar.github.io/thattu/) first if you have no Android phone at hand.

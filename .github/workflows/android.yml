@@ -50,6 +50,18 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 30
 
+      - name: Prove the release APK never asks for the internet
+        if: success()
+        run: |
+          AAPT2="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2"
+          apk=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          "$AAPT2" dump permissions "$apk" | tee permissions.txt
+          { echo '### Permissions in the release APK'; echo '```'; cat permissions.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if grep -q "android.permission.INTERNET" permissions.txt; then
+            echo "::error::The release APK asks for INTERNET. Thattu promises 0 bytes uploaded; find the dependency that added it."
+            exit 1
+          fi
+
       - name: Report the release APK size
         if: success()
         run: du -h app/build/outputs/apk/release/*.apk | tee -a "$GITHUB_STEP_SUMMARY"
