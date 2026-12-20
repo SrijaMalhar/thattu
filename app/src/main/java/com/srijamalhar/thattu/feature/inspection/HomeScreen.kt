@@ -38,6 +38,7 @@ import com.srijamalhar.thattu.ui.components.SectionCard
 import com.srijamalhar.thattu.ui.locale.LanguageSwitch
 import com.srijamalhar.thattu.ui.navigation.Routes
 import com.srijamalhar.thattu.ui.theme.Brand
+import com.srijamalhar.thattu.ui.theme.ThemeSwitch
 
 private data class Entry(val route: String, @StringRes val title: Int, @StringRes val line: Int)
 
@@ -81,14 +82,15 @@ fun HomeScreen(onOpen: (String) -> Unit) {
             )
             Column(Modifier.padding(start = 12.dp)) {
                 Text(stringResource(R.string.app_name), style = MaterialTheme.typography.displaySmall)
-                Text(stringResource(R.string.tagline), color = Brand.Yellow, style = MaterialTheme.typography.titleMedium)
+                Text(stringResource(R.string.tagline), color = Brand.Heading, style = MaterialTheme.typography.titleMedium)
             }
         }
         MutedText(stringResource(R.string.home_intro))
         LanguageSwitch()
+        ThemeSwitch()
         Card(
             modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp).clickable { onOpen(Routes.INSPECT) },
-            colors = CardDefaults.cardColors(containerColor = Brand.Yellow, contentColor = Brand.Background),
+            colors = CardDefaults.cardColors(containerColor = Brand.Yellow, contentColor = Brand.OnYellow),
         ) {
             Column(Modifier.padding(16.dp)) {
                 Text(stringResource(R.string.title_inspect), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)

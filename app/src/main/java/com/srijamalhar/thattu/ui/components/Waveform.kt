@@ -49,6 +49,6 @@ fun Waveform(samples: FloatArray, onsetIndex: Int, color: Color) {
             drawLine(color, Offset(x.toFloat(), mid - hi / peak * (mid - 4)), Offset(x.toFloat(), mid - lo / peak * (mid - 4)), 1.5f)
         }
         val onsetX = onsetIndex.toFloat() / samples.size * size.width
-        drawLine(Brand.Yellow, Offset(onsetX, 0f), Offset(onsetX, size.height), 2f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 8f)))
+        drawLine(Brand.Heading, Offset(onsetX, 0f), Offset(onsetX, size.height), 2f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 8f)))
     }
 }

@@ -342,4 +342,7 @@
     <string name="taps_deleted">%1$s ಅಳಿಸಲಾಗಿದೆ.</string>
     <string name="taps_too_few">ಕೇವಲ %1$d ತಟ್ಟು ಕೇಳಿಸಿತು. ಸುಮಾರು ಒಂದು ಸೆಕೆಂಡ್ ಅಂತರದಲ್ಲಿ %2$d ರಿಂದ 10 ಬಾರಿ ತಟ್ಟಿ, ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ.</string>
     <string name="taps_saved">%2$d ತಟ್ಟುಗಳೊಂದಿಗೆ %1$s ಉಳಿಸಲಾಗಿದೆ.</string>
+    <string name="theme_label">ಪರದೆಯ ಬಣ್ಣ</string>
+    <string name="theme_dark">ಗಾಢ</string>
+    <string name="theme_light">ತಿಳಿ, ಬಿಸಿಲಿಗೆ</string>
 </resources>

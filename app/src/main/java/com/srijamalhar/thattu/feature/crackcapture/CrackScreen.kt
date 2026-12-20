@@ -103,7 +103,7 @@ fun CrackScreen(onBack: () -> Unit) {
             SectionCard {
                 Text(stringResource(R.string.crack_widest, "%.2f".format(Locale.ROOT, m.maxWidthMm)), style = MaterialTheme.typography.headlineSmall)
                 if (m.category.needsEngineer) {
-                    VerdictChip(stringResource(R.string.crack_show_engineer, stringResource(categoryLabel(m.category))), Verdict.Bad, onColor = Brand.Ink)
+                    VerdictChip(stringResource(R.string.crack_show_engineer, stringResource(categoryLabel(m.category))), Verdict.Bad, onColor = Brand.OnStrong)
                 } else {
                     VerdictChip(stringResource(categoryLabel(m.category)), if (m.category.ordinal >= 2) Verdict.Warn else Verdict.Good)
                 }

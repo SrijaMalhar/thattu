@@ -62,7 +62,7 @@ fun EvidenceVaultScreen(onBack: () -> Unit) {
             if (state.chainIntact) {
                 VerdictChip(pluralStringResource(R.plurals.vault_chain_intact, state.rows.size, state.rows.size), Verdict.Good)
             } else {
-                VerdictChip(stringResource(R.string.vault_chain_broken), Verdict.Bad, onColor = Brand.Ink)
+                VerdictChip(stringResource(R.string.vault_chain_broken), Verdict.Bad, onColor = Brand.OnStrong)
             }
             if (state.clockIssues.isNotEmpty()) {
                 VerdictChip(stringResource(R.string.vault_clock_changed), Verdict.Warn)
@@ -101,7 +101,7 @@ fun EvidenceVaultScreen(onBack: () -> Unit) {
                 Text(payload, fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = Brand.Muted)
                 when (state.sealValid) {
                     true -> VerdictChip(stringResource(R.string.vault_signature_verified, state.keyLevel.orEmpty()), Verdict.Good)
-                    false -> VerdictChip(stringResource(R.string.vault_signature_mismatch), Verdict.Bad, onColor = Brand.Ink)
+                    false -> VerdictChip(stringResource(R.string.vault_signature_mismatch), Verdict.Bad, onColor = Brand.OnStrong)
                     null -> Unit
                 }
                 val shareReport = stringResource(R.string.vault_share_report)

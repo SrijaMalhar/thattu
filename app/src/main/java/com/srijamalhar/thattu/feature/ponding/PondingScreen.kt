@@ -73,7 +73,7 @@ fun PondingScreen(onBack: () -> Unit) {
                 when (r.verdict) {
                     PondingVerdict.SPREADING -> VerdictChip(stringResource(R.string.ponding_spreading), Verdict.Warn)
                     PondingVerdict.REACHES_DRAIN -> VerdictChip(stringResource(R.string.ponding_reaches), Verdict.Good)
-                    PondingVerdict.PONDS_AWAY -> VerdictChip(stringResource(R.string.ponding_pools), Verdict.Bad, onColor = Brand.Ink)
+                    PondingVerdict.PONDS_AWAY -> VerdictChip(stringResource(R.string.ponding_pools), Verdict.Bad, onColor = Brand.OnStrong)
                 }
                 Text(stringResource(R.string.ponding_wet_fraction, (r.wetFraction * 100).toInt()), style = MaterialTheme.typography.bodyLarge)
                 r.flowDeg?.let { MutedText(stringResource(R.string.ponding_flow, it.toInt())) }

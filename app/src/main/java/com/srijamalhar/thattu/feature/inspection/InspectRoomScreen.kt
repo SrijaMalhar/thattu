@@ -57,7 +57,7 @@ fun InspectRoomScreen(onBack: () -> Unit, onOpen: (String) -> Unit) {
             }
         } else {
             val card = remember(current, records) { RoomPlan.card(current.room, records, current.startedAt) }
-            Text(stringResource(roomName(current.room)), style = MaterialTheme.typography.titleLarge, color = Brand.Yellow)
+            Text(stringResource(roomName(current.room)), style = MaterialTheme.typography.titleLarge, color = Brand.Heading)
             val next = card.next
             Text(
                 if (next == null) stringResource(R.string.inspect_all_done) else stringResource(R.string.inspect_next, stringResource(stepTitle(next))),

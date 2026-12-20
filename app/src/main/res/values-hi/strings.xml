@@ -342,4 +342,7 @@
     <string name="taps_deleted">%1$s हटाया गया।</string>
     <string name="taps_too_few">सिर्फ़ %1$d ठोक सुनाई दी। लगभग एक-एक सेकंड के अंतर पर %2$d से 10 बार ठोकें, और फिर से रिकॉर्ड करें।</string>
     <string name="taps_saved">%1$s को %2$d ठोक के साथ सहेजा गया।</string>
+    <string name="theme_label">स्क्रीन का रंग</string>
+    <string name="theme_dark">गहरा</string>
+    <string name="theme_light">हल्का, धूप के लिए</string>
 </resources>

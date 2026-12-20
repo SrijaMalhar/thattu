@@ -79,7 +79,7 @@ fun OnboardingScreen(onInspect: () -> Unit, onHome: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge, color = Brand.Yellow)
+            Text(stringResource(R.string.app_name), style = MaterialTheme.typography.titleLarge, color = Brand.Heading)
             if (page < PAGES.lastIndex) TextButton(onClick = { finish(onHome) }) { Text(stringResource(R.string.onb_skip), color = Brand.Teal) }
         }
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {

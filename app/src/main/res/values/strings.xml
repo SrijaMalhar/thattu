@@ -361,4 +361,7 @@
     <string name="taps_deleted">Deleted %1$s.</string>
     <string name="taps_too_few">Heard only %1$d tap(s). Tap %2$d to 10 times, about a second apart, and record again.</string>
     <string name="taps_saved">Saved %1$s with %2$d taps.</string>
+    <string name="theme_label">Screen colours</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light, for sunlight</string>
 </resources>

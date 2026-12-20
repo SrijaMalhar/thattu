@@ -41,8 +41,8 @@ fun TimelineScreen(onBack: () -> Unit) {
             SectionCard {
                 Text("${spot.location} · ${spot.room}", style = MaterialTheme.typography.titleMedium)
                 when (spot.change) {
-                    Change.NEW_DEFECT -> VerdictChip(stringResource(R.string.change_new_defect), Verdict.Bad, onColor = Brand.Ink)
-                    Change.WORSENED -> VerdictChip(stringResource(R.string.change_worsened), Verdict.Bad, onColor = Brand.Ink)
+                    Change.NEW_DEFECT -> VerdictChip(stringResource(R.string.change_new_defect), Verdict.Bad, onColor = Brand.OnStrong)
+                    Change.WORSENED -> VerdictChip(stringResource(R.string.change_worsened), Verdict.Bad, onColor = Brand.OnStrong)
                     Change.STILL_DEFECTIVE -> VerdictChip(stringResource(R.string.change_still_defective), Verdict.Warn)
                     Change.FIXED -> VerdictChip(stringResource(R.string.change_fixed), Verdict.Good)
                     Change.OK -> VerdictChip(stringResource(R.string.change_ok), Verdict.Good)
