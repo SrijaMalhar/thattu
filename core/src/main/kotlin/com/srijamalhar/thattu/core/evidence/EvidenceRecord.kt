@@ -2,7 +2,7 @@ package com.srijamalhar.thattu.core.evidence
 
 import java.time.Instant
 
-enum class TestKind { TAP, SLOPE, DRAIN, PONDING, CRACK, DAMP, PHOTO, NOTE }
+enum class TestKind { TAP, SLOPE, DRAIN, PONDING, CRACK, DAMP, PHOTO, NOTE, WITNESS }
 
 data class Measurement(val value: Double, val unit: String)
 
