@@ -247,6 +247,8 @@
     <string name="vault_signature_verified">हस्ताक्षर की पुष्टि हुई · कुंजी %1$s में</string>
     <string name="vault_signature_mismatch">हस्ताक्षर मेल नहीं खाता</string>
     <string name="vault_share_report_file">रिपोर्ट फ़ाइल शेयर करें</string>
+    <string name="vault_share_pdf">फ़्लैट रिपोर्ट PDF के रूप में साझा करें</string>
+    <string name="vault_share_pdf_chooser">PDF और उसकी प्रमाण फ़ाइल भेजें</string>
     <string name="vault_share_report">रिपोर्ट शेयर करें</string>
     <string name="vault_verify_hint">कोई भी इसे अपने ब्राउज़र में srijamalhar.github.io/thattu/verify.html पर जाँच सकता है।</string>
     <string name="vault_attestation_heading">कुंजी सत्यापन</string>

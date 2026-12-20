@@ -28,6 +28,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import com.srijamalhar.thattu.core.report.FlatReport
+import com.srijamalhar.thattu.core.rera.FlatDetails
+import com.srijamalhar.thattu.data.prefs.ProfileStore
+import com.srijamalhar.thattu.platform.report.PdfReportWriter
+import kotlinx.coroutines.flow.first
+import java.io.File
+import java.time.LocalDate
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -57,7 +64,11 @@ data class VaultState(
 class EvidenceVaultViewModel(
     private val evidence: EvidenceRepository,
     private val signer: KeystoreSigner,
+    private val profile: ProfileStore? = null,
 ) : ViewModel() {
+
+    /** The records the current seal covers, so the PDF shows exactly what was sealed. */
+    private var sealedRecords: List<EvidenceRecord> = emptyList()
 
     private val _state = MutableStateFlow(VaultState())
     val state: StateFlow<VaultState> = _state.asStateFlow()
@@ -92,6 +103,7 @@ class EvidenceVaultViewModel(
                     val chain = evidence.chain()
                     val seal = ReportSeal.seal(chain, signer)
                     val bundle = ReportBundle.encode(chain.records, seal, signer.attestationChain)
+                    sealedRecords = chain.records
                     Sealed(seal.toQrPayload(), seal.matches(chain), signer.securityLevel, bundle)
                 }
             }
@@ -118,6 +130,20 @@ class EvidenceVaultViewModel(
         }
     }
 
+    /**
+     * Writes the sealed snapshot as a one-flat PDF (spec item A2) into [dir]. Null until sealed. The PDF is
+     * the readable view; the .thattu.json bundle shared with it is what the verifier checks.
+     */
+    suspend fun exportPdf(dir: File): File? {
+        val payload = _state.value.sealPayload ?: return null
+        val records = sealedRecords.takeIf { it.isNotEmpty() } ?: return null
+        val flat = profile?.details?.first() ?: FlatDetails()
+        return withContext(Dispatchers.Default) {
+            val report = FlatReport.build(records, payload, flat, _state.value.attestation)
+            PdfReportWriter.write(report, File(dir, "thattu-report-${LocalDate.now()}.pdf"))
+        }
+    }
+
     fun clear() {
         viewModelScope.launch { evidence.clear() }
     }
@@ -130,7 +156,7 @@ class EvidenceVaultViewModel(
 
     companion object {
         fun factory(container: AppContainer) = viewModelFactory {
-            initializer { EvidenceVaultViewModel(container.evidence, container.signer) }
+            initializer { EvidenceVaultViewModel(container.evidence, container.signer, container.profile) }
         }
     }
 }

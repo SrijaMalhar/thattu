@@ -247,6 +247,8 @@
     <string name="vault_signature_verified">ಸಹಿ ದೃಢೀಕರಿಸಲಾಗಿದೆ · ಕೀಲಿ %1$s ನಲ್ಲಿದೆ</string>
     <string name="vault_signature_mismatch">ಸಹಿ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ</string>
     <string name="vault_share_report_file">ವರದಿ ಫೈಲ್ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="vault_share_pdf">ಫ್ಲ್ಯಾಟ್ ವರದಿಯನ್ನು PDF ಆಗಿ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="vault_share_pdf_chooser">PDF ಮತ್ತು ಅದರ ಸಾಕ್ಷ್ಯ ಫೈಲ್ ಕಳುಹಿಸಿ</string>
     <string name="vault_share_report">ವರದಿ ಹಂಚಿಕೊಳ್ಳಿ</string>
     <string name="vault_verify_hint">ಯಾರು ಬೇಕಾದರೂ ತಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ srijamalhar.github.io/thattu/verify.html ನಲ್ಲಿ ಇದನ್ನು ಪರಿಶೀಲಿಸಬಹುದು.</string>
     <string name="vault_attestation_heading">ಕೀಲಿ ದೃಢೀಕರಣ</string>

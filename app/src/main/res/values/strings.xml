@@ -264,6 +264,8 @@
     <string name="vault_signature_verified">Signature verified · key in %1$s</string>
     <string name="vault_signature_mismatch">Signature does not match</string>
     <string name="vault_share_report_file">Share report file</string>
+    <string name="vault_share_pdf">Share the flat report as a PDF</string>
+    <string name="vault_share_pdf_chooser">Send the PDF and its proof file</string>
     <string name="vault_share_report">Share report</string>
     <string name="vault_verify_hint">Anyone can check it at srijamalhar.github.io/thattu/verify.html, in their browser.</string>
     <string name="vault_attestation_heading">Key attestation</string>

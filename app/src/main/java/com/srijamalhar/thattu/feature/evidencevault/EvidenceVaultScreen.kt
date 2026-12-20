@@ -14,6 +14,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
@@ -41,12 +42,14 @@ import com.srijamalhar.thattu.ui.theme.Verdict
 import java.io.File
 import java.time.LocalDate
 import java.util.Locale
+import kotlinx.coroutines.launch
 
 @Composable
 fun EvidenceVaultScreen(onBack: () -> Unit) {
     val vm: EvidenceVaultViewModel = viewModel(factory = EvidenceVaultViewModel.factory(appContainer()))
     val state by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
 
     ScreenFrame(stringResource(R.string.title_vault), onBack) {
         MutedText(stringResource(R.string.vault_intro))
@@ -113,6 +116,20 @@ fun EvidenceVaultScreen(onBack: () -> Unit) {
                             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         context.startActivity(Intent.createChooser(send, shareReport))
                     }) { Text(stringResource(R.string.vault_share_report_file)) }
+                    val sharePdf = stringResource(R.string.vault_share_pdf_chooser)
+                    OutlinedButton(onClick = {
+                        scope.launch {
+                            val dir = File(context.cacheDir, "exports").apply { mkdirs() }
+                            val pdf = vm.exportPdf(dir) ?: return@launch
+                            val json = File(dir, "thattu-report-${LocalDate.now()}.thattu.json").apply { writeText(bundle) }
+                            val uris = arrayListOf(pdf, json).map { FileProvider.getUriForFile(context, "${context.packageName}.files", it) }
+                            val send = Intent(Intent.ACTION_SEND_MULTIPLE)
+                                .setType("*/*")
+                                .putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(uris))
+                                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                            context.startActivity(Intent.createChooser(send, sharePdf))
+                        }
+                    }) { Text(stringResource(R.string.vault_share_pdf)) }
                     MutedText(stringResource(R.string.vault_verify_hint))
                 }
             }
