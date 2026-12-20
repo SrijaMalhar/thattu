@@ -257,6 +257,7 @@ class ScreensSmokeTest {
             R.string.title_tenancy to R.string.tenancy_start_move_out,
             R.string.title_vault to R.string.vault_seal,
             R.string.title_rera to R.string.rera_save_details,
+            R.string.title_inspect to R.string.room_bathroom,
         )
     }
 }

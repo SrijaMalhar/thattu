@@ -10,12 +10,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,6 +30,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.ui.components.MutedText
@@ -81,6 +86,16 @@ fun HomeScreen(onOpen: (String) -> Unit) {
         }
         MutedText(stringResource(R.string.home_intro))
         LanguageSwitch()
+        Card(
+            modifier = Modifier.fillMaxWidth().heightIn(min = 72.dp).clickable { onOpen(Routes.INSPECT) },
+            colors = CardDefaults.cardColors(containerColor = Brand.Yellow, contentColor = Brand.Background),
+        ) {
+            Column(Modifier.padding(16.dp)) {
+                Text(stringResource(R.string.title_inspect), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.line_inspect), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        Text(stringResource(R.string.home_my_flat), style = MaterialTheme.typography.titleSmall, color = Brand.Muted)
         for (e in entries) {
             SectionCard(Modifier.clickable { onOpen(e.route) }) {
                 Text(stringResource(e.title), style = MaterialTheme.typography.titleMedium)

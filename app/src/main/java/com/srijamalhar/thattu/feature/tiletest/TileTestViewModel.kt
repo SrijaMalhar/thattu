@@ -62,6 +62,7 @@ class TileTestViewModel(
     private val mic: MicSource,
     private val evidence: EvidenceRepository,
     model: LinearTapModel? = null,
+    private val onInference: (Double) -> Unit = {},
 ) : ViewModel() {
 
     private val modelScorer = model?.let { ModelScorer(it) }
@@ -109,6 +110,7 @@ class TileTestViewModel(
     fun clearBoard() = _state.update { it.copy(results = emptyMap(), selected = TILE_LABELS.first(), lastLabel = null) }
 
     private suspend fun onTap(window: TapWindow) {
+        val started = System.nanoTime()
         val features = withContext(Dispatchers.Default) {
             TapFeatureExtractor.extract(window.samples, mic.sampleRate, window.onsetIndex)
         }
@@ -129,6 +131,7 @@ class TileTestViewModel(
             _state.update { it.copy(message = UiText.res(R.string.tile_calibrate_first)) }
             return
         }
+        onInference((System.nanoTime() - started) / 1e6)
         val label = current.selected
         val reasons = scorer?.explain(features).orEmpty()
         val results = current.results + (label to TileResult(assessment, features, reasons))
@@ -167,7 +170,9 @@ class TileTestViewModel(
 
     companion object {
         fun factory(container: AppContainer) = viewModelFactory {
-            initializer { TileTestViewModel(container.mic, container.evidence, container.tapModel) }
+            initializer {
+                TileTestViewModel(container.mic, container.evidence, container.tapModel, container.perf::inference).also { vm -> container.inspection.value?.let { vm.setRoom(it.room.recordName) } }
+            }
         }
 
         private fun sha256(samples: FloatArray): String {

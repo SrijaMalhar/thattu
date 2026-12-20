@@ -126,7 +126,9 @@ class CrackViewModel(private val evidence: EvidenceRepository) : ViewModel() {
 
     companion object {
         fun factory(container: AppContainer) = viewModelFactory {
-            initializer { CrackViewModel(container.evidence) }
+            initializer {
+                CrackViewModel(container.evidence).also { vm -> container.inspection.value?.let { vm.setRoom(it.room.recordName) } }
+            }
         }
     }
 }

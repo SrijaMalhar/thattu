@@ -61,6 +61,8 @@ class PondingViewModel(private val evidence: EvidenceRepository) : ViewModel() {
         _state.update { it.copy(phase = PondingPhase.TRACKING, reading = null, wet = null, saved = false, message = UiText.res(R.string.ponding_pour_now)) }
     }
 
+    fun setRoom(room: String) = _state.update { it.copy(room = room) }
+
     fun stop() {
         tracker = null
         _state.update { it.copy(phase = PondingPhase.DONE) }
@@ -94,7 +96,9 @@ class PondingViewModel(private val evidence: EvidenceRepository) : ViewModel() {
 
     companion object {
         fun factory(container: AppContainer) = viewModelFactory {
-            initializer { PondingViewModel(container.evidence) }
+            initializer {
+                PondingViewModel(container.evidence).also { vm -> container.inspection.value?.let { vm.setRoom(it.room.recordName) } }
+            }
         }
     }
 }
