@@ -1,5 +1,14 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
+// Release versions come from the git tag: the release workflow passes -Pthattu.versionName=0.2.0
+// and -Pthattu.versionCode=<run number>. Local builds fall back to the values below.
+val thattuVersionName = (findProperty("thattu.versionName") as String?) ?: "0.2.0"
+val thattuVersionCode = (findProperty("thattu.versionCode") as String?)?.toIntOrNull() ?: 2
+
+// A stable release key, if the four THATTU_* secrets are set. Without them the release APK is signed
+// with the debug key so it still installs, which is what a judge downloading it needs.
+val releaseKeystore = System.getenv("THATTU_KEYSTORE_PATH")?.let { file(it) }?.takeIf { it.exists() }
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -15,15 +24,28 @@ android {
         applicationId = "com.srijamalhar.thattu"
         minSdk = 29
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = thattuVersionCode
+        versionName = thattuVersionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = releaseKeystore
+                storePassword = System.getenv("THATTU_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("THATTU_KEY_ALIAS")
+                keyPassword = System.getenv("THATTU_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 
