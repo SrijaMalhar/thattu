@@ -76,7 +76,36 @@ class ScreensSmokeTest {
             assertInApp("leaving '$title'")
         }
 
+        openHiddenRecorder()
         switchLanguages()
+    }
+
+    /**
+     * The tap recorder is a team tool, so it is not on the home list. It must stay reachable by a
+     * long-press on the version label, and must not come back as a home entry.
+     */
+    private fun openHiddenRecorder() {
+        launchHome()
+        val recorder = english.getString(R.string.title_record_taps)
+        val versionPattern = Pattern.compile(Pattern.quote(english.getString(R.string.home_version, "")) + ".+")
+        var label: UiObject2? = null
+        for (attempt in 1..8) {
+            label = retryStale { device.findObject(By.text(versionPattern)) }
+            if (label != null) break
+            retryStale { device.findObject(By.scrollable(true))?.scroll(Direction.DOWN, 0.5f) }
+        }
+        assertNotNull("version label is missing from the home screen", label)
+        assertEquals("'$recorder' should not be a home entry", null, device.findObject(By.text(recorder)))
+        val pressed = retryStale { device.findObject(By.text(versionPattern))?.let { it.longClick(); true } }
+        assertTrue("could not long-press the version label", pressed == true)
+        val opened = device.wait(Until.findObject(By.text(recorder)), 10_000)
+        settle()
+        assertInApp("opening the hidden tap recorder")
+        capture("10-record-taps-hidden")
+        assertNotNull("long-pressing the version label did not open '$recorder'", opened)
+        device.pressBack()
+        settle()
+        assertInApp("leaving the tap recorder")
     }
 
     /** Taps ಕನ್ನಡ, then हिन्दी, checks the home screen really changed language each time, then goes back to English. */
@@ -228,7 +257,6 @@ class ScreensSmokeTest {
             R.string.title_tenancy to R.string.tenancy_start_move_out,
             R.string.title_vault to R.string.vault_seal,
             R.string.title_rera to R.string.rera_save_details,
-            R.string.title_record_taps to null,
         )
     }
 }

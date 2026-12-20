@@ -34,6 +34,8 @@
 
     <string name="home_mascot">टिक्की छिपकली</string>
     <string name="home_intro">आपका फ़ोन एक घर निरीक्षक बन जाता है जो सुनता है कि दीवारों के पीछे क्या है। सब कुछ इसी फ़ोन पर चलता है।</string>
+    <string name="home_version">संस्करण %1$s</string>
+    <string name="home_version_long_press">डेटासेट के लिए टैप रिकॉर्डर खोलें</string>
     <string name="title_tile">ठोक जाँच</string>
     <string name="line_tile">आवाज़ से खोखली टाइलें ढूँढें और उन्हें नक्शे पर रंगें</string>
     <string name="title_slope">फ़र्श की ढलान</string>

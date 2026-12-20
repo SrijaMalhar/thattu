@@ -3,7 +3,9 @@ package com.srijamalhar.thattu.feature.inspection
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,9 +19,11 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -41,11 +45,20 @@ private val entries = listOf(
     Entry(Routes.TENANCY, R.string.title_tenancy, R.string.line_tenancy),
     Entry(Routes.VAULT, R.string.title_vault, R.string.line_vault),
     Entry(Routes.RERA, R.string.title_rera, R.string.line_rera),
-    Entry(Routes.RECORD_TAPS, R.string.title_record_taps, R.string.line_record_taps),
 )
 
+/**
+ * Home shows only what a homebuyer needs. The tap recorder is a dataset tool for the team, so it sits
+ * behind a long-press on the version label instead of on the main list (spec item C7).
+ */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun HomeScreen(onOpen: (String) -> Unit) {
+    val context = LocalContext.current
+    val version = remember {
+        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "dev"
+    }
+    val recorderLabel = stringResource(R.string.home_version_long_press)
     Column(
         Modifier
             .fillMaxSize()
@@ -74,5 +87,18 @@ fun HomeScreen(onOpen: (String) -> Unit) {
                 MutedText(stringResource(e.line))
             }
         }
+        Text(
+            stringResource(R.string.home_version, version),
+            color = Brand.Muted,
+            style = MaterialTheme.typography.labelSmall,
+            modifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .combinedClickable(
+                    onClick = {},
+                    onLongClickLabel = recorderLabel,
+                    onLongClick = { onOpen(Routes.RECORD_TAPS) },
+                )
+                .padding(12.dp),
+        )
     }
 }

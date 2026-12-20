@@ -44,6 +44,8 @@
     <!-- Home -->
     <string name="home_mascot">Tikki the gecko</string>
     <string name="home_intro">Your phone becomes a home inspector that hears what\'s behind your walls. Everything runs on this phone.</string>
+    <string name="home_version">Version %1$s</string>
+    <string name="home_version_long_press">open the tap recorder for the dataset</string>
     <string name="title_tile">Tap test</string>
     <string name="line_tile">Find hollow tiles by sound and paint them on a map</string>
     <string name="title_slope">Floor slope</string>

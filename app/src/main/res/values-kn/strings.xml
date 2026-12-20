@@ -34,6 +34,8 @@
 
     <string name="home_mascot">ಟಿಕ್ಕಿ ಹಲ್ಲಿ</string>
     <string name="home_intro">ನಿಮ್ಮ ಫೋನ್ ಗೋಡೆಗಳ ಹಿಂದೆ ಏನಿದೆ ಎಂದು ಕೇಳಿಸಿಕೊಳ್ಳುವ ಮನೆ ತಪಾಸಣಾಧಿಕಾರಿಯಾಗುತ್ತದೆ. ಎಲ್ಲವೂ ಈ ಫೋನ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ.</string>
+    <string name="home_version">ಆವೃತ್ತಿ %1$s</string>
+    <string name="home_version_long_press">ಡೇಟಾಸೆಟ್‌ಗಾಗಿ ಟ್ಯಾಪ್ ರೆಕಾರ್ಡರ್ ತೆರೆಯಿರಿ</string>
     <string name="title_tile">ತಟ್ಟುವ ಪರೀಕ್ಷೆ</string>
     <string name="line_tile">ಶಬ್ದದಿಂದ ಟೊಳ್ಳು ಟೈಲ್‌ಗಳನ್ನು ಹುಡುಕಿ, ನಕ್ಷೆಯಲ್ಲಿ ಗುರುತಿಸಿ</string>
     <string name="title_slope">ನೆಲದ ಇಳಿಜಾರು</string>
