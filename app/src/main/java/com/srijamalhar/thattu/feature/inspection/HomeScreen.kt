@@ -43,6 +43,7 @@ import com.srijamalhar.thattu.ui.theme.ThemeSwitch
 private data class Entry(val route: String, @StringRes val title: Int, @StringRes val line: Int)
 
 private val entries = listOf(
+    Entry(Routes.DEVICE, R.string.title_device, R.string.line_device),
     Entry(Routes.TILE, R.string.title_tile, R.string.line_tile),
     Entry(Routes.SLOPE, R.string.title_slope, R.string.line_slope),
     Entry(Routes.PONDING, R.string.title_ponding, R.string.line_ponding),
