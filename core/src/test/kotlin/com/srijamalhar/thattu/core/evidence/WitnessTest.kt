@@ -109,3 +109,15 @@ class WitnessTest {
         assertNull(Witness.parseRequest("thattu1:" + "a".repeat(64)))
     }
 }
+
+/** The co-signed sample the web verifier also checks (docs/demo/test/witness.test.js): same answer in both. */
+class WitnessFixtureTest {
+    @Test
+    fun theSharedCoSignedSampleShowsTwoIndependentKeys() {
+        val text = java.io.File("../docs/demo/test/fixtures/witnessed.thattu.json").readText()
+        val check = ReportBundle.check(ReportBundle.decode(text)!!, Instant.parse("2026-12-21T00:00:00Z"))
+        assertTrue(check.intact)
+        assertEquals(2, check.independentKeys)
+        assertEquals("Society secretary, Block B", check.witnesses.single().role)
+    }
+}
