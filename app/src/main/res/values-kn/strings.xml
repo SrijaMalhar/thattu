@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ಕನ್ನಡ (Kannada). Machine-assisted first draft: a native speaker must proofread before release.
+    Keys and placeholders must match values/strings.xml; StringResourcesTest checks this.
+-->
+<resources>
+    <string name="app_name">ತಟ್ಟು</string>
+    <string name="tagline">ತಟ್ಟಿ. ಸಾಬೀತುಪಡಿಸಿ. ಸರಿಪಡಿಸಿ.</string>
+    <string name="reminder_channel">RERA ದುರಸ್ತಿ ಗಡುವುಗಳು</string>
+
+    <string name="language_label">ಭಾಷೆ</string>
+
+    <string name="back">← ಹಿಂದೆ</string>
+    <string name="clear">ಅಳಿಸಿ</string>
+    <string name="share">ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="stop">ನಿಲ್ಲಿಸಿ</string>
+    <string name="save_to_evidence">ಸಾಕ್ಷ್ಯಕ್ಕೆ ಉಳಿಸಿ</string>
+    <string name="saved_to_evidence">ಸಾಕ್ಷ್ಯಕ್ಕೆ ಉಳಿಸಲಾಗಿದೆ</string>
+    <string name="measurement_confidence">ಅಳತೆಯ ವಿಶ್ವಾಸ</string>
+    <string name="percent_confident">%1$d%% ವಿಶ್ವಾಸ</string>
+    <string name="percent_hollow">%1$d%% ಟೊಳ್ಳು</string>
+    <string name="camera_rationale">ಈ ಪರೀಕ್ಷೆಗೆ ತಟ್ಟುಗೆ ಕ್ಯಾಮೆರಾ ಬೇಕು. ಫೋಟೋಗಳು ಈ ಫೋನ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.</string>
+    <string name="camera_allow">ಕ್ಯಾಮೆರಾಗೆ ಅನುಮತಿ ನೀಡಿ</string>
+    <string name="camera_none">ಈ ಸಾಧನದಲ್ಲಿ ಕ್ಯಾಮೆರಾ ಕಂಡುಬಂದಿಲ್ಲ.</string>
+    <string name="camera_unavailable">ಕ್ಯಾಮೆರಾ ಲಭ್ಯವಿಲ್ಲ: %1$s</string>
+    <string name="camera_no_frame">ಕ್ಯಾಮೆರಾ ಇನ್ನೂ ಚಿತ್ರವನ್ನು ಕಳುಹಿಸಿಲ್ಲ.</string>
+    <string name="mic_unavailable">ಮೈಕ್ರೊಫೋನ್ ಲಭ್ಯವಿಲ್ಲ: %1$s</string>
+
+    <string name="room_living">ಹಾಲ್</string>
+    <string name="room_kitchen">ಅಡುಗೆಮನೆ</string>
+    <string name="room_bedroom">ಮಲಗುವ ಕೋಣೆ</string>
+    <string name="room_bathroom">ಸ್ನಾನಗೃಹ</string>
+    <string name="room_balcony">ಬಾಲ್ಕನಿ</string>
+
+    <string name="home_mascot">ಟಿಕ್ಕಿ ಹಲ್ಲಿ</string>
+    <string name="home_intro">ನಿಮ್ಮ ಫೋನ್ ಗೋಡೆಗಳ ಹಿಂದೆ ಏನಿದೆ ಎಂದು ಕೇಳಿಸಿಕೊಳ್ಳುವ ಮನೆ ತಪಾಸಣಾಧಿಕಾರಿಯಾಗುತ್ತದೆ. ಎಲ್ಲವೂ ಈ ಫೋನ್‌ನಲ್ಲೇ ನಡೆಯುತ್ತದೆ.</string>
+    <string name="title_tile">ತಟ್ಟುವ ಪರೀಕ್ಷೆ</string>
+    <string name="line_tile">ಶಬ್ದದಿಂದ ಟೊಳ್ಳು ಟೈಲ್‌ಗಳನ್ನು ಹುಡುಕಿ, ನಕ್ಷೆಯಲ್ಲಿ ಗುರುತಿಸಿ</string>
+    <string name="title_slope">ನೆಲದ ಇಳಿಜಾರು</string>
+    <string name="line_slope">ಸ್ನಾನಗೃಹ ಮತ್ತು ಬಾಲ್ಕನಿ ನೆಲ ಡ್ರೈನ್ ಕಡೆಗೆ ಇಳಿಯುತ್ತದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ</string>
+    <string name="title_ponding">ನೀರು ನಿಲ್ಲುವ ಪರೀಕ್ಷೆ</string>
+    <string name="line_ponding">ನೀರು ಸುರಿದು ಅದು ಡ್ರೈನ್ ತಲುಪುತ್ತದೆಯೇ ಎಂದು ನೋಡಿ</string>
+    <string name="title_crack">ಬಿರುಕಿನ ಅಗಲ</string>
+    <string name="line_crack">ನಾಣ್ಯ ಅಥವಾ ಅಳತೆಪಟ್ಟಿಯ ಹೋಲಿಕೆಯಲ್ಲಿ ಬಿರುಕನ್ನು ಮಿಲಿಮೀಟರ್‌ಗಳಲ್ಲಿ ಅಳೆಯಿರಿ</string>
+    <string name="title_timeline">ಆಸ್ತಿಯ ಆರೋಗ್ಯ</string>
+    <string name="line_timeline">ಕಾಲಕ್ರಮೇಣ ಮರುಸ್ಕ್ಯಾನ್: ದುರಸ್ತಿಗಳು, ಬೆಳೆಯುತ್ತಿರುವ ಬಿರುಕುಗಳು, ಹೊಸ ದೋಷಗಳು</string>
+    <string name="title_tenancy">ಮನೆಗೆ ಬರುವಾಗ ಮತ್ತು ಬಿಡುವಾಗ</string>
+    <string name="line_tenancy">ಯಾವ ಹಾನಿ ಮೊದಲೇ ಇತ್ತು ಎಂದು ಸಾಬೀತುಪಡಿಸಿ, ನಿಮ್ಮ ಠೇವಣಿಯನ್ನು ಉಳಿಸಿಕೊಳ್ಳಿ</string>
+    <string name="title_vault">ಸಾಕ್ಷ್ಯ ಭಂಡಾರ</string>
+    <string name="line_vault">ಪ್ರತಿ ಪತ್ತೆಯೂ ಹ್ಯಾಶ್ ಸರಪಳಿಯಲ್ಲಿ ಜೋಡಿಸಿ, QR ಕೋಡ್‌ನಿಂದ ಮುದ್ರೆ ಹಾಕಲಾಗಿದೆ</string>
+    <string name="title_rera">RERA ಗಡಿಯಾರ</string>
+    <string name="line_rera">ಬಿಲ್ಡರ್‌ನ 30 ದಿನಗಳನ್ನು ಗಮನಿಸಿ, ನೋಟಿಸ್ ಕರಡು ಮಾಡಿ</string>
+    <string name="title_record_taps">ತಟ್ಟುಗಳನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿ</string>
+    <string name="line_record_taps">ತಟ್ಟುವ ಮಾದರಿಗೆ ತರಬೇತಿ ನೀಡಲು ಗಟ್ಟಿ ಮತ್ತು ಟೊಳ್ಳು ತಟ್ಟುಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ</string>
+
+    <string name="tile_intro">ಪ್ರತಿ ಟೈಲ್ ಅನ್ನು ನಾಣ್ಯದಿಂದ ತಟ್ಟಿ. ಗಟ್ಟಿ ಟೈಲ್ ಟಕ್ ಎನ್ನುತ್ತದೆ; ಕೆಳಗೆ ಖಾಲಿ ಇರುವ ಟೈಲ್ ಚಿಕ್ಕ ಡೋಲಿನಂತೆ ಗುನುಗುತ್ತದೆ.</string>
+    <string name="tile_calibrate_heading">1 · ಕ್ಯಾಲಿಬ್ರೇಟ್ ಮಾಡಿ</string>
+    <string name="tile_calibrate_model">ತರಬೇತಿ ಪಡೆದ ಮಾದರಿ ತಟ್ಟುಗಳನ್ನು ಅಂದಾಜಿಸುತ್ತಿದೆ. ಗಟ್ಟಿ ಟೈಲ್ ಮೇಲೆ ಕ್ಯಾಲಿಬ್ರೇಟ್ ಮಾಡಿದರೆ ಈ ನೆಲದ ಸ್ವಂತ ಮಾನದಂಡಕ್ಕೆ ಬದಲಾಗುತ್ತದೆ.</string>
+    <string name="tile_calibrate_hint">ಗಟ್ಟಿ ಎಂದು ಖಚಿತವಿರುವ ಟೈಲ್ ಅನ್ನು ಮೂರು ಬಾರಿ ತಟ್ಟಿ. ಪ್ರತಿ ನೆಲದ ಶಬ್ದ ಬೇರೆ ಬೇರೆ.</string>
+    <string name="tile_calibrate">ಕ್ಯಾಲಿಬ್ರೇಟ್</string>
+    <string name="tile_recalibrate">ಮರು ಕ್ಯಾಲಿಬ್ರೇಟ್</string>
+    <string name="tile_heard_of">3ರಲ್ಲಿ %1$d ಕೇಳಿಸಿತು</string>
+    <string name="tile_calibrated">ಕ್ಯಾಲಿಬ್ರೇಟ್ ಆಗಿದೆ</string>
+    <string name="tile_tap_heading">2 · ನೆಲವನ್ನು ತಟ್ಟಿ</string>
+    <string name="tile_tap_hint">ಒಂದು ಟೈಲ್ ಆಯ್ಕೆ ಮಾಡಿ, ನಂತರ ಅದನ್ನು ತಟ್ಟಿ. ಆಯ್ಕೆ ತಾನಾಗಿಯೇ ಮುಂದಿನದಕ್ಕೆ ಸಾಗುತ್ತದೆ.</string>
+    <string name="tile_start_listening">ಕೇಳಲು ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="tile_stop_listening">ಕೇಳುವುದನ್ನು ನಿಲ್ಲಿಸಿ</string>
+    <string name="tile_listening">ಕೇಳುತ್ತಿದೆ</string>
+    <string name="tile_last_tap">ಕೊನೆಯ ತಟ್ಟು · ಟೈಲ್ %1$s</string>
+    <string name="tile_hollow_probability">ಟೊಳ್ಳಾಗಿರುವ ಸಂಭವನೀಯತೆ</string>
+    <string name="tile_stat_centroid">ಸೆಂಟ್ರಾಯ್ಡ್</string>
+    <string name="tile_stat_low_band">1 kHz ಗಿಂತ ಕಡಿಮೆ</string>
+    <string name="tile_stat_ring">ಗುನುಗುವ ಸಮಯ</string>
+    <string name="tile_stat_snr">ಕೋಣೆಯ ಶಬ್ದಕ್ಕಿಂತ</string>
+    <string name="tile_calibrate_first">ಮೊದಲು ಕ್ಯಾಲಿಬ್ರೇಟ್ ಮಾಡಿ: ಗಟ್ಟಿ ಎಂದು ಖಚಿತವಿರುವ ಟೈಲ್ ಅನ್ನು ಮೂರು ಬಾರಿ ತಟ್ಟಿ.</string>
+    <string name="tile_retake_message">ಆ ತಟ್ಟು ತುಂಬಾ ಮೆಲ್ಲಗಿತ್ತು ಅಥವಾ ಅತಿ ಜೋರಾಗಿತ್ತು. ಟೈಲ್ %1$s ಅನ್ನು ಮತ್ತೆ ತಟ್ಟಿ.</string>
+    <string name="verdict_solid">ಗಟ್ಟಿ</string>
+    <string name="verdict_uncertain">ಅನಿಶ್ಚಿತ</string>
+    <string name="verdict_hollow">ಟೊಳ್ಳು</string>
+    <string name="verdict_retake">ಮತ್ತೆ ತಟ್ಟಿ</string>
+
+    <string name="slope_intro">ಫೋನ್‌ನ ಮೇಲಿನ ಅಂಚು ಡ್ರೈನ್ ಕಡೆಗೆ ಇರುವಂತೆ ಅದನ್ನು ಸಮತಟ್ಟಾಗಿ ಇಡಿ. ಒಂದು ರೀಡಿಂಗ್ ತೆಗೆದುಕೊಳ್ಳಿ, ಅದೇ ಜಾಗದಲ್ಲಿ ಫೋನ್ ಅನ್ನು 180° ತಿರುಗಿಸಿ, ಇನ್ನೊಂದು ತೆಗೆದುಕೊಳ್ಳಿ. ತಿರುಗಿಸುವುದರಿಂದ ಸೆನ್ಸರ್‌ನ ಸ್ವಂತ ದೋಷ ರದ್ದಾಗುತ್ತದೆ.</string>
+    <string name="slope_no_sensor">ಈ ಫೋನ್‌ನಲ್ಲಿ ಗುರುತ್ವ ಸೆನ್ಸರ್ ಇಲ್ಲ.</string>
+    <string name="slope_live">ಈಗ: ಸಮತಲದಿಂದ %1$s°</string>
+    <string name="slope_reading_1">ರೀಡಿಂಗ್ 1</string>
+    <string name="slope_reading_2">180° ತಿರುಗಿಸಿ · ರೀಡಿಂಗ್ 2</string>
+    <string name="slope_done">ಮುಗಿದಿದೆ</string>
+    <string name="slope_hold_still">ಅಲ್ಲಾಡಿಸದೆ ಹಿಡಿಯಿರಿ…</string>
+    <string name="slope_start_over">ಮತ್ತೆ ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="slope_fall">ಪ್ರತಿ ಮೀಟರ್‌ಗೆ %1$s ಮಿಮೀ</string>
+    <string name="slope_detail">ಓರೆ %1$s° · ಡ್ರೈನ್ ಕಡೆಗೆ %2$s ಮಿಮೀ/ಮೀ</string>
+    <string name="slope_drains">ನೀರು ಹರಿಯುತ್ತದೆ</string>
+    <string name="slope_too_flat">ನೀರು ಹರಿಯಲು ತುಂಬಾ ಸಮತಟ್ಟು</string>
+    <string name="slope_falls_away">ಡ್ರೈನ್‌ನಿಂದ ದೂರಕ್ಕೆ ಇಳಿಯುತ್ತದೆ</string>
+    <string name="slope_naive">180° ತಿರುಗಿಸದಿದ್ದರೆ ಫೋನ್ %1$s ಮಿಮೀ/ಮೀ ತೋರಿಸುತ್ತಿತ್ತು.</string>
+    <string name="slope_no_readings">ಸೆನ್ಸರ್‌ನಿಂದ ರೀಡಿಂಗ್ ಬರಲಿಲ್ಲ. ಫೋನ್ ಅಲ್ಲಾಡದಂತೆ ಇಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="slope_sensor_stopped">ಸೆನ್ಸರ್ ನಿಂತಿತು: %1$s</string>
+
+    <string name="ponding_intro">ಕ್ರಾಸ್‌ಹೇರ್ ಡ್ರೈನ್ ಮೇಲೆ ಇರುವಂತೆ ಫೋನ್ ಅನ್ನು ನೆಲದ ಮೇಲೆ ಹಿಡಿಯಿರಿ. ಒಣ ನೆಲವನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿ, ನಂತರ ಒಂದು ಮಗ್ ನೀರು ಸುರಿದು ಅಲ್ಲಾಡದೆ ಇರಿ.</string>
+    <string name="ponding_wet_area">ಒದ್ದೆ ಭಾಗ</string>
+    <string name="ponding_record_dry">ಒಣ ನೆಲ ರೆಕಾರ್ಡ್ ಮಾಡಿ</string>
+    <string name="ponding_test_again">ಮತ್ತೆ ಪರೀಕ್ಷಿಸಿ</string>
+    <string name="ponding_pour_now">ಈಗ ಒಂದು ಮಗ್ ನೀರು ಸುರಿಯಿರಿ, ಫೋನ್ ಅಲ್ಲಾಡದಂತೆ ಹಿಡಿಯಿರಿ.</string>
+    <string name="ponding_spreading">ನೀರು ಇನ್ನೂ ಹರಡುತ್ತಿದೆ…</string>
+    <string name="ponding_reaches">ನೀರು ಡ್ರೈನ್ ತಲುಪುತ್ತದೆ</string>
+    <string name="ponding_pools">ನೀರು ಡ್ರೈನ್‌ನಿಂದ ದೂರ ನಿಲ್ಲುತ್ತದೆ</string>
+    <string name="ponding_wet_fraction">ನೋಟದ %1$d%% ಒದ್ದೆಯಾಗಿದೆ</string>
+    <string name="ponding_flow">ನೀರು ಚೌಕಟ್ಟಿನ ಮೇಲ್ಭಾಗದಿಂದ %1$d° ಕಡೆಗೆ ಸಾಗಿತು</string>
+    <string name="ponding_confidence">ಅಳತೆ %1$d%% ವಿಶ್ವಾಸ · %2$d ಚೌಕಟ್ಟುಗಳು</string>
+
+    <string name="crack_intro">ಬಿರುಕಿನ ಪಕ್ಕ ನಾಣ್ಯ ಅಥವಾ ಅಳತೆಪಟ್ಟಿ ಇಡಿ, ಎರಡೂ ಚೌಕಟ್ಟು ತುಂಬುವಂತೆ ಫೋಟೋ ತೆಗೆಯಿರಿ. ನಂತರ ಹೋಲಿಕೆ ವಸ್ತುವಿನ ಎರಡು ತುದಿಗಳನ್ನು ಸ್ಪರ್ಶಿಸಿ.</string>
+    <string name="crack_capture">ಫೋಟೋ ತೆಗೆಯಿರಿ</string>
+    <string name="crack_captured_wall">ತೆಗೆದ ಗೋಡೆಯ ಫೋಟೋ</string>
+    <string name="crack_detected">ಪತ್ತೆಯಾದ ಬಿರುಕು</string>
+    <string name="crack_reference_length">ಹೋಲಿಕೆ ಉದ್ದ (ಮಿಮೀ)</string>
+    <string name="crack_measure">ಅಳೆಯಿರಿ</string>
+    <string name="crack_measuring">ಅಳೆಯುತ್ತಿದೆ…</string>
+    <string name="crack_retake">ಮತ್ತೆ ತೆಗೆಯಿರಿ</string>
+    <string name="crack_widest">ಅತಿ ಅಗಲದ ಭಾಗದಲ್ಲಿ %1$s ಮಿಮೀ</string>
+    <string name="crack_show_engineer">%1$s: ರಚನಾ ಎಂಜಿನಿಯರ್‌ಗೆ ತೋರಿಸಿ</string>
+    <string name="crack_typical_width">ಸಾಮಾನ್ಯ ಅಗಲ</string>
+    <string name="crack_length">ಉದ್ದ</string>
+    <string name="crack_measurement">ಅಳತೆ</string>
+    <string name="crack_where">ಇದು ಎಲ್ಲಿದೆ?</string>
+    <string name="crack_tap_reference">ಹೋಲಿಕೆ ವಸ್ತುವಿನ ಎರಡೂ ತುದಿಗಳನ್ನು ಸ್ಪರ್ಶಿಸಿ, ಅದರ ಉದ್ದವನ್ನು ಮಿಲಿಮೀಟರ್‌ಗಳಲ್ಲಿ ನಮೂದಿಸಿ.</string>
+    <string name="crack_reference_too_close">ಎರಡು ಹೋಲಿಕೆ ಬಿಂದುಗಳು ತುಂಬಾ ಹತ್ತಿರವಿವೆ.</string>
+    <string name="crack_not_found">ಬಿರುಕು ಕಾಣಲಿಲ್ಲ. ಹತ್ತಿರ ಬನ್ನಿ, ಅಥವಾ ಗೋಡೆಗೆ ಪಕ್ಕದಿಂದ ಬೆಳಕು ಹಾಕಿ.</string>
+    <string name="crack_hairline">ಕೂದಲೆಳೆಯಷ್ಟು</string>
+    <string name="crack_fine">ಸೂಕ್ಷ್ಮ</string>
+    <string name="crack_slight">ಸ್ವಲ್ಪ</string>
+    <string name="crack_moderate">ಮಧ್ಯಮ</string>
+    <string name="crack_severe">ತೀವ್ರ</string>
+    <string name="crack_very_severe">ಅತಿ ತೀವ್ರ</string>
+
+    <string name="timeline_intro">ನೀವು ಪರೀಕ್ಷಿಸಿದ ಪ್ರತಿ ಜಾಗ, ಹಳೆಯ ರೀಡಿಂಗ್ ಮೊದಲು. ದುರಸ್ತಿ ಉಳಿದಿದೆಯೇ ಅಥವಾ ಬಿರುಕು ಬೆಳೆಯುತ್ತಿದೆಯೇ ಎಂದು ನೋಡಲು ಆ ಜಾಗವನ್ನು ಮತ್ತೆ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.</string>
+    <string name="timeline_empty">ಇನ್ನೂ ಏನೂ ದಾಖಲಾಗಿಲ್ಲ.</string>
+    <string name="change_new_defect">ಹೊಸ ದೋಷ</string>
+    <string name="change_worsened">ಹದಗೆಡುತ್ತಿದೆ</string>
+    <string name="change_still_defective">ಇನ್ನೂ ದೋಷವಿದೆ</string>
+    <string name="change_fixed">ದುರಸ್ತಿ ದೃಢೀಕರಿಸಲಾಗಿದೆ</string>
+    <string name="change_ok">ಸರಿಯಿದೆ</string>
+    <string name="reading_pools">ನೀರು ನಿಲ್ಲುತ್ತದೆ</string>
+    <string name="reading_drains">ನೀರು ಹರಿಯುತ್ತದೆ</string>
+    <string name="reading_not_recorded">ದಾಖಲಾಗಿಲ್ಲ</string>
+
+    <string name="tenancy_intro">ಮನೆಗೆ ಬರುವಾಗ ಮತ್ತು ಬಿಡುವಾಗ ಫ್ಲ್ಯಾಟ್ ಅನ್ನು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ. ಬರುವಾಗಿನ ಸ್ಕ್ಯಾನ್‌ನಲ್ಲಿ ಮೊದಲೇ ಇದ್ದ ಹಾನಿಗೆ ನೀವು ಹಣ ಕೊಡಬೇಕಿಲ್ಲ, ಸಹಿ ಮಾಡಿದ ದಾಖಲೆಗಳು ಅದನ್ನು ಸಾಬೀತುಪಡಿಸುತ್ತವೆ.</string>
+    <string name="tenancy_move_in_heading">ಬರುವಾಗಿನ ಸ್ಕ್ಯಾನ್</string>
+    <plurals name="tenancy_move_in_count">
+        <item quantity="one">ಇದುವರೆಗೆ %1$d ದಾಖಲೆ. ಪ್ರತಿ ಕೋಣೆಯಲ್ಲಿ ಪರೀಕ್ಷೆಗಳನ್ನು ಮಾಡಿ, ಮನೆ ಬಿಡುವ ದಿನ ಇಲ್ಲಿಗೆ ಮರಳಿ ಬನ್ನಿ.</item>
+        <item quantity="other">ಇದುವರೆಗೆ %1$d ದಾಖಲೆಗಳು. ಪ್ರತಿ ಕೋಣೆಯಲ್ಲಿ ಪರೀಕ್ಷೆಗಳನ್ನು ಮಾಡಿ, ಮನೆ ಬಿಡುವ ದಿನ ಇಲ್ಲಿಗೆ ಮರಳಿ ಬನ್ನಿ.</item>
+    </plurals>
+    <string name="tenancy_start_move_out">ಬಿಡುವಾಗಿನ ಸ್ಕ್ಯಾನ್ ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="tenancy_move_out_since">%1$s ರಿಂದ ಬಿಡುವಾಗಿನ ಸ್ಕ್ಯಾನ್</string>
+    <string name="tenancy_counts">ಬರುವಾಗಿನ ದಾಖಲೆಗಳು: %1$d · ಬಿಡುವಾಗಿನ ದಾಖಲೆಗಳು: %2$d. ಅದೇ ಕೋಣೆ ಮತ್ತು ಜಾಗದ ಹೆಸರುಗಳೊಂದಿಗೆ ಅದೇ ಜಾಗಗಳನ್ನು ಮತ್ತೆ ಪರೀಕ್ಷಿಸಿ.</string>
+    <string name="tenancy_back_to_move_in">ಬರುವಾಗಿನ ಸ್ಕ್ಯಾನ್‌ಗೆ ಹಿಂತಿರುಗಿ</string>
+    <string name="tenancy_no_defects">ಬಿಡುವಾಗ ಯಾವ ದೋಷವೂ ಇಲ್ಲ</string>
+    <string name="tenancy_no_defects_detail">ಬಿಡುವಾಗಿನ ಸ್ಕ್ಯಾನ್‌ನಲ್ಲಿ ಯಾವುದೂ ದೋಷದ ಮಿತಿಯನ್ನು ಮೀರಿಲ್ಲ.</string>
+    <string name="tenancy_chargeable">ಬಾಡಿಗೆ ಅವಧಿಯಲ್ಲಿ ಕಾಣಿಸಿಕೊಂಡದ್ದು ಅಥವಾ ಹೆಚ್ಚಾದದ್ದು</string>
+    <string name="tenancy_pre_existing_heading">ಬರುವಾಗಲೇ ಇದ್ದದ್ದು</string>
+    <string name="tenancy_new">ಬಾಡಿಗೆ ಅವಧಿಯಲ್ಲಿ ಹೊಸದು</string>
+    <string name="tenancy_worsened">ಬರುವಾಗಿಗಿಂತ ಹದಗೆಟ್ಟಿದೆ</string>
+    <string name="tenancy_pre_existing">ಮೊದಲೇ ಇತ್ತು</string>
+    <string name="tenancy_move_in_value">ಬರುವಾಗ: %1$s</string>
+    <string name="tenancy_move_out_value">ಬಿಡುವಾಗ: %1$s, %2$s ರಂದು</string>
+
+    <string name="vault_intro">ಪ್ರತಿ ಪತ್ತೆಯೂ ಅದರ ಹಿಂದಿನದರ SHA-256 ಹ್ಯಾಶ್ ಅನ್ನು ಹೊತ್ತಿರುತ್ತದೆ. ಮುದ್ರೆ ಹಾಕುವಾಗ, ಈ ಫೋನ್‌ನ ಸುರಕ್ಷಿತ ಹಾರ್ಡ್‌ವೇರ್‌ನಲ್ಲಿ ಬೀಗ ಹಾಕಿದ ಕೀಲಿಯಿಂದ ಕೊನೆಯ ಹ್ಯಾಶ್‌ಗೆ ಸಹಿ ಮಾಡಲಾಗುತ್ತದೆ.</string>
+    <string name="vault_seal">ವರದಿಗೆ ಮುದ್ರೆ ಹಾಕಿ</string>
+    <plurals name="vault_chain_intact">
+        <item quantity="one">ಸರಪಳಿ ಸುರಕ್ಷಿತ · %1$d ದಾಖಲೆ</item>
+        <item quantity="other">ಸರಪಳಿ ಸುರಕ್ಷಿತ · %1$d ದಾಖಲೆಗಳು</item>
+    </plurals>
+    <string name="vault_chain_broken">ಸರಪಳಿ ಮುರಿದಿದೆ</string>
+    <string name="vault_clock_changed">ತಪಾಸಣೆಯ ವೇಳೆ ಗಡಿಯಾರ ಬದಲಾಗಿದೆ</string>
+    <string name="duration_days">%1$d ದಿನಗಳು</string>
+    <string name="duration_hours">%1$d ಗಂಟೆ</string>
+    <string name="duration_minutes">%1$d ನಿಮಿಷ</string>
+    <string name="vault_steps_back">ದಾಖಲೆ %1$d (%2$s) ತನ್ನ ಹಿಂದಿನ ದಾಖಲೆಗಿಂತ %3$s ಮುಂಚಿನದಾಗಿದೆ.</string>
+    <string name="vault_in_future">ದಾಖಲೆ %1$d (%2$s) %3$s ಭವಿಷ್ಯದಲ್ಲಿದೆ.</string>
+    <string name="vault_wrong_at_anchor">ದಾಖಲೆ %1$d (%2$s) ಪ್ರಕಾರ ಫೋನ್ ಗಡಿಯಾರ ವಿಶ್ವಾಸಾರ್ಹ ಸಮಯದಿಂದ %3$s ವ್ಯತ್ಯಾಸದಲ್ಲಿತ್ತು.</string>
+    <string name="vault_check_clock">ಗಡಿಯಾರ ಪರಿಶೀಲಿಸಿ</string>
+    <string name="vault_clock_within">ಕೊನೆಯ ಪರಿಶೀಲನೆಯಲ್ಲಿ ಫೋನ್ ಗಡಿಯಾರ ವಿಶ್ವಾಸಾರ್ಹ ಸಮಯದ %1$s ಸೆಕೆಂಡ್ ಒಳಗಿತ್ತು.</string>
+    <string name="vault_clock_ahead">ಕೊನೆಯ ಪರಿಶೀಲನೆಯಲ್ಲಿ ಫೋನ್ ಗಡಿಯಾರ ವಿಶ್ವಾಸಾರ್ಹ ಸಮಯಕ್ಕಿಂತ %1$s ಸೆಕೆಂಡ್ ಮುಂದಿತ್ತು.</string>
+    <string name="vault_clock_behind">ಕೊನೆಯ ಪರಿಶೀಲನೆಯಲ್ಲಿ ಫೋನ್ ಗಡಿಯಾರ ವಿಶ್ವಾಸಾರ್ಹ ಸಮಯಕ್ಕಿಂತ %1$s ಸೆಕೆಂಡ್ ಹಿಂದಿತ್ತು.</string>
+    <string name="vault_no_trusted_time">ಈಗ ಈ ಫೋನ್‌ನಲ್ಲಿ ನೆಟ್‌ವರ್ಕ್ ಅಥವಾ ಉಪಗ್ರಹ ಸಮಯ ಲಭ್ಯವಿಲ್ಲ. ಇಂಟರ್ನೆಟ್‌ಗೆ ಸಂಪರ್ಕಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
+    <string name="vault_clock_checked">ಗಡಿಯಾರವನ್ನು %1$s ಜೊತೆ ಪರಿಶೀಲಿಸಲಾಗಿದೆ.</string>
+    <string name="time_source_network">ನೆಟ್‌ವರ್ಕ್ ಸಮಯ</string>
+    <string name="time_source_satellite">ಉಪಗ್ರಹ ಸಮಯ</string>
+    <string name="vault_could_not_seal">ಮುದ್ರೆ ಹಾಕಲಾಗಲಿಲ್ಲ: %1$s</string>
+    <string name="vault_signature_verified">ಸಹಿ ದೃಢೀಕರಿಸಲಾಗಿದೆ · ಕೀಲಿ %1$s ನಲ್ಲಿದೆ</string>
+    <string name="vault_signature_mismatch">ಸಹಿ ಹೊಂದಿಕೆಯಾಗುತ್ತಿಲ್ಲ</string>
+    <string name="vault_share_report_file">ವರದಿ ಫೈಲ್ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="vault_share_report">ವರದಿ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="vault_verify_hint">ಯಾರು ಬೇಕಾದರೂ ತಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ srijamalhar.github.io/thattu/verify.html ನಲ್ಲಿ ಇದನ್ನು ಪರಿಶೀಲಿಸಬಹುದು.</string>
+    <string name="vault_attestation_heading">ಕೀಲಿ ದೃಢೀಕರಣ</string>
+    <string name="vault_attested">ಮುದ್ರೆ ಕೀಲಿಯನ್ನು Google ದೃಢೀಕರಿಸಿದೆ · %1$s</string>
+    <string name="vault_not_attested">ಮುದ್ರೆ ಕೀಲಿ ದೃಢೀಕರಣಗೊಂಡಿಲ್ಲ</string>
+    <string name="boot_verified_locked">ಫೋನ್ ತಯಾರಕರು ಸಹಿ ಮಾಡಿದ ಸಾಫ್ಟ್‌ವೇರ್‌ನೊಂದಿಗೆ, ಲಾಕ್ ಆದ ಬೂಟ್‌ಲೋಡರ್ ಸಹಿತ ಆರಂಭವಾಗಿದೆ.</string>
+    <string name="boot_verified">ಫೋನ್ ತಯಾರಕರು ಸಹಿ ಮಾಡಿದ ಸಾಫ್ಟ್‌ವೇರ್‌ನೊಂದಿಗೆ ಆರಂಭವಾಗಿದೆ.</string>
+    <string name="boot_modified">ಫೋನ್ ಮಾರ್ಪಡಿಸಿದ ಸಿಸ್ಟಮ್ ಸಾಫ್ಟ್‌ವೇರ್‌ನಲ್ಲಿ ನಡೆಯುತ್ತಿದೆ, ಹಾಗಾಗಿ ಪರಿಶೀಲಕರು ಇದರ ರೀಡಿಂಗ್‌ಗಳನ್ನು ಕಡಿಮೆ ನಂಬಬಹುದು.</string>
+    <string name="boot_failed">ಫೋನ್‌ನ ಬೂಟ್ ಪರಿಶೀಲನೆ ವಿಫಲವಾಗಿದೆ.</string>
+    <string name="boot_unknown">ಫೋನ್ ತಾನು ಹೇಗೆ ಆರಂಭವಾಯಿತು ಎಂದು ತಿಳಿಸಲಿಲ್ಲ.</string>
+    <string name="vault_share_certificates">ಪ್ರಮಾಣಪತ್ರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="vault_share_attestation">ದೃಢೀಕರಣ ಪ್ರಮಾಣಪತ್ರಗಳನ್ನು ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="vault_empty">ಇನ್ನೂ ಯಾವ ಪತ್ತೆಯೂ ಇಲ್ಲ. ತಟ್ಟುವ ಪರೀಕ್ಷೆ ಅಥವಾ ಇಳಿಜಾರು ಪರಿಶೀಲನೆ ಮಾಡಿ.</string>
+
+    <string name="rera_intro">ಸೆಕ್ಷನ್ 14(3): ಸ್ವಾಧೀನದ ಐದು ವರ್ಷಗಳೊಳಗೆ ತಿಳಿಸಿದ ದೋಷಗಳನ್ನು ಬಿಲ್ಡರ್ 30 ದಿನಗಳೊಳಗೆ ಉಚಿತವಾಗಿ ಸರಿಪಡಿಸಬೇಕು.</string>
+    <string name="rera_your_flat">ನಿಮ್ಮ ಫ್ಲ್ಯಾಟ್</string>
+    <string name="rera_your_name">ನಿಮ್ಮ ಹೆಸರು</string>
+    <string name="rera_flat_number">ಫ್ಲ್ಯಾಟ್ ಸಂಖ್ಯೆ</string>
+    <string name="rera_project">ಯೋಜನೆ</string>
+    <string name="rera_registration">RERA ನೋಂದಣಿ</string>
+    <string name="rera_builder">ಬಿಲ್ಡರ್</string>
+    <string name="rera_save_details">ವಿವರಗಳನ್ನು ಉಳಿಸಿ</string>
+    <string name="rera_serve_heading">ನೋಟಿಸ್ ನೀಡಿ</string>
+    <string name="rera_possession_date">ಸ್ವಾಧೀನ ದಿನಾಂಕ (yyyy-mm-dd)</string>
+    <string name="rera_notice_date">ನೋಟಿಸ್ ದಿನಾಂಕ (yyyy-mm-dd)</string>
+    <string name="rera_start_clock">30 ದಿನಗಳ ಗಡಿಯಾರ ಪ್ರಾರಂಭಿಸಿ</string>
+    <plurals name="rera_days_left">
+        <item quantity="one">ಬಿಲ್ಡರ್‌ಗೆ %1$d ದಿನ ಉಳಿದಿದೆ</item>
+        <item quantity="other">ಬಿಲ್ಡರ್‌ಗೆ %1$d ದಿನಗಳು ಉಳಿದಿವೆ</item>
+    </plurals>
+    <plurals name="rera_days_past">
+        <item quantity="one">ಗಡುವು ಮುಗಿದು %1$d ದಿನ</item>
+        <item quantity="other">ಗಡುವು ಮುಗಿದು %1$d ದಿನಗಳು</item>
+    </plurals>
+    <string name="rera_repair_due">ದುರಸ್ತಿ ಗಡುವು %1$s</string>
+    <string name="stage_outside">5 ವರ್ಷದ ಅವಧಿ ಮೀರಿದೆ</string>
+    <string name="stage_awaiting">ಬಿಲ್ಡರ್‌ಗೆ ಇನ್ನೂ ಸಮಯವಿದೆ</string>
+    <string name="stage_rescan_due">ಮರುಸ್ಕ್ಯಾನ್ ಬಾಕಿ</string>
+    <string name="stage_escalate">K-RERA ಗೆ ದೂರು ನೀಡಿ</string>
+    <string name="rera_rescan_fixed">ಮರುಸ್ಕ್ಯಾನ್: ಸರಿಯಾಗಿದೆ</string>
+    <string name="rera_rescan_still_there">ಮರುಸ್ಕ್ಯಾನ್: ಇನ್ನೂ ಇದೆ</string>
+    <string name="rera_letter_notice">ದೋಷ ನೋಟಿಸ್</string>
+    <string name="rera_letter_complaint">K-RERA ಗೆ ದೂರಿನ ಕರಡು</string>
+    <string name="rera_error_possession">ಸ್ವಾಧೀನ ದಿನಾಂಕವನ್ನು yyyy-mm-dd ರೂಪದಲ್ಲಿ ನಮೂದಿಸಿ.</string>
+    <string name="rera_error_notice">ನೋಟಿಸ್ ದಿನಾಂಕವನ್ನು yyyy-mm-dd ರೂಪದಲ್ಲಿ ನಮೂದಿಸಿ.</string>
+    <string name="rera_error_order">ಸ್ವಾಧೀನಕ್ಕೂ ಮೊದಲು ನೋಟಿಸ್ ನೀಡಲು ಸಾಧ್ಯವಿಲ್ಲ.</string>
+    <string name="rera_notify_title">ಬಿಲ್ಡರ್‌ನ 30 ದಿನಗಳು ಮುಗಿದಿವೆ</string>
+    <string name="rera_notify_text">ದುರಸ್ತಿಯ ಗಡುವು %1$s ಆಗಿತ್ತು. ತಟ್ಟುವಿನಲ್ಲಿ ದೋಷಗಳನ್ನು ಮತ್ತೆ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.</string>
+
+    <string name="taps_intro">ನಿಜವಾದ ತಟ್ಟುಗಳ ಡೇಟಾಸೆಟ್ ನಿರ್ಮಿಸಿ. ಪ್ರತಿ ರೆಕಾರ್ಡಿಂಗ್‌ಗೆ ಒಂದು ಟೈಲ್: ಫೋನ್ ಅನ್ನು ಅದರಿಂದ 10 ರಿಂದ 20 ಸೆಂಮೀ ಮೇಲೆ, ಮೈಕ್ರೊಫೋನ್ ಕೆಳಮುಖವಾಗಿ ಹಿಡಿದು, ₹5 ನಾಣ್ಯದ ಅಂಚಿನಿಂದ ಸುಮಾರು ಒಂದು ಸೆಕೆಂಡ್ ಅಂತರದಲ್ಲಿ 5 ರಿಂದ 10 ಬಾರಿ ತಟ್ಟಿ.</string>
+    <string name="taps_no_raw_audio">ಈ ಫೋನ್‌ನಲ್ಲಿ ಕಚ್ಚಾ ಆಡಿಯೊ ಮೂಲವಿಲ್ಲ, ಹಾಗಾಗಿ ಶಬ್ದ ನಿಗ್ರಹವು ತಟ್ಟುಗಳನ್ನು ಮೆದುಗೊಳಿಸಬಹುದು. ಇವುಗಳಿಂದ ತರಬೇತಿ ನೀಡುವುದಾದರೆ ಇದನ್ನು ಗಮನಿಸಿ.</string>
+    <string name="taps_this_tile">ಈ ಟೈಲ್</string>
+    <string name="label_solid">ಗಟ್ಟಿ</string>
+    <string name="label_hollow">ಟೊಳ್ಳು</string>
+    <string name="taps_label_rule">ನಾಣ್ಯದ ತಟ್ಟು ಮತ್ತು ಇನ್ನೊಬ್ಬ ಕೇಳುಗರು ಒಪ್ಪಿದರೆ, ಅಥವಾ ನೀವೇ ಮಾಡಿದ ಖಾಲಿ ಜಾಗದ ಮೇಲಿದ್ದರೆ ಮಾತ್ರ ಟೈಲ್ ಅನ್ನು ಟೊಳ್ಳು ಎಂದು ಗುರುತಿಸಿ.</string>
+    <string name="taps_floor_type">ನೆಲದ ಬಗೆ (ವಿಟ್ರಿಫೈಡ್, ಸೆರಾಮಿಕ್, ಗ್ರಾನೈಟ್…)</string>
+    <string name="taps_room">ಕೋಣೆ</string>
+    <string name="taps_tile">ಟೈಲ್ (ಉದಾ. B3)</string>
+    <string name="taps_note">ಟಿಪ್ಪಣಿ (ಫ್ಯಾನ್ ಆನ್, ವಾಹನ ಸಂಚಾರ…)</string>
+    <string name="taps_counter">%1$d ತಟ್ಟುಗಳು · %2$d ಸೆ</string>
+    <string name="taps_stop_and_save">ನಿಲ್ಲಿಸಿ ಉಳಿಸಿ</string>
+    <string name="taps_discard">ತ್ಯಜಿಸಿ</string>
+    <string name="taps_start">ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="taps_dataset">ಡೇಟಾಸೆಟ್</string>
+    <string name="taps_solid_progress">ಗಟ್ಟಿ · %2$d ರಲ್ಲಿ %1$d</string>
+    <string name="taps_hollow_progress">ಟೊಳ್ಳು · %2$d ರಲ್ಲಿ %1$d</string>
+    <string name="taps_floor_types">ನೆಲದ ಬಗೆಗಳು: %1$s (%2$d ಬೇಕು)</string>
+    <string name="taps_none_yet">ಇನ್ನೂ ಇಲ್ಲ</string>
+    <string name="taps_enough">ತರಬೇತಿಗೆ ಸಾಕಷ್ಟಿದೆ</string>
+    <string name="taps_holdout">ಅಂತಿಮ ಪರಿಶೀಲನೆಗಾಗಿ, ಮಾದರಿ ಎಂದೂ ನೋಡದ ಕಟ್ಟಡದ ಕೆಲವು ರೆಕಾರ್ಡಿಂಗ್‌ಗಳನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಇಡಿ.</string>
+    <string name="taps_share_dataset">ಡೇಟಾಸೆಟ್ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="taps_share_chooser">ತಟ್ಟುಗಳ ಡೇಟಾಸೆಟ್ ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="taps_delete_last">ಕೊನೆಯದನ್ನು ಅಳಿಸಿ</string>
+    <string name="taps_train_command">ml/ ಒಳಗೆ ಅನ್‌ಜಿಪ್ ಮಾಡಿ, ಇದನ್ನು ಚಲಾಯಿಸಿ: %1$s</string>
+    <plurals name="taps_next_floor_types">
+        <item quantity="one">ಇನ್ನೂ %1$d ನೆಲದ ಬಗೆಯಲ್ಲಿ ರೆಕಾರ್ಡ್ ಮಾಡಿ.</item>
+        <item quantity="other">ಇನ್ನೂ %1$d ನೆಲದ ಬಗೆಗಳಲ್ಲಿ ರೆಕಾರ್ಡ್ ಮಾಡಿ.</item>
+    </plurals>
+    <plurals name="taps_next_solid">
+        <item quantity="one">ಇನ್ನೂ %1$d ಗಟ್ಟಿ ಟೈಲ್ ರೆಕಾರ್ಡ್ ಮಾಡಿ.</item>
+        <item quantity="other">ಇನ್ನೂ %1$d ಗಟ್ಟಿ ಟೈಲ್‌ಗಳನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿ.</item>
+    </plurals>
+    <plurals name="taps_next_hollow">
+        <item quantity="one">ಇನ್ನೂ %1$d ಟೊಳ್ಳು ಟೈಲ್ ರೆಕಾರ್ಡ್ ಮಾಡಿ.</item>
+        <item quantity="other">ಇನ್ನೂ %1$d ಟೊಳ್ಳು ಟೈಲ್‌ಗಳನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿ.</item>
+    </plurals>
+    <string name="taps_discarded">ರೆಕಾರ್ಡಿಂಗ್ ತ್ಯಜಿಸಲಾಗಿದೆ.</string>
+    <string name="taps_deleted">%1$s ಅಳಿಸಲಾಗಿದೆ.</string>
+    <string name="taps_too_few">ಕೇವಲ %1$d ತಟ್ಟು ಕೇಳಿಸಿತು. ಸುಮಾರು ಒಂದು ಸೆಕೆಂಡ್ ಅಂತರದಲ್ಲಿ %2$d ರಿಂದ 10 ಬಾರಿ ತಟ್ಟಿ, ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ.</string>
+    <string name="taps_saved">%2$d ತಟ್ಟುಗಳೊಂದಿಗೆ %1$s ಉಳಿಸಲಾಗಿದೆ.</string>
+</resources>
