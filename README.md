@@ -9,7 +9,7 @@
 [![On-device](https://img.shields.io/badge/measurements%20%2B%20evidence-100%25%20on%20device-2BB5A3)](#11-privacy-and-limits)
 [![Evidence](https://img.shields.io/badge/evidence-SHA--256%20chain%20%2B%20ECDSA%20P--256-F5B700)](#7-evidence-you-can-verify)
 [![Build](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml/badge.svg)](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml)
-[![Tests](https://img.shields.io/badge/tests-305%20across%203%20languages-6E56CF)](#9-verification)
+[![Tests](https://img.shields.io/badge/tests-315%20across%203%20languages-6E56CF)](#9-verification)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 ### Your phone becomes a home inspector that hears what's behind your walls.
@@ -40,10 +40,10 @@ Two minutes, no account, no internet. [JUDGES.md](JUDGES.md) has the same path w
 
 [![No INTERNET permission](https://img.shields.io/badge/permissions-no%20INTERNET-2BB5A3)](.github/workflows/android.yml) The app cannot upload anything: its manifest asks only for the microphone, camera, notifications, vibration and high-rate motion sensors. `aapt2 dump permissions thattu-v0.2.0-round2.apk | grep INTERNET` prints nothing, and [every build fails](.github/workflows/android.yml) if a library ever adds it. The only cloud AI in the project is the optional notice polisher and explainer on the **web demo**, which call the hackathon's reskill-console gateway with your own key. The app never does.
 
-<img src="docs/assets/stats.svg" alt="Measured so far: 400 of 400 hidden voids found on 200 simulated blind boards, 3,000 of 3,000 forgeries caught, crack width within 0.33 mm on the printed card, 305 tests, 0 bytes uploaded" width="100%">
+<img src="docs/assets/stats.svg" alt="Measured so far: 400 of 400 hidden voids found on 200 simulated blind boards, 3,000 of 3,000 forgeries caught, crack width within 0.33 mm on the printed card, 315 tests, 0 bytes uploaded" width="100%">
 
 <table><tr>
-<td align="center"><b>305</b><br/><sub>tests in Kotlin, Python, JS</sub></td>
+<td align="center"><b>315</b><br/><sub>tests in Kotlin, Python, JS</sub></td>
 <td align="center"><b>3,000 / 3,000</b><br/><sub>random forgeries caught</sub></td>
 <td align="center"><b>1e-12</b><br/><sub>Kotlin–Python–JS parity</sub></td>
 <td align="center"><b>100 · 100 · 100 · 100</b><br/><sub>Lighthouse, live demo</sub></td>
@@ -64,7 +64,7 @@ Don't take this README's word for anything. In a hurry, watch the [60-second gui
 |---|---|---|---|
 | 1 | Find the two hollow tiles on a blind 3×3 board | [Live demo](https://srijamalhar.github.io/thattu/) → **Tap test** | The heat-map marks the two tiles over voids |
 | 2 | Edit one evidence record after it has been sealed | Live demo → **Evidence**, or the [report verifier](https://srijamalhar.github.io/thattu/verify.html) → **Try a sample report** → **Edit a record** | The seal stops verifying, and the broken link is named |
-| 3 | Run every rule that makes a decision | `./gradlew :core:test` · `pytest` · `node --test` | 305 tests across Kotlin, Python and JavaScript |
+| 3 | Run every rule that makes a decision | `./gradlew :core:test` · `pytest` · `node --test` | 315 tests across Kotlin, Python and JavaScript |
 
 <img src="docs/assets/demo-preview.png" alt="Thattu live demo: blind tile board, floor slope and signed evidence vault" width="100%">
 
@@ -99,6 +99,7 @@ No judge should have to guess what has run where.
 | Crack meter | Tested on the computer against the printed card | Within 0.33 mm from crack B up ([kit](docs/kit/README.md)) |
 | Ponding tracker | Tested on the computer | Fixed scenes shared with the demo |
 | Evidence chain, seal, PDF report | Tested on the computer and on Android 14 in CI | 3,000 of 3,000 forgeries caught; every screen opened on an emulator per push |
+| Witness co-sign from a second phone | Tested on the computer and in the browser; two-phone run pending | The [verifier](https://srijamalhar.github.io/thattu/verify.html) shows "2 independent keys" on a sample co-signed in Kotlin |
 | Key attestation | Tested on the computer | Chain to Google's attestation roots, challenge and boot state checked |
 | Trusted time | Tested on the computer | Clock wound back or set ahead is caught |
 | Same-tile re-scan matching | Tested on the computer on synthetic granite | 0 of 40 impostor tiles pass |
@@ -421,7 +422,7 @@ flowchart LR
 | Module | What is tested | Tests |
 |---|---|---|
 | `core/acoustic` | FFT, spectrum, onset detection, streaming windows at any chunk size, features, scorer; **why bars whose pushes add up to the verdict**; Haptic Hammer spike gate (Cohen's d) | 29 |
-| `core/evidence` | Canonical JSON, chain breaks on edit, delete and reorder, seal and QR round trip, clock wound back or set ahead, key attestation chains, report files, time anchors; **3,000 random forgeries, every one caught** | 35 |
+| `core/evidence` | Canonical JSON, chain breaks on edit, delete and reorder, seal and QR round trip, clock wound back or set ahead, key attestation chains, report files, time anchors; **3,000 random forgeries, every one caught**; witness co-sign: two independent keys, a removed witness breaks the seal, a changed role or a self-witness is refused | 42 |
 | `core/slope` | Tilt, 180° reversal, drain verdicts | 10 |
 | `core/rera` | Liability window, 30-day clock, stages, letters list only real defects (tiles, drains, cracks, ponding), Kannada notice | 13 |
 | `core/model` | **Python–Kotlin parity:** the exported tap model gives the same probability to 1e-12; JSON reader | 4 |
@@ -436,10 +437,10 @@ flowchart LR
 | `core/timeline` | Repairs, crack growth, new defects; move-in vs move-out, cracks that widened during a tenancy | 6 |
 | `app` | Evidence rows round-trip through Room without changing the hash; every string translated into Kannada and Hindi, no hard-coded on-screen text, language switch and next-step messages | 19 |
 | `ml` | Feature physics, onsets, dataset loader, training pipeline, reads a recording saved by the app; crack dataset labeller (budget cap, strict answer parsing, vote reconciliation, licence records), gateway mocked | 62 |
-| `docs/demo` | **Parity with Kotlin:** identical tap features, byte-identical canonical JSON, same RERA deadlines, crack and ponding results to 1e-12, report files and key attestation, clock rules, society summary; slope; tamper detection; random-forgery sweep; cost-of-handover calculator; Tikki report explanation and the AI notice polisher with its date-and-head guardrail, and a two-model side-by-side compare (prompt shape, gateway request, fact preservation, per-model error isolation); the guided verifier walkthrough; business model and unit economics; **200 simulated blind boards: 400 of 400 voids found, 6 false alarms in 1,400 solid taps** | 57 |
-| | | **305** |
+| `docs/demo` | **Parity with Kotlin:** identical tap features, byte-identical canonical JSON, same RERA deadlines, crack and ponding results to 1e-12, report files and key attestation, clock rules, society summary; slope; tamper detection; random-forgery sweep; cost-of-handover calculator; Tikki report explanation and the AI notice polisher with its date-and-head guardrail, and a two-model side-by-side compare (prompt shape, gateway request, fact preservation, per-model error isolation); the guided verifier walkthrough; business model and unit economics; **200 simulated blind boards: 400 of 400 voids found, 6 false alarms in 1,400 solid taps**; witness co-sign checked on a report co-signed in Kotlin | 60 |
+| | | **315** |
 
-Every push runs all 305 tests and builds the debug APK on GitHub Actions; the APK from the latest
+Every push runs all 315 tests and builds the debug APK on GitHub Actions; the APK from the latest
 [build](https://github.com/SrijaMalhar/thattu/actions/workflows/android.yml) can be installed on any Android 10+ phone.
 
 **What the numbers do not show yet.** The training pipeline reaches 99.8% grouped-CV accuracy on **synthetic** taps,
@@ -453,7 +454,7 @@ held-out building.
 
 | Phase | Scope | Status |
 |---|---|---|
-| **Done** (Dec 9 to 20) | Tap, slope, crack, ponding and tenancy instruments; hash-chained evidence sealed by a hardware key with attestation; RERA 30-day clock and notice in Kannada; trusted time; report verifier, a 60-second verifier walkthrough and society dashboard on the web; a licence-tracked, multi-model crack dataset pipeline; the whole app in English, Kannada and Hindi; onboarding and a guided "Inspect a room" flow ending on a room card; why bars on every tap; a battery and heat ledger per inspection; a fact firewall for any model text; a signed release APK from a tag; 305 tests | Shipped |
+| **Done** (Dec 9 to 20) | Tap, slope, crack, ponding and tenancy instruments; hash-chained evidence sealed by a hardware key with attestation; RERA 30-day clock and notice in Kannada; trusted time; report verifier, a 60-second verifier walkthrough and society dashboard on the web; a licence-tracked, multi-model crack dataset pipeline; the whole app in English, Kannada and Hindi; onboarding and a guided "Inspect a room" flow ending on a room card; why bars on every tap; a battery and heat ledger per inspection; a fact firewall for any model text; a signed release APK from a tag; 315 tests | Shipped |
 | **Next** (Dec 21 to 25) | Real tap dataset and a bundled model, Haptic Hammer spike on real tiles, demo video | In progress |
 | **Finale** (30 h on the iQOO 16) | Tap model on the NPU via LiteRT, on-device LLM with a fact firewall, voice in 3 languages, ARCore heat map | Planned: [finale plan](docs/finale-plan.md) |
 
