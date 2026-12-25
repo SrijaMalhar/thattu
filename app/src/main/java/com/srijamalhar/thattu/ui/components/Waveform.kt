@@ -7,6 +7,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import com.srijamalhar.thattu.R
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -19,12 +23,14 @@ import kotlin.math.max
 /** Min/max envelope of one tap with a dashed marker at its onset. */
 @Composable
 fun Waveform(samples: FloatArray, onsetIndex: Int, color: Color) {
+    val description = stringResource(R.string.waveform_a11y)
     Canvas(
         Modifier
             .fillMaxWidth()
             .height(90.dp)
             .clip(RoundedCornerShape(10.dp))
-            .background(Brand.Background),
+            .background(Brand.Background)
+            .semantics { contentDescription = description },
     ) {
         val mid = size.height / 2
         var peak = 1e-6f
@@ -43,6 +49,6 @@ fun Waveform(samples: FloatArray, onsetIndex: Int, color: Color) {
             drawLine(color, Offset(x.toFloat(), mid - hi / peak * (mid - 4)), Offset(x.toFloat(), mid - lo / peak * (mid - 4)), 1.5f)
         }
         val onsetX = onsetIndex.toFloat() / samples.size * size.width
-        drawLine(Brand.Yellow, Offset(onsetX, 0f), Offset(onsetX, size.height), 2f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 8f)))
+        drawLine(Brand.Heading, Offset(onsetX, 0f), Offset(onsetX, size.height), 2f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 8f)))
     }
 }

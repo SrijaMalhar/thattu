@@ -2,6 +2,7 @@
 
 import { verifyAttestation, fromB64 } from "./attest.js";
 import { EvidenceChain, fromQrPayload, isValid } from "./evidence.js";
+import { checkWitnesses, independentKeys } from "./witness.js";
 
 export const FORMAT = "thattu-report-1";
 
@@ -29,7 +30,8 @@ export function decodeBundle(text) {
     if (root.format !== FORMAT) return null;
     const seal = fromQrPayload(root.seal);
     if (!seal || !Array.isArray(root.records)) return null;
-    return { records: root.records.map(toRecord), seal, attestation: (root.attestation || []).map(fromB64) };
+    const witnessAttestation = Object.fromEntries(Object.entries(root.witness_attestation || {}).map(([fp, certs]) => [fp, certs.map(fromB64)]));
+    return { records: root.records.map(toRecord), seal, attestation: (root.attestation || []).map(fromB64), witnessAttestation };
   } catch {
     return null;
   }
@@ -71,6 +73,7 @@ export async function checkBundle(bundle, now = Date.now()) {
   const headMatches = (await chain.head()) === bundle.seal.head;
   const attestation = bundle.attestation.length ? await verifyAttestation(bundle.attestation, bundle.seal.publicKey, now) : null;
   const clock = clockIssues(bundle.records, now);
+  const witnesses = await checkWitnesses(bundle.records, bundle.seal.publicKey, bundle.witnessAttestation || {}, now);
   return {
     anchor: latestAnchor(bundle.records),
     records: bundle.records.length,
@@ -79,6 +82,8 @@ export async function checkBundle(bundle, now = Date.now()) {
     headMatches,
     attestation,
     clockIssues: clock,
+    witnesses,
+    independentKeys: independentKeys(witnesses),
     intact: broken === -1 && sealValid && headMatches,
   };
 }

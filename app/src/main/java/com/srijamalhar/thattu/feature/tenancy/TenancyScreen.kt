@@ -76,7 +76,7 @@ private fun FindingCard(f: TenancyFinding) {
     SectionCard {
         Text("${f.location} · ${f.room}", style = MaterialTheme.typography.titleMedium)
         when (f.status) {
-            TenancyStatus.NEW_DURING_TENANCY -> VerdictChip(stringResource(R.string.tenancy_new), Verdict.Bad, onColor = Brand.Ink)
+            TenancyStatus.NEW_DURING_TENANCY -> VerdictChip(stringResource(R.string.tenancy_new), Verdict.Bad, onColor = Brand.OnStrong)
             TenancyStatus.WORSENED_DURING_TENANCY -> VerdictChip(stringResource(R.string.tenancy_worsened), Verdict.Warn)
             TenancyStatus.PRE_EXISTING -> VerdictChip(stringResource(R.string.tenancy_pre_existing), Verdict.Good)
         }

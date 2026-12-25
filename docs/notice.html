@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Thattu · Polish your RERA notice</title>
   <meta name="description" content="Reword and translate the rule-drafted RERA Section 14(3) notice through the reskill-console AI gateway, with a guardrail that checks every date and the evidence head survived.">
@@ -13,9 +14,10 @@
   <header class="hero">
     <img class="hero-mascot" src="assets/tikki.svg" alt="Tikki the gecko" width="96" height="96">
     <div>
-      <h1>Polish your RERA notice <span class="pill">AI</span></h1>
+      <h1>Polish your RERA notice <span class="pill">Cloud preview</span></h1>
       <p class="tagline">The rules draft it. The AI makes it read like a lawyer wrote it, in the builder's language.</p>
       <p class="sub">Thattu already drafts the Section 14(3) defect notice from your findings. This sends that draft to the <strong>reskill-console</strong> gateway to tighten the wording and translate it. A legal letter must stay true, so the model may reword but never re-fact: every date and the evidence head is checked against the original, and anything it changes is flagged. The signed evidence, the seal and the key never leave the phone.</p>
+      <p class="note"><strong>Cloud preview.</strong> Thattu's measurements and evidence run 100% on the phone. This page is the one exception: it sends the public findings to a cloud model with a key you paste, which stays in this tab. The finale build moves this onto the phone with a local model and the same fact checks.</p>
     </div>
   </header>
 

@@ -32,10 +32,13 @@ jobs:
       - name: Build debug APK and app tests
         run: ./gradlew :app:assembleDebug :app:testDebugUnitTest --console=plain 2>&1 | tee app.log
 
+      - name: Build the shrunk release APK (catches R8 breakage before a tag does)
+        run: ./gradlew :app:assembleRelease --console=plain 2>&1 | tee release.log
+
       - name: Report compiler errors
         if: failure()
         run: |
-          cat core.log app.log 2>/dev/null | grep -E "^e: |error: |What went wrong|Could not resolve|> " | head -80 | while IFS= read -r line; do
+          cat core.log app.log release.log 2>/dev/null | grep -E "^e: |error: |What went wrong|Could not resolve|> " | head -80 | while IFS= read -r line; do
             echo "::error::${line}"
           done
 
@@ -46,6 +49,22 @@ jobs:
           name: thattu-debug-apk
           path: app/build/outputs/apk/debug/*.apk
           retention-days: 30
+
+      - name: Prove the release APK never asks for the internet
+        if: success()
+        run: |
+          AAPT2="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2"
+          apk=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          "$AAPT2" dump permissions "$apk" | tee permissions.txt
+          { echo '### Permissions in the release APK'; echo '```'; cat permissions.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          if grep -q "android.permission.INTERNET" permissions.txt; then
+            echo "::error::The release APK asks for INTERNET. Thattu promises 0 bytes uploaded; find the dependency that added it."
+            exit 1
+          fi
+
+      - name: Report the release APK size
+        if: success()
+        run: du -h app/build/outputs/apk/release/*.apk | tee -a "$GITHUB_STEP_SUMMARY"
 
   python-and-web:
     name: Python ML and web demo

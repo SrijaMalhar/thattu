@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Thattu · Tikki explains your report</title>
   <meta name="description" content="Tikki explains a signed Thattu report in plain Kannada, Hindi or English, through the reskill-console AI gateway.">
@@ -13,9 +14,10 @@
   <header class="hero">
     <img class="hero-mascot" src="assets/tikki.svg" alt="Tikki the gecko" width="96" height="96">
     <div>
-      <h1>Tikki explains your report <span class="pill">AI</span></h1>
+      <h1>Tikki explains your report <span class="pill">Cloud preview</span></h1>
       <p class="tagline">The evidence, in words a homeowner understands.</p>
       <p class="sub">The signed report proves the defects. Tikki turns it into plain Kannada, Hindi or English, through the <strong>reskill-console</strong> gateway, which reaches many models (Gemini, Claude and others) behind one key. Only the public findings are sent; the private key, the seal and the photos never leave the phone.</p>
+      <p class="note"><strong>Cloud preview.</strong> Thattu's measurements and evidence run 100% on the phone. This page is the one exception: it sends the public findings to a cloud model with a key you paste, which stays in this tab. The finale build moves this onto the phone with a local model and the same fact checks.</p>
     </div>
   </header>
 

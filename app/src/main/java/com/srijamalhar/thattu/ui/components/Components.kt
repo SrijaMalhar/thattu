@@ -22,6 +22,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -29,6 +31,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.ui.theme.Brand
+import com.srijamalhar.thattu.ui.theme.Verdict
 
 /** Plain screen frame: back link, title, scrolling content. */
 @Composable
@@ -45,7 +48,7 @@ fun ScreenFrame(title: String, onBack: (() -> Unit)?, content: @Composable Colum
         if (onBack != null) {
             TextButton(onClick = onBack) { Text(stringResource(R.string.back), color = Brand.Teal) }
         }
-        Text(title, style = MaterialTheme.typography.headlineSmall)
+        Text(title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
         content()
     }
 }
@@ -67,7 +70,8 @@ fun SectionCard(modifier: Modifier = Modifier, content: @Composable ColumnScope.
 @Composable
 fun VerdictChip(text: String, color: Color, onColor: Color = Color(0xFF06140C)) {
     Text(
-        text,
+        // A mark as well as a colour, so the verdict reads without colour vision and in greyscale.
+        verdictMark(color)?.let { "$it  $text" } ?: text,
         color = onColor,
         fontWeight = FontWeight.ExtraBold,
         style = MaterialTheme.typography.bodyMedium,
@@ -76,6 +80,15 @@ fun VerdictChip(text: String, color: Color, onColor: Color = Color(0xFF06140C)) 
             .background(color)
             .padding(horizontal = 12.dp, vertical = 4.dp),
     )
+}
+
+/** ✓ good, ! warning, ✕ bad, ↻ retake: the shape that goes with each verdict colour. */
+fun verdictMark(color: Color): String? = when (color) {
+    Verdict.Good -> "✓"
+    Verdict.Warn -> "!"
+    Verdict.Bad -> "✕"
+    Verdict.Neutral -> "↻"
+    else -> null
 }
 
 /** Label, a filled bar and the percentage. */

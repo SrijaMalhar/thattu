@@ -8,6 +8,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.srijamalhar.thattu.R
 import com.srijamalhar.thattu.core.acoustic.HollowScorer
 import com.srijamalhar.thattu.core.acoustic.SolidReference
+import com.srijamalhar.thattu.core.acoustic.TapReason
 import com.srijamalhar.thattu.core.acoustic.TapAssessment
 import com.srijamalhar.thattu.core.acoustic.TapFeatureExtractor
 import com.srijamalhar.thattu.core.acoustic.TapFeatures
@@ -38,7 +39,8 @@ import kotlinx.coroutines.withContext
 
 val TILE_LABELS = listOf("A", "B", "C").flatMap { row -> (1..3).map { "$row$it" } }
 
-data class TileResult(val assessment: TapAssessment, val features: TapFeatures)
+/** [reasons] are empty when the trained model scored the tap, since it has no calibration to compare against. */
+data class TileResult(val assessment: TapAssessment, val features: TapFeatures, val reasons: List<TapReason> = emptyList())
 
 data class TileTestState(
     val room: String = "Living room",
@@ -60,6 +62,7 @@ class TileTestViewModel(
     private val mic: MicSource,
     private val evidence: EvidenceRepository,
     model: LinearTapModel? = null,
+    private val onInference: (Double) -> Unit = {},
 ) : ViewModel() {
 
     private val modelScorer = model?.let { ModelScorer(it) }
@@ -107,6 +110,7 @@ class TileTestViewModel(
     fun clearBoard() = _state.update { it.copy(results = emptyMap(), selected = TILE_LABELS.first(), lastLabel = null) }
 
     private suspend fun onTap(window: TapWindow) {
+        val started = System.nanoTime()
         val features = withContext(Dispatchers.Default) {
             TapFeatureExtractor.extract(window.samples, mic.sampleRate, window.onsetIndex)
         }
@@ -127,8 +131,10 @@ class TileTestViewModel(
             _state.update { it.copy(message = UiText.res(R.string.tile_calibrate_first)) }
             return
         }
+        onInference((System.nanoTime() - started) / 1e6)
         val label = current.selected
-        val results = current.results + (label to TileResult(assessment, features))
+        val reasons = scorer?.explain(features).orEmpty()
+        val results = current.results + (label to TileResult(assessment, features, reasons))
         val retake = assessment.verdict == TapVerdict.RETAKE
         val next = if (retake) label else TILE_LABELS.firstOrNull { it !in results } ?: label
         _state.update {
@@ -164,7 +170,9 @@ class TileTestViewModel(
 
     companion object {
         fun factory(container: AppContainer) = viewModelFactory {
-            initializer { TileTestViewModel(container.mic, container.evidence, container.tapModel) }
+            initializer {
+                TileTestViewModel(container.mic, container.evidence, container.tapModel, container.perf::inference).also { vm -> container.inspection.value?.let { vm.setRoom(it.room.recordName) } }
+            }
         }
 
         private fun sha256(samples: FloatArray): String {

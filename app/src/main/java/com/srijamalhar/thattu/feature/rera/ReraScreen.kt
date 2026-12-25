@@ -89,7 +89,7 @@ fun ReraScreen(onBack: () -> Unit) {
                 val (labelRes, colour) = stageChip(stage)
                 val label = stringResource(labelRes)
                 if (colour == Verdict.Bad || colour == Verdict.Neutral) {
-                    VerdictChip(label, colour, onColor = Brand.Ink)
+                    VerdictChip(label, colour, onColor = Brand.OnStrong)
                 } else {
                     VerdictChip(label, colour)
                 }

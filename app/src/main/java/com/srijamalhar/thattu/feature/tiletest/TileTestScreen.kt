@@ -14,6 +14,10 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import com.srijamalhar.thattu.core.acoustic.TapVerdict
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -60,6 +64,14 @@ fun TileTestScreen(onBack: () -> Unit) {
         } else {
             askMic.launch(Manifest.permission.RECORD_AUDIO)
         }
+    }
+    // A pulse on every verdict, stronger for hollow, so a person kneeling with the phone on the floor
+    // knows the tap counted without looking at the screen.
+    val haptics = LocalHapticFeedback.current
+    val heard = state.lastLabel?.let { state.results[it] }
+    LaunchedEffect(heard) {
+        val v = heard?.assessment?.verdict ?: return@LaunchedEffect
+        haptics.performHapticFeedback(if (v == TapVerdict.HOLLOW) HapticFeedbackType.LongPress else HapticFeedbackType.TextHandleMove)
     }
     // The microphone stays on only while this screen is visible.
     DisposableEffect(Unit) { onDispose { vm.stopListening() } }
@@ -115,6 +127,7 @@ fun TileTestScreen(onBack: () -> Unit) {
                 VerdictChip(stringResource(verdictLabel(verdict)), verdictColor(verdict))
                 MeterRow(stringResource(R.string.tile_hollow_probability), result.assessment.hollowProbability, Brand.Orange)
                 MeterRow(stringResource(R.string.measurement_confidence), result.assessment.measurementConfidence, Brand.Teal)
+                WhyBars(result.reasons)
                 Waveform(wave, state.lastOnset, verdictColor(verdict))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     StatTile(stringResource(R.string.tile_stat_centroid), "${result.features.centroidHz.toInt()} Hz")

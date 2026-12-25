@@ -50,6 +50,12 @@ async function show(text) {
     : a.trustworthy
       ? `attested by Google, key in ${a.keyLevel === "STRONGBOX" ? "StrongBox" : "the TEE"}; the phone ${BOOT[a.verifiedBoot]}${a.bootloaderLocked ? " with a locked bootloader" : ""}`
       : a.problems.join("; ") || `key level ${a.keyLevel}`));
+  const w = c.witnesses || [];
+  checks.append(row(w.length ? w.every((x) => x.valid) && c.independentKeys > 1 : null, "Witnesses", !w.length
+    ? "nobody else co-signed this report"
+    : `${c.independentKeys} independent keys: the phone that sealed it, plus ${w.filter((x) => x.valid && !x.sameAsSealKey).map((x) => x.role).join(", ") || "no valid witness"}` +
+      (w.some((x) => !x.valid) ? `; ${w.filter((x) => !x.valid).length} witness signature does not verify` : "") +
+      (w.some((x) => x.attestation?.trustworthy) ? "; witness key attested by Google" : "")));
   const span = (ms) => (ms >= 2 * 86400000 ? `${Math.round(ms / 86400000)} days` : ms >= 3600000 ? `${Math.round(ms / 3600000)} h` : `${Math.round(ms / 60000)} min`);
   const ISSUE = {
     STEPS_BACK: (i) => `record ${i.index + 1} is ${span(i.byMs)} earlier than a record before it`,
@@ -87,6 +93,10 @@ $("file").addEventListener("change", async (e) => {
 
 $("sample").addEventListener("click", async () => {
   await show(await (await fetch("demo/test/fixtures/report.thattu.json")).text());
+});
+
+$("sample-witness").addEventListener("click", async () => {
+  await show(await (await fetch("demo/test/fixtures/witnessed.thattu.json")).text());
 });
 
 $("tamper").addEventListener("click", async () => {

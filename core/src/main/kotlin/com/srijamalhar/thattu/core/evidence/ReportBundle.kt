@@ -16,7 +16,12 @@ data class BundleCheck(
     /** Null when the bundle carries no attestation chain. */
     val attestation: AttestationReport?,
     val clockIssues: List<ClockIssue>,
+    /** Every witness co-sign in the records, re-verified. */
+    val witnesses: List<WitnessCheck> = emptyList(),
 ) {
+    /** The seal key plus each valid witness key of its own: "2 independent keys" once one person co-signs. */
+    val independentKeys: Int get() = Witness.independentKeys(witnesses)
+
     /** The records are exactly what was sealed. Says nothing yet about whose key sealed them. */
     val intact: Boolean get() = firstBrokenLink == null && sealValid && headMatches
 }
@@ -32,17 +37,36 @@ object ReportBundle {
 
     const val FORMAT = "thattu-report-1"
 
-    fun encode(records: List<EvidenceRecord>, seal: ReportSeal, attestationChain: List<ByteArray>): String =
+    fun encode(
+        records: List<EvidenceRecord>,
+        seal: ReportSeal,
+        attestationChain: List<ByteArray>,
+        witnessAttestation: Map<String, List<ByteArray>> = emptyMap(),
+    ): String =
         buildString {
             append("{\"format\":\"").append(FORMAT).append("\",")
             append("\"seal\":").append(CanonicalJson.str(seal.toQrPayload())).append(',')
             append("\"records\":[").append(records.joinToString(",") { CanonicalJson.encode(it) }).append("],")
             append("\"attestation\":[")
             append(attestationChain.joinToString(",") { "\"" + Base64.getEncoder().encodeToString(it) + "\"" })
-            append("]}")
+            append("]")
+            if (witnessAttestation.isNotEmpty()) {
+                // Only written when someone co-signed, so older bundles stay byte-identical.
+                append(",\"witness_attestation\":{")
+                append(witnessAttestation.entries.sortedBy { it.key }.joinToString(",") { (fp, certs) ->
+                    "\"" + fp + "\":[" + certs.joinToString(",") { "\"" + Base64.getEncoder().encodeToString(it) + "\"" } + "]"
+                })
+                append("}")
+            }
+            append("}")
         }
 
-    class Decoded(val records: List<EvidenceRecord>, val seal: ReportSeal, val attestationChain: List<ByteArray>)
+    class Decoded(
+        val records: List<EvidenceRecord>,
+        val seal: ReportSeal,
+        val attestationChain: List<ByteArray>,
+        val witnessAttestation: Map<String, List<ByteArray>> = emptyMap(),
+    )
 
     /** Null for anything that is not a well-formed report bundle. */
     fun decode(text: String): Decoded? = runCatching {
@@ -52,7 +76,10 @@ object ReportBundle {
         val seal = ReportSeal.fromQrPayload(root["seal"] as String) ?: error("bad seal")
         val records = (root["records"] as List<*>).map { record(it as Map<*, *>) }
         val chain = (root["attestation"] as List<*>? ?: emptyList<Any>()).map { Base64.getDecoder().decode(it as String) }
-        Decoded(records, seal, chain)
+        val witnesses = (root["witness_attestation"] as Map<*, *>? ?: emptyMap<Any, Any>()).entries.associate { (k, v) ->
+            k as String to (v as List<*>).map { Base64.getDecoder().decode(it as String) }
+        }
+        Decoded(records, seal, chain, witnesses)
     }.getOrNull()
 
     fun check(bundle: Decoded, now: Instant = Instant.now()): BundleCheck {
@@ -64,6 +91,7 @@ object ReportBundle {
             headMatches = chain.head == bundle.seal.headHash,
             attestation = bundle.attestationChain.takeIf { it.isNotEmpty() }?.let { KeyAttestation.verify(it, bundle.seal.publicKeyDer, now) },
             clockIssues = ClockCheck.inspect(bundle.records, now),
+            witnesses = Witness.check(bundle.records, bundle.seal.publicKeyDer, bundle.witnessAttestation, now),
         )
     }
 

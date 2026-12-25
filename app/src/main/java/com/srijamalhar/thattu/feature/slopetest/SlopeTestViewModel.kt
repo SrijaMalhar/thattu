@@ -132,7 +132,9 @@ class SlopeTestViewModel(
 
     companion object {
         fun factory(container: AppContainer) = viewModelFactory {
-            initializer { SlopeTestViewModel(container.gravity, container.evidence) }
+            initializer {
+                SlopeTestViewModel(container.gravity, container.evidence).also { vm -> container.inspection.value?.let { vm.setRoom(it.room.recordName) } }
+            }
         }
     }
 }

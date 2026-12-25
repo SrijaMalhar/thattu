@@ -1,6 +1,8 @@
 package com.srijamalhar.thattu.feature.evidencevault
 
 import android.content.Intent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,6 +16,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
@@ -41,12 +44,18 @@ import com.srijamalhar.thattu.ui.theme.Verdict
 import java.io.File
 import java.time.LocalDate
 import java.util.Locale
+import kotlinx.coroutines.launch
 
 @Composable
-fun EvidenceVaultScreen(onBack: () -> Unit) {
+fun EvidenceVaultScreen(onBack: () -> Unit, onBeWitness: () -> Unit = {}) {
     val vm: EvidenceVaultViewModel = viewModel(factory = EvidenceVaultViewModel.factory(appContainer()))
     val state by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val pickWitness = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri ?: return@rememberLauncherForActivityResult
+        runCatching { context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() } }.getOrNull()?.let(vm::addWitness)
+    }
 
     ScreenFrame(stringResource(R.string.title_vault), onBack) {
         MutedText(stringResource(R.string.vault_intro))
@@ -59,7 +68,7 @@ fun EvidenceVaultScreen(onBack: () -> Unit) {
             if (state.chainIntact) {
                 VerdictChip(pluralStringResource(R.plurals.vault_chain_intact, state.rows.size, state.rows.size), Verdict.Good)
             } else {
-                VerdictChip(stringResource(R.string.vault_chain_broken), Verdict.Bad, onColor = Brand.Ink)
+                VerdictChip(stringResource(R.string.vault_chain_broken), Verdict.Bad, onColor = Brand.OnStrong)
             }
             if (state.clockIssues.isNotEmpty()) {
                 VerdictChip(stringResource(R.string.vault_clock_changed), Verdict.Warn)
@@ -98,7 +107,7 @@ fun EvidenceVaultScreen(onBack: () -> Unit) {
                 Text(payload, fontFamily = FontFamily.Monospace, fontSize = 10.sp, color = Brand.Muted)
                 when (state.sealValid) {
                     true -> VerdictChip(stringResource(R.string.vault_signature_verified, state.keyLevel.orEmpty()), Verdict.Good)
-                    false -> VerdictChip(stringResource(R.string.vault_signature_mismatch), Verdict.Bad, onColor = Brand.Ink)
+                    false -> VerdictChip(stringResource(R.string.vault_signature_mismatch), Verdict.Bad, onColor = Brand.OnStrong)
                     null -> Unit
                 }
                 val shareReport = stringResource(R.string.vault_share_report)
@@ -113,9 +122,38 @@ fun EvidenceVaultScreen(onBack: () -> Unit) {
                             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                         context.startActivity(Intent.createChooser(send, shareReport))
                     }) { Text(stringResource(R.string.vault_share_report_file)) }
+                    val sharePdf = stringResource(R.string.vault_share_pdf_chooser)
+                    OutlinedButton(onClick = {
+                        scope.launch {
+                            val dir = File(context.cacheDir, "exports").apply { mkdirs() }
+                            val pdf = vm.exportPdf(dir) ?: return@launch
+                            val json = File(dir, "thattu-report-${LocalDate.now()}.thattu.json").apply { writeText(bundle) }
+                            val uris = arrayListOf(pdf, json).map { FileProvider.getUriForFile(context, "${context.packageName}.files", it) }
+                            val send = Intent(Intent.ACTION_SEND_MULTIPLE)
+                                .setType("*/*")
+                                .putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList(uris))
+                                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                            context.startActivity(Intent.createChooser(send, sharePdf))
+                        }
+                    }) { Text(stringResource(R.string.vault_share_pdf)) }
                     MutedText(stringResource(R.string.vault_verify_hint))
                 }
             }
+        }
+
+        SectionCard {
+            Text(stringResource(R.string.witness_heading), style = MaterialTheme.typography.titleMedium)
+            MutedText(stringResource(R.string.witness_intro))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = vm::askWitness, enabled = state.rows.isNotEmpty()) { Text(stringResource(R.string.witness_ask)) }
+                OutlinedButton(onClick = { pickWitness.launch(arrayOf("application/json", "*/*")) }) { Text(stringResource(R.string.witness_add_file)) }
+            }
+            state.witnessRequest?.let { request ->
+                QrCode(request)
+                MutedText(stringResource(R.string.witness_scan_hint))
+            }
+            state.witnessMessage?.let { MutedText(it.asString()) }
+            OutlinedButton(onClick = onBeWitness) { Text(stringResource(R.string.witness_be)) }
         }
 
         state.attestation?.let { a ->

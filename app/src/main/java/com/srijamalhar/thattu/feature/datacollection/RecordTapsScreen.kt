@@ -41,7 +41,7 @@ import com.srijamalhar.thattu.ui.theme.Verdict
 import kotlinx.coroutines.launch
 
 @Composable
-fun RecordTapsScreen(onBack: () -> Unit) {
+fun RecordTapsScreen(onBack: () -> Unit, onHammer: () -> Unit = {}) {
     val vm: RecordTapsViewModel = viewModel(factory = RecordTapsViewModel.factory(appContainer()))
     val state by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -61,6 +61,7 @@ fun RecordTapsScreen(onBack: () -> Unit) {
 
     ScreenFrame(stringResource(R.string.title_record_taps), onBack) {
         MutedText(stringResource(R.string.taps_intro))
+        OutlinedButton(onClick = onHammer) { Text(stringResource(R.string.taps_open_hammer)) }
         if (!state.unprocessedAudio) {
             MutedText(stringResource(R.string.taps_no_raw_audio))
         }
