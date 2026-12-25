@@ -421,4 +421,22 @@
     <string name="device_iqoo_body">%1$s chip for on-device analysis, a %2$d MP main camera with OIS and a %3$dx periscope for cracks, and a %4$d mAh battery for a full day of site visits.</string>
     <string name="device_sensor_list">Sensors and top rates</string>
     <string name="device_sensor_line">%1$s, up to %2$d Hz</string>
+    <string name="witness_heading">Witnesses</string>
+    <string name="witness_intro">Ask a neighbour, society officer or the builder rep to co-sign with their own phone. A report signed by two independent keys is much harder to dispute.</string>
+    <string name="witness_ask">Ask a witness</string>
+    <string name="witness_add_file">Add witness file</string>
+    <string name="witness_scan_hint">On the witness phone: Thattu, Evidence vault, Be a witness, then scan this code. Add no findings until their file comes back.</string>
+    <string name="witness_be">Be a witness for someone else</string>
+    <string name="witness_bad_file">That is not a Thattu witness file.</string>
+    <string name="witness_wrong_head">This witness signed a different state of your evidence, or used this phone. Show a fresh code and ask again.</string>
+    <string name="witness_added">Witness added: %1$s. Seal the report again to include it.</string>
+    <string name="witness_title">Be a witness</string>
+    <string name="witness_be_intro">Scan the code on the owner phone. This phone signs only a fingerprint of their evidence with its own hardware key; nothing about the flat is sent here.</string>
+    <string name="witness_point_camera">Point the camera at the witness code.</string>
+    <string name="witness_scanned">Code scanned</string>
+    <string name="witness_what_you_sign">You confirm that you saw this inspection happen. Write who you are, as it should appear on the report.</string>
+    <string name="witness_role">Your name and role</string>
+    <string name="witness_send_chooser">Send the witness file to the owner</string>
+    <string name="witness_sign">Sign and send</string>
+    <string name="witness_sign_failed">This phone could not sign. Try again.</string>
 </resources>

@@ -21,6 +21,7 @@ import com.srijamalhar.thattu.feature.propertypassport.TimelineScreen
 import com.srijamalhar.thattu.feature.rera.ReraScreen
 import com.srijamalhar.thattu.feature.slopetest.SlopeTestScreen
 import com.srijamalhar.thattu.feature.tenancy.TenancyScreen
+import com.srijamalhar.thattu.feature.witness.WitnessScreen
 import com.srijamalhar.thattu.feature.tiletest.TileTestScreen
 
 object Routes {
@@ -38,6 +39,7 @@ object Routes {
     const val ONBOARDING = "onboarding"
     const val HAMMER = "hammer"
     const val DEVICE = "device"
+    const val WITNESS = "witness"
 }
 
 @Composable
@@ -55,7 +57,7 @@ fun ThattuNavHost(navController: NavHostController = rememberNavController()) {
         composable(Routes.HOME) { HomeScreen(onOpen = { navController.navigate(it) }) }
         composable(Routes.TILE) { TileTestScreen(onBack = { navController.popBackStack() }) }
         composable(Routes.SLOPE) { SlopeTestScreen(onBack = { navController.popBackStack() }) }
-        composable(Routes.VAULT) { EvidenceVaultScreen(onBack = { navController.popBackStack() }) }
+        composable(Routes.VAULT) { EvidenceVaultScreen(onBack = { navController.popBackStack() }, onBeWitness = { navController.navigate(Routes.WITNESS) }) }
         composable(Routes.RERA) { ReraScreen(onBack = { navController.popBackStack() }) }
         composable(Routes.CRACK) { CrackScreen(onBack = { navController.popBackStack() }) }
         composable(Routes.PONDING) { PondingScreen(onBack = { navController.popBackStack() }) }
@@ -68,6 +70,7 @@ fun ThattuNavHost(navController: NavHostController = rememberNavController()) {
             RecordTapsScreen(onBack = { navController.popBackStack() }, onHammer = { navController.navigate(Routes.HAMMER) })
         }
         composable(Routes.HAMMER) { HammerSpikeScreen(onBack = { navController.popBackStack() }) }
+        composable(Routes.WITNESS) { WitnessScreen(onBack = { navController.popBackStack() }) }
         composable(Routes.DEVICE) { DeviceReadinessScreen(onBack = { navController.popBackStack() }) }
     }
 }

@@ -8,6 +8,8 @@ import com.srijamalhar.thattu.core.evidence.Measurement
 import com.srijamalhar.thattu.core.evidence.ReportSeal
 import com.srijamalhar.thattu.core.evidence.TestKind
 import com.srijamalhar.thattu.core.evidence.TimeAnchor
+import com.srijamalhar.thattu.core.evidence.Witness
+import com.srijamalhar.thattu.core.evidence.WitnessStatement
 import com.srijamalhar.thattu.data.db.EvidenceDao
 import com.srijamalhar.thattu.data.db.EvidenceEntity
 import kotlinx.coroutines.flow.Flow
@@ -82,6 +84,21 @@ class EvidenceRepository(
                 defectConfidence = 0.0,
             ),
         )
+    }
+
+    /**
+     * Appends a witness co-sign (spec A3), only if it signs the current head with a key that is not this
+     * phone's own. Null when it does not fit, for example because a finding was added after the QR was shown.
+     */
+    suspend fun addWitness(statement: WitnessStatement): EvidenceRecord? = appendLock.withLock {
+        val last = dao.last()
+        val chain = EvidenceChain(dao.all().map { it.toRecord() })
+        val record = Witness.record(
+            statement, chain, signer.publicKeyDer, Instant.now().truncatedTo(ChronoUnit.SECONDS), device, appVersion,
+            id = UUID.randomUUID().toString(),
+        ) ?: return@withLock null
+        dao.insert(EvidenceEntity.from(record, seq = (last?.seq ?: -1) + 1, hash = EvidenceHash.of(record)))
+        record
     }
 
     suspend fun chain(): EvidenceChain = EvidenceChain(dao.all().map { it.toRecord() })

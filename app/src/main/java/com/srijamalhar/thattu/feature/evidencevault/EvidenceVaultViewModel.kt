@@ -14,7 +14,9 @@ import com.srijamalhar.thattu.core.evidence.EvidenceRecord
 import com.srijamalhar.thattu.core.evidence.KeyAttestation
 import com.srijamalhar.thattu.core.evidence.ReportBundle
 import com.srijamalhar.thattu.core.evidence.ReportSeal
+import com.srijamalhar.thattu.core.evidence.TestKind
 import com.srijamalhar.thattu.core.evidence.TimeAnchor
+import com.srijamalhar.thattu.core.evidence.Witness
 import com.srijamalhar.thattu.data.repository.EvidenceRepository
 import com.srijamalhar.thattu.di.AppContainer
 import com.srijamalhar.thattu.platform.security.KeystoreSigner
@@ -59,12 +61,17 @@ data class VaultState(
     val attestation: AttestationReport? = null,
     /** The attestation chain as PEM, for anyone who wants to check it themselves. */
     val attestationPem: String = "",
+    /** QR payload asking a second phone to co-sign the current head; null until asked. */
+    val witnessRequest: String? = null,
+    val witnessMessage: UiText? = null,
 )
 
 class EvidenceVaultViewModel(
     private val evidence: EvidenceRepository,
     private val signer: KeystoreSigner,
     private val profile: ProfileStore? = null,
+    /** Where witness files are kept, so their key certificates travel with the next sealed report. */
+    private val witnessDir: File? = null,
 ) : ViewModel() {
 
     /** The records the current seal covers, so the PDF shows exactly what was sealed. */
@@ -102,7 +109,7 @@ class EvidenceVaultViewModel(
                     // Seal and bundle the same snapshot, so a record added meanwhile can't slip in between.
                     val chain = evidence.chain()
                     val seal = ReportSeal.seal(chain, signer)
-                    val bundle = ReportBundle.encode(chain.records, seal, signer.attestationChain)
+                    val bundle = ReportBundle.encode(chain.records, seal, signer.attestationChain, witnessCertificates(chain.records))
                     sealedRecords = chain.records
                     Sealed(seal.toQrPayload(), seal.matches(chain), signer.securityLevel, bundle)
                 }
@@ -144,6 +151,39 @@ class EvidenceVaultViewModel(
         }
     }
 
+    /** Shows a QR code for a witness's phone to scan: it carries only the current chain head. */
+    fun askWitness() {
+        viewModelScope.launch {
+            val head = evidence.chain().head
+            _state.update { it.copy(witnessRequest = Witness.requestPayload(head), witnessMessage = null) }
+        }
+    }
+
+    /** Checks a witness file against the current head and appends it. */
+    fun addWitness(text: String) {
+        viewModelScope.launch {
+            val statement = Witness.decode(text)
+            val record = statement?.let { evidence.addWitness(it) }
+            if (statement == null || record == null) {
+                _state.update { it.copy(witnessMessage = UiText.res(if (statement == null) R.string.witness_bad_file else R.string.witness_wrong_head)) }
+                return@launch
+            }
+            witnessDir?.let { dir ->
+                withContext(Dispatchers.IO) { File(dir.apply { mkdirs() }, Witness.fingerprint(statement.publicKeyDer) + ".json").writeText(text) }
+            }
+            _state.update { it.copy(witnessRequest = null, witnessMessage = UiText.res(R.string.witness_added, statement.role)) }
+        }
+    }
+
+    private fun witnessCertificates(records: List<EvidenceRecord>): Map<String, List<ByteArray>> {
+        val dir = witnessDir ?: return emptyMap()
+        val wanted = records.filter { it.kind == TestKind.WITNESS }.flatMap { it.mediaSha256 }.toSet()
+        return wanted.mapNotNull { fp ->
+            val s = File(dir, "$fp.json").takeIf { it.exists() }?.readText()?.let(Witness::decode) ?: return@mapNotNull null
+            s.attestation.takeIf { it.isNotEmpty() }?.let { fp to it }
+        }.toMap()
+    }
+
     fun clear() {
         viewModelScope.launch { evidence.clear() }
     }
@@ -156,7 +196,7 @@ class EvidenceVaultViewModel(
 
     companion object {
         fun factory(container: AppContainer) = viewModelFactory {
-            initializer { EvidenceVaultViewModel(container.evidence, container.signer, container.profile) }
+            initializer { EvidenceVaultViewModel(container.evidence, container.signer, container.profile, File(container.context.filesDir, "witnesses")) }
         }
     }
 }

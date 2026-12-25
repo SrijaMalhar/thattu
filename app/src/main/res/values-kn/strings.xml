@@ -402,4 +402,22 @@
     <string name="device_iqoo_body">ಫೋನ್‌ನೊಳಗಿನ ವಿಶ್ಲೇಷಣೆಗೆ %1$s ಚಿಪ್, ಬಿರುಕುಗಳಿಗೆ OIS ಇರುವ %2$d MP ಮುಖ್ಯ ಕ್ಯಾಮೆರಾ ಮತ್ತು %3$dx ಪೆರಿಸ್ಕೋಪ್, ಮತ್ತು ಇಡೀ ದಿನದ ಸೈಟ್ ಭೇಟಿಗಳಿಗೆ %4$d mAh ಬ್ಯಾಟರಿ.</string>
     <string name="device_sensor_list">ಸೆನ್ಸರ್‌ಗಳು ಮತ್ತು ಗರಿಷ್ಠ ದರಗಳು</string>
     <string name="device_sensor_line">%1$s, %2$d Hz ವರೆಗೆ</string>
+    <string name="witness_heading">ಸಾಕ್ಷಿಗಳು</string>
+    <string name="witness_intro">ನೆರೆಯವರು, ಸೊಸೈಟಿ ಅಧಿಕಾರಿ ಅಥವಾ ಬಿಲ್ಡರ್ ಪ್ರತಿನಿಧಿಯನ್ನು ಅವರ ಫೋನಿನಿಂದ ಸಹ-ಸಹಿ ಮಾಡಲು ಕೇಳಿ. ಎರಡು ಸ್ವತಂತ್ರ ಕೀಲಿಗಳ ಸಹಿ ಇರುವ ವರದಿಯನ್ನು ಅಲ್ಲಗಳೆಯುವುದು ಬಹಳ ಕಷ್ಟ.</string>
+    <string name="witness_ask">ಸಾಕ್ಷಿಯನ್ನು ಕೇಳಿ</string>
+    <string name="witness_add_file">ಸಾಕ್ಷಿ ಫೈಲ್ ಸೇರಿಸಿ</string>
+    <string name="witness_scan_hint">ಸಾಕ್ಷಿಯ ಫೋನಿನಲ್ಲಿ: ಥಟ್ಟು, ಸಾಕ್ಷ್ಯ ಸಂಗ್ರಹ, ಸಾಕ್ಷಿಯಾಗಿ, ನಂತರ ಈ ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ. ಅವರ ಫೈಲ್ ಬರುವವರೆಗೆ ಹೊಸ ಫಲಿತಾಂಶ ಸೇರಿಸಬೇಡಿ.</string>
+    <string name="witness_be">ಬೇರೆಯವರಿಗೆ ಸಾಕ್ಷಿಯಾಗಿ</string>
+    <string name="witness_bad_file">ಇದು ಥಟ್ಟು ಸಾಕ್ಷಿ ಫೈಲ್ ಅಲ್ಲ.</string>
+    <string name="witness_wrong_head">ಈ ಸಾಕ್ಷಿ ನಿಮ್ಮ ಸಾಕ್ಷ್ಯದ ಬೇರೆ ಸ್ಥಿತಿಗೆ ಸಹಿ ಮಾಡಿದ್ದಾರೆ, ಅಥವಾ ಇದೇ ಫೋನ್ ಬಳಸಿದ್ದಾರೆ. ಹೊಸ ಕೋಡ್ ತೋರಿಸಿ ಮತ್ತೆ ಕೇಳಿ.</string>
+    <string name="witness_added">ಸಾಕ್ಷಿ ಸೇರಿಸಲಾಗಿದೆ: %1$s. ಅದನ್ನು ಸೇರಿಸಲು ವರದಿಯನ್ನು ಮತ್ತೆ ಮುದ್ರಿಸಿ.</string>
+    <string name="witness_title">ಸಾಕ್ಷಿಯಾಗಿ</string>
+    <string name="witness_be_intro">ಮಾಲೀಕರ ಫೋನಿನ ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ. ಈ ಫೋನ್ ತನ್ನದೇ ಹಾರ್ಡ್‌ವೇರ್ ಕೀಲಿಯಿಂದ ಅವರ ಸಾಕ್ಷ್ಯದ ಗುರುತಿಗೆ ಮಾತ್ರ ಸಹಿ ಮಾಡುತ್ತದೆ; ಫ್ಲ್ಯಾಟ್ ಬಗ್ಗೆ ಏನೂ ಇಲ್ಲಿಗೆ ಬರುವುದಿಲ್ಲ.</string>
+    <string name="witness_point_camera">ಕ್ಯಾಮೆರಾವನ್ನು ಸಾಕ್ಷಿ ಕೋಡ್ ಕಡೆಗೆ ತಿರುಗಿಸಿ.</string>
+    <string name="witness_scanned">ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಆಗಿದೆ</string>
+    <string name="witness_what_you_sign">ಈ ತಪಾಸಣೆ ನಡೆದುದನ್ನು ನೀವು ನೋಡಿದ್ದೀರಿ ಎಂದು ದೃಢೀಕರಿಸುತ್ತೀರಿ. ವರದಿಯಲ್ಲಿ ಕಾಣಬೇಕಾದಂತೆ ನೀವು ಯಾರು ಎಂದು ಬರೆಯಿರಿ.</string>
+    <string name="witness_role">ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಪಾತ್ರ</string>
+    <string name="witness_send_chooser">ಸಾಕ್ಷಿ ಫೈಲನ್ನು ಮಾಲೀಕರಿಗೆ ಕಳುಹಿಸಿ</string>
+    <string name="witness_sign">ಸಹಿ ಮಾಡಿ ಕಳುಹಿಸಿ</string>
+    <string name="witness_sign_failed">ಈ ಫೋನ್ ಸಹಿ ಮಾಡಲಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.</string>
 </resources>

@@ -1,6 +1,8 @@
 package com.srijamalhar.thattu.feature.evidencevault
 
 import android.content.Intent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -45,11 +47,15 @@ import java.util.Locale
 import kotlinx.coroutines.launch
 
 @Composable
-fun EvidenceVaultScreen(onBack: () -> Unit) {
+fun EvidenceVaultScreen(onBack: () -> Unit, onBeWitness: () -> Unit = {}) {
     val vm: EvidenceVaultViewModel = viewModel(factory = EvidenceVaultViewModel.factory(appContainer()))
     val state by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val pickWitness = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri ?: return@rememberLauncherForActivityResult
+        runCatching { context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() } }.getOrNull()?.let(vm::addWitness)
+    }
 
     ScreenFrame(stringResource(R.string.title_vault), onBack) {
         MutedText(stringResource(R.string.vault_intro))
@@ -133,6 +139,21 @@ fun EvidenceVaultScreen(onBack: () -> Unit) {
                     MutedText(stringResource(R.string.vault_verify_hint))
                 }
             }
+        }
+
+        SectionCard {
+            Text(stringResource(R.string.witness_heading), style = MaterialTheme.typography.titleMedium)
+            MutedText(stringResource(R.string.witness_intro))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(onClick = vm::askWitness, enabled = state.rows.isNotEmpty()) { Text(stringResource(R.string.witness_ask)) }
+                OutlinedButton(onClick = { pickWitness.launch(arrayOf("application/json", "*/*")) }) { Text(stringResource(R.string.witness_add_file)) }
+            }
+            state.witnessRequest?.let { request ->
+                QrCode(request)
+                MutedText(stringResource(R.string.witness_scan_hint))
+            }
+            state.witnessMessage?.let { MutedText(it.asString()) }
+            OutlinedButton(onClick = onBeWitness) { Text(stringResource(R.string.witness_be)) }
         }
 
         state.attestation?.let { a ->

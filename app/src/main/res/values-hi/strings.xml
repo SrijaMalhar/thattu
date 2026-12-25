@@ -402,4 +402,22 @@
     <string name="device_iqoo_body">फ़ोन के अंदर विश्लेषण के लिए %1$s चिप, दरारों के लिए OIS वाला %2$d MP मुख्य कैमरा और %3$dx पेरिस्कोप, और पूरे दिन की साइट विज़िट के लिए %4$d mAh बैटरी।</string>
     <string name="device_sensor_list">सेंसर और अधिकतम दरें</string>
     <string name="device_sensor_line">%1$s, %2$d Hz तक</string>
+    <string name="witness_heading">गवाह</string>
+    <string name="witness_intro">किसी पड़ोसी, सोसाइटी अधिकारी या बिल्डर प्रतिनिधि से उनके अपने फ़ोन से सह-हस्ताक्षर करवाएँ। दो स्वतंत्र कुंजियों से हस्ताक्षरित रिपोर्ट को झुठलाना बहुत मुश्किल है।</string>
+    <string name="witness_ask">गवाह से कहें</string>
+    <string name="witness_add_file">गवाह फ़ाइल जोड़ें</string>
+    <string name="witness_scan_hint">गवाह के फ़ोन पर: थट्टु, सबूत तिजोरी, गवाह बनें, फिर यह कोड स्कैन करें। उनकी फ़ाइल लौटने तक कोई नया नतीजा न जोड़ें।</string>
+    <string name="witness_be">किसी और के गवाह बनें</string>
+    <string name="witness_bad_file">यह थट्टु गवाह फ़ाइल नहीं है।</string>
+    <string name="witness_wrong_head">इस गवाह ने आपके सबूत की किसी और स्थिति पर हस्ताक्षर किए, या इसी फ़ोन का उपयोग किया। नया कोड दिखाकर फिर कहें।</string>
+    <string name="witness_added">गवाह जोड़ा गया: %1$s। इसे शामिल करने के लिए रिपोर्ट फिर से सील करें।</string>
+    <string name="witness_title">गवाह बनें</string>
+    <string name="witness_be_intro">मालिक के फ़ोन का कोड स्कैन करें। यह फ़ोन अपनी हार्डवेयर कुंजी से उनके सबूत की सिर्फ़ पहचान पर हस्ताक्षर करता है; फ़्लैट के बारे में कुछ भी यहाँ नहीं आता।</string>
+    <string name="witness_point_camera">कैमरा गवाह कोड की ओर करें।</string>
+    <string name="witness_scanned">कोड स्कैन हुआ</string>
+    <string name="witness_what_you_sign">आप पुष्टि करते हैं कि आपने यह जाँच होते देखी। रिपोर्ट पर जैसा दिखना चाहिए, वैसा लिखें कि आप कौन हैं।</string>
+    <string name="witness_role">आपका नाम और भूमिका</string>
+    <string name="witness_send_chooser">गवाह फ़ाइल मालिक को भेजें</string>
+    <string name="witness_sign">हस्ताक्षर करके भेजें</string>
+    <string name="witness_sign_failed">यह फ़ोन हस्ताक्षर नहीं कर सका। फिर कोशिश करें।</string>
 </resources>
